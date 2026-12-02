@@ -396,7 +396,7 @@
 
 <script>
   // PIN Akses untuk membuka Level 46 - 150 (Fase B & Fase C)
-  const ACCESS_PIN = "2026";
+  const ACCESS_PIN = "8426";
 
   // 1. Mesin Suara Ganda (Indonesia & Arabic Pronunciation)
   let currentVoiceScript = "";
@@ -758,21 +758,35 @@
     const stage = document.getElementById('stage');
     const lvl = LEVELS.find(l => l.id === appState.currentLvl) || LEVELS[0];
 
+    const LYNK_ID_PRODUK_2_URL = "https://lynk.id/username-kamu/produk-pin-vip";
+
     if (lvl.isVip && !appState.vip) {
       stage.innerHTML = `
         <div class="vip-gate">
-          <div style="font-size:2.8rem;">👑🔒</div>
-          <h2>Buka Fase B & Fase C (Level 46 – 150)</h2>
-          <p>Level 1–45 (Fase A) gratis untuk dicoba.<br>Masukkan <strong>PIN Akses</strong> untuk membuka 105 level lanjutan Kelas 3 sampai Kelas 6 SD/MI:</p>
+          <div style="font-size:2.6rem;">👑🔒</div>
+          <h2>Buka Fase B & Fase C (Kelas 3 – 6 SD/MI)</h2>
+          <p>Level Fase A selesai dicoba.<br>Masukkan <strong>Kode PIN VIP</strong> untuk membuka seluruh level lanjutan:</p>
+          
           <input type="password" inputmode="numeric" maxlength="6" id="vipPinInput" class="pin-input" placeholder="••••" /><br>
-          <button class="btn-action-primary" style="background:#d97706; width:220px;" onclick="unlockVip()">🔓 Buka Level 46–150</button>
-          <div id="pinErr" style="display:none; color:#dc2626; font-weight:700; margin-top:10px;">Kode PIN salah. Coba lagi!</div>
-          <div style="margin-top:12px; font-size:0.78rem; color:#92400e;">
-            PIN Default Demo: <strong>${ACCESS_PIN}</strong>
+          <button class="btn-action-primary" style="background:#d97706; width:100%; max-width:280px;" onclick="unlockVip()">
+            🔓 Buka Level Lanjutan
+          </button>
+          <div id="pinErr" style="display:none; color:#dc2626; font-weight:800; margin-top:10px; font-size:0.86rem;">
+            Kode PIN salah. Periksa kembali kode dari Lynk.id!
+          </div>
+
+          <div class="vip-divider">BELUM PUNYA KODE PIN?</div>
+
+          <a href="${http://lynk.id/nahdzoka/pzq0jzqdmey0/checkout}" target="_blank" rel="noopener" class="btn-buy-pin">
+            <span>🛒</span>
+            <span>Beli Kode PIN Upgrade</span>
+          </a>
+          <div class="buy-pin-note">
+            ⚡ Otomatis mendapat Kode PIN langsung setelah pembayaran di Lynk.id
           </div>
         </div>
       `;
-      speak("Level lanjutan Fase B dan Fase C terkunci. Masukkan kode PIN untuk membukanya.");
+      speak("Level lanjutan Fase B dan Fase C terkunci. Masukkan kode PIN atau tekan tombol beli kode PIN upgrade.");
       return;
     }
 
