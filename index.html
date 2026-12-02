@@ -3,707 +3,532 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bahasa Indonesia SD - 100 Level Berjenjang (Fase A, B, C)</title>
+  <title>Portal Belajar SD/MI - 800 Level Interaktif (Fase A, B, C)</title>
   <style>
     :root {
-      --bg: #fef2f2;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --primary: #b91c1c;
-      --primary-light: #dc2626;
-      --vip: #d97706;
+      --primary: #1e293b;
+      --accent: #2563eb;
+      --gold: #d97706;
       --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #cbd5e1;
+      --border: #e2e8f0;
     }
 
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; }
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
     body {
       margin: 0;
-      background: linear-gradient(180deg, #fee2e2 0%, #f8fafc 100%);
+      background: linear-gradient(180deg, #e0e7ff 0%, #f8fafc 45%, #f1f5f9 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 12px;
+      padding: 16px;
     }
 
-    .app {
+    .portal-container {
       width: 100%;
-      max-width: 580px;
-      background: var(--card);
-      border-radius: 28px;
-      box-shadow: 0 14px 34px rgba(185, 28, 28, 0.14);
-      overflow: hidden;
+      max-width: 820px;
       display: flex;
       flex-direction: column;
+      gap: 18px;
     }
 
-    /* Header */
-    header {
-      background: linear-gradient(90deg, #991b1b 0%, #dc2626 100%);
-      color: white;
-      padding: 15px 20px;
+    .top-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-    header h1 { margin: 0; font-size: 1.28rem; letter-spacing: 0.3px; }
-    header small { display: block; font-size: 0.76rem; opacity: 0.9; font-weight: 600; margin-top: 2px; }
-    .stars {
-      background: rgba(255,255,255,0.22);
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-weight: 800;
-      font-size: 0.92rem;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
-    /* Tab 3 Fase SD (Fase A, Fase B, Fase C) */
-    .fase-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      padding: 10px 14px 6px;
-      background: #fee2e2;
-    }
-    .f-tab {
-      border: 2.5px solid transparent;
-      background: rgba(255,255,255,0.9);
-      border-radius: 14px;
-      padding: 8px 4px;
-      text-align: center;
-      cursor: pointer;
+      text-decoration: none;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid #bfdbfe;
+      padding: 7px 14px;
+      border-radius: 12px;
       font-weight: 800;
-      font-size: 0.82rem;
-      color: #991b1b;
-      transition: 0.15s;
-    }
-    .f-tab small { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
-    .f-tab.active {
-      background: white;
-      border-color: var(--primary);
-      box-shadow: 0 3px 8px rgba(185,28,28,0.16);
-    }
-
-    /* Sub-kelompok 10 Level dalam Fase Aktif */
-    .subtier-bar {
-      display: flex;
-      gap: 6px;
-      padding: 6px 14px 4px;
-      background: #fef2f2;
-      overflow-x: auto;
-    }
-    .subtier-btn {
-      flex: 1;
-      padding: 6px 8px;
-      border-radius: 10px;
-      border: 2px solid #fecaca;
-      background: white;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #991b1b;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .subtier-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    /* Grid 10 Tombol Level */
-    .level-bar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      padding: 8px 14px 12px;
-      background: #fef2f2;
-      border-bottom: 2px solid #fee2e2;
-    }
-    .lvl-btn {
-      border: 2px solid var(--border);
-      background: white;
-      border-radius: 11px;
-      padding: 7px 2px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 0.8rem;
-      transition: 0.12s;
-    }
-    .lvl-btn.active { border-color: var(--primary); background: #fee2e2; color: #991b1b; transform: scale(1.04); }
-    .lvl-btn.done { border-color: var(--success); background: var(--success-bg); color: var(--success); }
-    .lvl-btn.locked { opacity: 0.45; cursor: not-allowed; background: #e2e8f0; }
-    .lvl-btn.vip-locked { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
-
-    /* Area Utama */
-    .stage { padding: 16px 20px; flex: 1; text-align: center; }
-
-    /* Bar Suara */
-    .voice-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #fef3c7;
-      border: 3px solid #fbbf24;
-      border-radius: 20px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
+      font-size: 0.84rem;
       cursor: pointer;
     }
-    .voice-bar:active { transform: scale(0.98); }
-    .speaker-btn {
-      background: #f59e0b;
-      color: white;
-      border: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      font-size: 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
-    }
-    .voice-text {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #78350f;
-      text-align: left;
-      flex: 1;
-    }
-    .lvl-pill {
-      background: #fde68a;
-      color: #92400e;
-      font-size: 0.72rem;
-      font-weight: 900;
-      padding: 4px 8px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
 
-    /* Kotak Soal & Konteks */
-    .context-box {
+    .refresh-btn {
       background: #f8fafc;
-      border: 2.5px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 16px 14px;
-      margin-bottom: 16px;
-      font-size: 1.03rem;
+      color: #334155;
+      border: 1.5px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 12px;
       font-weight: 700;
-      color: #1e293b;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1d4ed8 55%, #0284c7 100%);
+      color: white;
+      border-radius: 28px;
+      padding: 26px 24px;
+      box-shadow: 0 16px 36px rgba(29, 78, 216, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      opacity: 0.92;
       line-height: 1.5;
     }
-    .visual-big {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #991b1b;
-      display: block;
-      margin-bottom: 8px;
-      background: #fef2f2;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid #fecaca;
-    }
 
-    /* Grid Kartu Pilihan */
-    .card-grid {
+    .global-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 14px;
     }
-    .big-card {
+
+    .stat-item { text-align: center; }
+    .stat-val { display: block; font-size: 1.25rem; font-weight: 900; color: #fde047; }
+    .stat-lbl { font-size: 0.74rem; opacity: 0.9; font-weight: 600; }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .pill-btn {
+      border: 2px solid var(--border);
       background: white;
-      border: 3px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 8px;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: 0.15s;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .audio-hint { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+    }
+
+    .subject-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.11);
+      border-color: var(--theme-color, #2563eb);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      background: var(--theme-bg, #eff6ff);
+      border: 1.5px solid var(--theme-border, #bfdbfe);
+    }
+
+    .status-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .status-tag.vip-on { background: #fef3c7; color: #b45309; }
+    .status-tag.completed { background: #dcfce7; color: #15803d; }
+
+    .subject-card h2 { margin: 0 0 6px; font-size: 1.12rem; color: var(--text); }
+    .subject-desc { margin: 0 0 14px; font-size: 0.83rem; color: var(--muted); line-height: 1.45; flex: 1; }
+
+    .prog-wrap { margin-bottom: 14px; }
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--theme-color, #2563eb);
+      transition: width 0.35s ease;
+    }
+
+    .enter-btn {
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-    }
-    .big-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .big-card:active { transform: scale(0.96); }
-    .big-card .ico { font-size: 1.8rem; line-height: 1.1; }
-    .big-card .lbl { font-size: 0.88rem; font-weight: 800; color: var(--text); line-height: 1.25; }
-
-    /* Gerbang VIP */
-    .vip-gate {
-      background: #fffbeb;
-      border: 3px solid #f59e0b;
-      border-radius: 24px;
-      padding: 22px 16px;
-      margin-top: 4px;
-    }
-    .vip-gate h2 { margin: 8px 0; color: #92400e; font-size: 1.2rem; }
-    .vip-gate p { color: #78350f; font-size: 0.9rem; margin-bottom: 14px; line-height: 1.45; }
-    .pin-input {
-      width: 180px;
-      padding: 12px;
-      font-size: 1.5rem;
-      font-weight: 900;
-      text-align: center;
-      letter-spacing: 6px;
-      border: 3px solid #f59e0b;
-      border-radius: 14px;
-      margin-bottom: 12px;
-      outline: none;
-    }
-
-    .btn-next {
-      margin-top: 12px;
       width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 16px;
-      background: var(--success);
-      color: white;
-      font-size: 1.05rem;
+      padding: 11px;
+      border-radius: 14px;
       font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-action-primary {
-      padding: 12px 20px;
-      border: none;
-      border-radius: 16px;
-      background: var(--primary);
+      font-size: 0.88rem;
       color: white;
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
+      background: var(--theme-color, #2563eb);
     }
 
-    .feedback {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 18px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      display: none;
-      text-align: left;
-    }
-    .feedback.ok { display: block; background: var(--success-bg); border: 3px solid var(--success); color: #14532d; }
-    .feedback.err { display: block; background: var(--danger-bg); border: 3px solid var(--danger); color: #7f1d1d; }
-
-    footer {
-      padding: 10px 18px;
-      border-top: 1px solid #e2e8f0;
+    .portal-footer {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      gap: 10px;
+      font-size: 0.8rem;
       color: var(--muted);
     }
-    .reset-link { background: none; border: none; color: var(--danger); text-decoration: underline; cursor: pointer; font-size: 0.78rem; }
+
+    .portal-footer strong { color: var(--text); }
+
+    @media (max-width: 520px) {
+      .hero h1 { font-size: 1.38rem; }
+      .stat-val { font-size: 1.05rem; }
+    }
   </style>
 </head>
 <body>
 
-<div class="app">
-  <header>
-    <div>
-      <h1>Bahasa Indonesia SD</h1>
-      <small>100 Level Berjenjang • Fase A, Fase B & Fase C</small>
+<div class="portal-container">
+  <nav class="top-nav">
+    <a href="./index.html" class="home-btn" onclick="resetToHome(event)">
+      <span>🏠</span>
+      <span>Menu Utama</span>
+    </a>
+    <button type="button" class="refresh-btn" onclick="renderPortal()">
+      🔄 Segarkan Progres
+    </button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">🇮🇩 KURIKULUM MERDEKA • FASE A, B & C (KELAS 1–6 SD/MI)</div>
+    <h1>Portal Belajar Interaktif SD/MI</h1>
+    <p>Pilih mata pelajaran di bawah ini untuk mulai berlatih soal berjenjang lengkap dengan narasi suara, pembahasan instan, dan pelafalan bahasa asing.</p>
+
+    <div class="global-stats">
+      <div class="stat-item">
+        <span class="stat-val" id="statMapel">7 Mapel</span>
+        <span class="stat-lbl">Mata Pelajaran</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="statStars">⭐ 0 / 800</span>
+        <span class="stat-lbl">Total Level Selesai</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="statPercent">0%</span>
+        <span class="stat-lbl">Progres Keseluruhan</span>
+      </div>
     </div>
-    <div class="stars" id="totalStarBadge">⭐ 0 / 100</div>
-  </header>
+  </section>
 
-  <div class="fase-tabs" id="faseTabs"></div>
-  <div class="subtier-bar" id="subtierBar"></div>
-  <div class="level-bar" id="levelBar"></div>
+  <div class="filter-bar">
+    <div class="filter-pills">
+      <button class="pill-btn active" data-cat="all" onclick="setFilter('all', this)">Semua (7)</button>
+      <button class="pill-btn" data-cat="umum" onclick="setFilter('umum', this)">Umum & Sains (4)</button>
+      <button class="pill-btn" data-cat="bahasa-agama" onclick="setFilter('bahasa-agama', this)">Bahasa & Agama (3)</button>
+    </div>
+    <div class="audio-hint">🔊 Mendukung Suara Indonesia, English & Arab</div>
+  </div>
 
-  <div class="stage" id="stage"></div>
+  <main class="catalog-grid" id="catalogGrid"></main>
 
-  <footer>
-    <span>Ketuk 🔊 untuk mendengarkan soal & pembahasan</span>
-    <button class="reset-link" onclick="resetAll()">Reset Progres</button>
+  <footer class="portal-footer">
+    <div>💡 Progres bintang tersimpan otomatis di perangkat ini.</div>
+    <div><strong>PIN Demo Fase B & C:</strong> 2026</div>
   </footer>
 </div>
 
 <script>
-  // PIN Akses untuk membuka Level 31 - 100 (Fase B & Fase C)
-  const ACCESS_PIN = "2026";
-
-  // 1. Mesin Suara Hangat & Natural
-  let currentVoiceScript = "";
-  function speak(text) {
-    currentVoiceScript = text;
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'id-ID';
-    utter.rate = 0.92;
-    utter.pitch = 1.1;
-    window.speechSynthesis.speak(utter);
-  }
-
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  function beep(freq, dur) {
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.frequency.value = freq;
-    g.gain.setValueAtTime(0.1, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + dur);
-  }
-
-  // 2. 100 KOMPETENSI BAHASA INDONESIA SD BERJENJANG (FASE A: 1-30, FASE B: 31-65, FASE C: 66-100)
-  const TOPICS_100 = [
-    // ================= FASE A: LEVEL 1 - 30 (KELAS 1 - 2 SD) =================
-    { f: "Fase A", t: "Mengenal Huruf Vokal", v: "A  •  I  •  U  •  E  •  ❓", q: "Huruf vokal manakah yang melengkapi urutan lima huruf hidup di atas?", opts: [["🔤","Huruf O",1,""],["🔤","Huruf B",0,"Huruf B termasuk huruf konsonan."],["🔤","Huruf K",0,"Huruf K adalah huruf konsonan."]], ok: "Tepat! Lima huruf vokal adalah A, I, U, E, dan O." },
-    { f: "Fase A", t: "Bunyi Awal Kata Benda", v: "🍎 Apel  •  🐔 Ayam  •  ☁️ Awan", q: "Ketiga nama benda di atas diawali dengan bunyi huruf apa?", opts: [["🅰️","Huruf A",1,""],["🅱️","Huruf B",0,"Bunyi awalnya 'a', bukan 'b'."],["🅾️","Huruf O",0,"Apel, ayam, dan awan berawalan huruf A."]], ok: "Benar! Semuanya berawalan huruf A." },
-    { f: "Fase A", t: "Merangkai Suku Kata Terbuka", v: "BU + KU = ❓", q: "Jika suku kata BU digabung dengan KU, kata apa yang terbentuk?", opts: [["📘","BUKU",1,""],["⚽","BOLA",0,"Bola tersusun dari BO dan LA."],["👕","BAJU",0,"Baju tersusun dari BA dan JU."]], ok: "Pintar! BU + KU dibaca BUKU." },
-    { f: "Fase A", t: "Menghitung Jumlah Suku Kata", v: "Kata: MA - TA - HA - RI", q: "Ada berapa suku kata pada kata 'matahari'?", opts: [["4️⃣","4 Suku Kata",1,""],["3️⃣","3 Suku Kata",0,"Hitung ketukannya: ma - ta - ha - ri."],["5️⃣","5 Suku Kata",0,"Ketukannya berjumlah 4 suku kata."]], ok: "Tepat! Ma-ta-ha-ri terdiri dari 4 suku kata." },
-    { f: "Fase A", t: "Mengenal Suku Kata Tertutup", v: "PI - SANG", q: "Manakah kata benda berikut yang diakhiri bunyi sengau 'ng'?", opts: [["🍌","Pisang",1,""],["🍎","Apel",0,"Apel berakhiran huruf 'l'."],["🍈","Melon",0,"Melon berakhiran huruf 'n'."]], ok: "Benar! Kata 'pisang' berakhiran bunyi 'ng'." },
-    { f: "Fase A", t: "Kosakata Anggota Tubuh & Fungsi", v: "👂 Telinga", q: "Apa kegunaan utama anggota tubuh pada gambar di atas?", opts: [["🎶","Mendengar Suara",1,""],["👀","Melihat Warna",0,"Melihat adalah fungsi mata."],["👃","Mencium Bau",0,"Mencium bau adalah fungsi hidung."]], ok: "Tepat! Telinga digunakan untuk mendengar." },
-    { f: "Fase A", t: "Kosakata Benda di Ruang Kelas", v: "🖍️ Kapur & Papan Tulis", q: "Di manakah benda-benda tersebut biasa digunakan?", opts: [["🏫","Di Ruang Kelas",1,""],["🍳","Di Dapur",0,"Di dapur terdapat kompor dan wajan."],["🛏️","Di Kamar Tidur",0,"Papan tulis digunakan guru mengajar di kelas."]], ok: "Benar! Papan tulis ada di ruang kelas." },
-    { f: "Fase A", t: "Mengelompokkan Jenis Hewan", v: "🐟 Ikan  •  🦀 Kepiting  •  🐙 Gurita", q: "Di manakah tempat hidup ketiga hewan tersebut?", opts: [["🌊","Di Dalam Air",1,""],["🌳","Di Atas Pohon",0,"Ikan dan gurita bernapas di dalam air."],["☁️","Di Udara",0,"Hewan tersebut hidup di perairan."]], ok: "Tepat! Ketiganya adalah hewan air." },
-    { f: "Fase A", t: "Kata Sapaan Sopan", v: "🌅 Bertemu Guru di Pagi Hari", q: "Kalimat sapaan yang santun saat bertemu guru pada pagi hari adalah?", opts: [["👋","Selamat pagi, Bu Guru.",1,""],["🏃","Awas, aku mau lewat!",0,"Kalimat tersebut kurang sopan kepada guru."],["😴","Selamat malam, Bu.",0,"Waktu kejadian adalah pagi hari."]], ok: "Bagus! Sapaan pagi diucapkan dengan ramah dan sopan." },
-    { f: "Fase A", t: "Ungkapan Terima Kasih", v: "🎁 Teman Meminjamkan Pensil", q: "Apa yang sebaiknya kamu ucapkan setelah teman meminjamkan pensil?", opts: [["🙏","Terima kasih sudah meminjamkan.",1,""],["😠","Pensilmu warnanya jelek.",0,"Kita harus menghargai kebaikan teman."],["🤫","Diam saja lalu pergi.",0,"Ucapkan terima kasih saat menerima bantuan."]], ok: "Tepat! Mengucap terima kasih adalah perilaku terpuji." },
-    { f: "Fase A", t: "Ungkapan Permintaan Maaf", v: "🥤 Tidak Sengaja Menumpahkan Air Teman", q: "Kalimat santun yang tepat diucapkan saat melakukan kesalahan adalah?", opts: [["🙏","Maaf, aku tidak sengaja. Ayo kubantu lap.",1,""],["🙈","Bukan salahku, mejanya licin!",0,"Mengakui kesalahan dan meminta maaf lebih terpuji."],["😂","Haha, airnya tumpah!",0,"Menertawakan musibah teman tidak sopan."]], ok: "Hebat! Meminta maaf dan membantu membersihkan adalah sikap bertanggung jawab." },
-    { f: "Fase A", t: "Kata Tanya 'Siapa'", v: "❓ ... nama wali kelas kita?", q: "Kata tanya yang tepat untuk menanyakan nama orang adalah?", opts: [["👤","Siapa",1,""],["📍","Di mana",0,"'Di mana' digunakan untuk menanyakan tempat."],["⏰","Kapan",0,"'Kapan' digunakan untuk menanyakan waktu."]], ok: "Benar! Kata tanya 'Siapa' menanyakan orang." },
-    { f: "Fase A", t: "Kata Tanya 'Di Mana'", v: "❓ ... kamu menyimpan tas sekolahmu?", q: "Kata tanya yang tepat untuk menanyakan tempat adalah?", opts: [["📍","Di mana",1,""],["👤","Siapa",0,"'Siapa' untuk menanyakan orang."],["🔢","Berapa",0,"'Berapa' untuk menanyakan jumlah."]], ok: "Tepat! 'Di mana' digunakan untuk menanyakan letak atau tempat." },
-    { f: "Fase A", t: "Kata Tanya 'Kapan'", v: "❓ ... upacara bendera dilaksanakan?", q: "Jawaban pertanyaan di atas adalah 'Setiap hari Senin pagi'. Kata tanya yang tepat adalah?", opts: [["⏰","Kapan",1,""],["❓","Apa",0,"'Apa' menanyakan benda atau peristiwa."],["📍","Ke mana",0,"'Ke mana' menanyakan arah tujuan."]], ok: "Benar! 'Kapan' menanyakan waktu kejadian." },
-    { f: "Fase A", t: "Penggunaan Tanda Tanya (?)", v: "Apakah kamu sudah sarapan ❓", q: "Tanda baca apakah yang wajib diletakkan di akhir kalimat tanya tersebut?", opts: [["❓","Tanda Tanya (?)",1,""],["⏺️","Tanda Titik (.)",0,"Tanda titik digunakan untuk kalimat berita."],["❗","Tanda Seru (!)",0,"Tanda seru digunakan untuk kalimat perintah."]], ok: "Tepat! Kalimat pertanyaan diakhiri tanda tanya (?)." },
-    { f: "Fase A", t: "Penggunaan Tanda Titik (.)", v: "Ibu membeli sayur di pasar ❓", q: "Kalimat berita tersebut harus diakhiri dengan tanda baca apa?", opts: [["⏺️","Tanda Titik (.)",1,""],["❓","Tanda Tanya (?)",0,"Kalimat itu bukan pertanyaan, melainkan pernyataan."],["💬","Tanda Koma (,)",0,"Koma berada di tengah kalimat, bukan penutup."]], ok: "Benar! Kalimat berita diakhiri tanda titik (.)." },
-    { f: "Fase A", t: "Penggunaan Tanda Seru (!)", v: "Buanglah sampah pada tempatnya ❓", q: "Kalimat perintah tersebut diakhiri dengan tanda baca apa?", opts: [["❗","Tanda Seru (!)",1,""],["❓","Tanda Tanya (?)",0,"Kalimat perintah tidak menggunakan tanda tanya."],["⏺️","Tanda Titik (.)",0,"Kalimat perintah diberi tanda seru (!)."]], ok: "Tepat! Kalimat perintah diakhiri tanda seru (!)." },
-    { f: "Fase A", t: "Huruf Kapital Awal Kalimat", v: "kucing itu tidur di kursi.", q: "Manakah penulisan huruf kapital yang benar pada awal kalimat tersebut?", opts: [["✍️","Kucing itu tidur di kursi.",1,""],["✍️","kucing itu tidur di Kursi.",0,"Huruf pertama di awal kalimat wajib kapital."],["✍️","KUCING itu tidur di kursi.",0,"Cukup huruf 'K' di awal kata saja yang kapital."]], ok: "Benar! Awal kalimat selalu diawali huruf kapital." },
-    { f: "Fase A", t: "Huruf Kapital Nama Orang", v: "adikku bernama siti aminah.", q: "Penulisan nama orang yang benar dengan huruf kapital adalah?", opts: [["✍️","Adikku bernama Siti Aminah.",1,""],["✍️","Adikku bernama siti aminah.",0,"Setiap awal kata nama orang menggunakan huruf kapital."],["✍️","adikku bernama Siti aminah.",0,"Awal kalimat dan kedua kata nama orang harus kapital."]], ok: "Tepat! Siti Aminah diawali huruf kapital pada tiap kata namanya." },
-    { f: "Fase A", t: "Huruf Kapital Nama Hari & Bulan", v: "Kami berlibur pada hari minggu bulan juli.", q: "Kata manakah yang seharusnya diawali huruf kapital?", opts: [["📅","Minggu dan Juli",1,""],["📅","Hari dan Bulan",0,"Kata 'hari' dan 'bulan' ditulis kecil, sedangkan namanya kapital."],["📅","Berlibur dan Pada",0,"Nama hari dan nama bulan wajib huruf kapital."]], ok: "Pintar! Nama hari (Minggu) dan bulan (Juli) ditulis kapital." },
-    { f: "Fase A", t: "Lawan Kata (Antonim) Dasar", v: "Siang ↔️ ❓", q: "Apakah lawan kata dari 'siang'?", opts: [["🌙","Malam",1,""],["☀️","Pagi",0,"Pagi adalah waktu sebelum siang."],["🌤️","Sore",0,"Lawan kata siang adalah malam."]], ok: "Benar! Siang berlawanan dengan malam." },
-    { f: "Fase A", t: "Lawan Kata Sifat", v: "Air es itu dingin, sedangkan teh baru diseduh terasa...", q: "Lawan kata 'dingin' yang melengkapi kalimat tersebut adalah?", opts: [["🔥","Panas",1,""],["🧊","Beku",0,"Beku justru sangat dingin."],["💧","Basah",0,"Lawan kata basah adalah kering."]], ok: "Tepat! Lawan kata dingin adalah panas." },
-    { f: "Fase A", t: "Persamaan Kata (Sinonim) Dasar", v: "Bunga di taman terlihat sangat indah.", q: "Kata manakah yang memiliki arti sama dengan 'indah'?", opts: [["🌸","Cantik / Elok",1,""],["🥀","Layu",0,"Layu berarti tidak segar lagi."],["🗑️","Kotor",0,"Kotor adalah lawan kata bersih."]], ok: "Benar! Indah bersinonim dengan cantik atau elok." },
-    { f: "Fase A", t: "Mengenal Kalimat Ajakan", v: "🗣️ Ciri: diawali kata 'Ayo' atau 'Mari'", q: "Manakah yang termasuk kalimat ajakan?", opts: [["🤝","Ayo kita menanam pohon bersama!",1,""],["🚫","Jangan memetik bunga itu!",0,"Kata 'jangan' menandakan kalimat larangan."],["❓","Siapa yang menanam bunga ini?",0,"Ini adalah kalimat tanya."]], ok: "Tepat! Kata 'Ayo' menandakan kalimat ajakan." },
-    { f: "Fase A", t: "Mengenal Kalimat Larangan", v: "🚫 Mencegah perbuatan berbahaya", q: "Manakah kalimat larangan yang santun?", opts: [["⚠️","Jangan bermain di tepi jalan raya!",1,""],["🏃","Ayo berlari di jalan raya!",0,"Itu kalimat ajakan yang berbahaya."],["🚗","Banyak mobil lewat di jalan raya.",0,"Ini kalimat berita."]], ok: "Benar! Kata 'Jangan' menandakan larangan." },
-    { f: "Fase A", t: "Mengenal Kalimat Pujian", v: "🎨 Lukisan temanmu sangat rapi dan berwarna cerah", q: "Kalimat pujian yang tepat untuk temanmu adalah?", opts: [["👏","Wah, lukisanmu rapi dan indah sekali!",1,""],["😒","Lukisanku jauh lebih bagus darimu.",0,"Kalimat tersebut membandingkan dan kurang ramah."],["🖍️","Pinjam krayonmu sebentar.",0,"Ini adalah kalimat permintaan."]], ok: "Tepat! Memuji karya teman membuat teman bersemangat." },
-    { f: "Fase A", t: "Menyusun Kata Acak Menjadi Kalimat", v: "membaca — buku — Rani — cerita", q: "Susunan kalimat yang benar dan bermakna adalah?", opts: [["📖","Rani membaca buku cerita.",1,""],["📖","Buku cerita membaca Rani.",0,"Buku tidak bisa melakukan kegiatan membaca."],["📖","Membaca Rani cerita buku.",0,"Susun dengan pola Subjek - Predikat - Objek."]], ok: "Benar! Rani (Subjek) membaca (Predikat) buku cerita (Objek)." },
-    { f: "Fase A", t: "Kata Depan 'di' (Penunjuk Tempat)", v: "Ayah bekerja ... kantor.", q: "Bagaimana penulisan kata depan 'di' yang benar untuk tempat?", opts: [["📍","di kantor (dipisah)",1,""],["📍","dikantor (digabung)",0,"Kata depan penunjuk tempat ditulis terpisah dari kata berikutnya."],["📍","di-kantor",0,"Tidak perlu tanda hubung."]], ok: "Tepat! 'di' sebagai penunjuk tempat ditulis terpisah: di kantor." },
-    { f: "Fase A", t: "Memahami Isi Bacaan Pendek", v: "Bacaan: 'Dina rajin menggosok gigi sebelum tidur. Gigi Dina bersih dan tidak berlubang.'", q: "Mengapa gigi Dina bersih dan sehat?", opts: [["🪥","Karena rajin menggosok gigi",1,""],["🍬","Karena suka makan permen",0,"Bacaan menjelaskan Dina rajin menggosok gigi."],["😴","Karena tidur sepanjang hari",0,"Yang membuat gigi sehat adalah kebiasaan menggosok gigi."]], ok: "Benar! Informasi tersebut tertulis jelas dalam bacaan." },
-    { f: "Fase A", t: "Menemukan Pesan Moral Cerita", v: "Cerita: 'Semut bekerja keras mengumpulkan makanan sebelum musim hujan tiba, sehingga ia tidak kelaparan.'", q: "Pesan baik apa yang dapat kita tiru dari Semut?", opts: [["🐜","Rajin berusaha dan bersiap sejak awal",1,""],["🛌","Bermalas-malasan saat cuaca cerah",0,"Semut justru bekerja giat sebelum hujan turun."],["🌧️","Takut keluar rumah selamanya",0,"Semut menyiapkan bekal dengan tekun."]], ok: "Luar biasa! Fase A tuntas! Lanjut ke Fase B." },
-
-    // ================= FASE B: LEVEL 31 - 65 (KELAS 3 - 4 SD) =================
-    { f: "Fase B", t: "Menentukan Ide Pokok Paragraf", v: "Paragraf: 'Air sangat penting bagi kehidupan. Manusia butuh air untuk minum. Tumbuhan dan hewan juga memerlukan air.'", q: "Apakah ide pokok (gagasan utama) paragraf tersebut?", opts: [["💧","Air sangat penting bagi kehidupan",1,""],["🥤","Manusia hanya butuh air minum",0,"Itu hanya salah satu kalimat penjelas."],["🌱","Tumbuhan disiram setiap sore",0,"Ide pokok berada pada kalimat utama di awal paragraf."]], ok: "Tepat! Kalimat pertama memuat gagasan utama paragraf." },
-    { f: "Fase B", t: "Kalimat Penjelas (Ide Pendukung)", v: "Ide Pokok: 'Sepeda adalah kendaraan ramah lingkungan.'", q: "Manakah kalimat penjelas yang paling sesuai untuk mendukung ide pokok tersebut?", opts: [["🚲","Sepeda tidak menghasilkan asap knalpot.",1,""],["✈️","Pesawat terbang sangat cepat di udara.",0,"Kalimat tentang pesawat tidak nyambung dengan topik sepeda."],["🍔","Harga roti di toko sangat murah.",0,"Topik ini tidak berkaitan dengan sepeda."]], ok: "Benar! Tidak menghasilkan asap menjelaskan mengapa sepeda ramah lingkungan." },
-    { f: "Fase B", t: "Unsur Kalimat: Subjek (Pelaku)", v: "Kalimat: 'Dokter memeriksa pasien di ruang periksa.'", q: "Siapakah yang menjadi Subjek (pelaku) dalam kalimat tersebut?", opts: [["🩺","Dokter",1,""],["🤒","Pasien",0,"Pasien adalah Objek yang dikenai pekerjaan."],["🏥","Di ruang periksa",0,"Di ruang periksa adalah Keterangan tempat."]], ok: "Tepat! 'Dokter' adalah pelaku tindakan (Subjek)." },
-    { f: "Fase B", t: "Kalimat Transitif (Memerlukan Objek)", v: "Contoh: 'Ibu memasak nasi goreng.'", q: "Manakah kalimat berikut yang merupakan kalimat transitif (memiliki objek)?", opts: [["⚽","Andi menendang bola.",1,""],["😴","Adik tertidur pulas.",0,"'Tertidur' tidak membutuhkan objek (intransitif)."],["🏃","Kakak berlari kencang.",0,"'Berlari' adalah kata kerja intransitif."]], ok: "Benar! 'Bola' adalah objek yang dikenai tindakan menendang." },
-    { f: "Fase B", t: "Kalimat Intransitif (Tanpa Objek)", v: "Ciri: Kata kerja tidak membutuhkan objek di belakangnya", q: "Manakah yang termasuk kalimat intransitif?", opts: [["🐟","Ikan berenang di kolam.",1,""],["📖","Siti membaca komik.",0,"'Komik' adalah objek."],["🍎","Budi mengupas mangga.",0,"'Mangga' adalah objek."]], ok: "Tepat! 'Berenang' tidak memerlukan objek; 'di kolam' adalah keterangan tempat." },
-    { f: "Fase B", t: "Awalan 'me-' pada Kata Dasar", v: "me- + sapu = ❓", q: "Jika kata dasar 'sapu' diberi awalan 'me-', huruf 's' luluh menjadi?", opts: [["🧹","Menyapu",1,""],["🧹","Mensapu",0,"Huruf 's' di awal kata dasar luluh menjadi 'ny' jika bertemu awalan me-."],["🧹","Mesapu",0,"Bentuk bakunya adalah menyapu."]], ok: "Benar! Kata dasar berawalan k, t, s, p luluh saat diberi awalan me-." },
-    { f: "Fase B", t: "Peluluhan Awalan 'me-' (Huruf T)", v: "me- + tulis = ❓", q: "Bagaimana bentuk kata berimbuhan yang benar dari 'me- + tulis'?", opts: [["✍️","Menulis",1,""],["✍️","Mentulis",0,"Huruf 't' pada tulis luluh menjadi 'n'."],["✍️","Metulis",0,"Bentuk yang tepat adalah menulis."]], ok: "Tepat! me- + tulis menjadi menulis." },
-    { f: "Fase B", t: "Awalan 'ber-' pada Kata Dasar", v: "ber- + ajar = ❓", q: "Bentuk khusus kata berimbuhan dari 'ber- + ajar' yang sesuai kaidah bahasa Indonesia adalah?", opts: [["📚","Belajar",1,""],["📚","Berajar",0,"Pada kata 'ajar', awalan ber- berubah menjadi bel-."],["📚","Blajar",0,"Penulisan yang benar adalah belajar."]], ok: "Pintar! ber- + ajar menjadi belajar." },
-    { f: "Fase B", t: "Membedakan 'di' Awalan vs Kata Depan", v: "Buku itu ... oleh Budi.", q: "Penulisan kata kerja pasif yang tepat (digabung) adalah?", opts: [["📕","dibaca (digabung)",1,""],["📕","di baca (dipisah)",0,"Karena 'baca' adalah kata kerja, imbuhan 'di-' harus digabung."],["📕","di-baca",0,"Imbuhan 'di-' pada kata kerja ditulis serangkai."]], ok: "Benar! 'dibaca' adalah kata kerja pasif sehingga penulisannya digabung." },
-    { f: "Fase B", t: "Majas Personifikasi", v: "🍃 'Daun-daun kelapa melambai-lambai tertiup angin.'", q: "Mengapa kalimat di atas disebut majas personifikasi?", opts: [["🌴","Benda mati seolah-olah hidup seperti manusia",1,""],["📏","Membandingkan dua ukuran benda",0,"Personifikasi mengumpamakan benda mati bertingkah laku seperti manusia."],["🔢","Menggunakan angka yang dilebih-lebihkan",0,"Melambai adalah perilaku manusia yang disematkan pada daun."]], ok: "Tepat! Daun diumpamakan bisa melambai seperti manusia." },
-    { f: "Fase B", t: "Kata Homonim (Sama Ejaan, Beda Arti)", v: "1. 'Bisa ular itu sangat berbahaya.'  2. 'Aku bisa berenang.'", q: "Apa perbedaan arti kata 'bisa' pada kedua kalimat tersebut?", opts: [["🐍","Racun ular dan mampu/dapat",1,""],["🐍","Sama-sama berarti racun",0,"Pada kalimat kedua, 'bisa' berarti mampu."],["🐍","Sama-sama berarti tempat",0,"Homonim adalah kata yang sama lafal/ejaannya tetapi berbeda makna."]], ok: "Cerdas! Kata 'bisa' bermakna racun pada kalimat 1 dan mampu pada kalimat 2." },
-    { f: "Fase B", t: "Konjungsi Sebab (Karena)", v: "Rudi tidak masuk sekolah ... ia sedang demam.", q: "Kata hubung (konjungsi) yang tepat untuk menyatakan sebab adalah?", opts: [["🤒","karena",1,""],["🤒","tetapi",0,"'Tetapi' digunakan untuk menyatakan pertentangan."],["🤒","atau",0,"'Atau' digunakan untuk menyatakan pilihan."]], ok: "Benar! Konjungsi 'karena' menghubungkan akibat dengan sebabnya." },
-    { f: "Fase B", t: "Konjungsi Pertentangan (Tetapi)", v: "Dina ingin ikut bermain, ... hujan turun sangat deras.", q: "Kata hubung yang tepat untuk menunjukkan pertentangan kedua bagian kalimat adalah?", opts: [["🌧️","tetapi",1,""],["🌧️","sehingga",0,"'Sehingga' menyatakan akibat."],["🌧️","dan",0,"'Dan' menyatakan penambahan."]], ok: "Tepat! 'Tetapi' menghubungkan dua hal yang berlawanan." },
-    { f: "Fase B", t: "Konjungsi Akibat (Sehingga)", v: "Lani rajin berlatih menari setiap sore ... ia memenangkan lomba.", q: "Kata hubung yang menyatakan hasil atau akibat dari rajin berlatih adalah?", opts: [["🏆","sehingga",1,""],["🏆","walaupun",0,"'Walaupun' menyatakan pertentangan."],["🏆","sedangkan",0,"'Sedangkan' membandingkan dua hal."]], ok: "Benar! Konjungsi 'sehingga' menunjukkan akibat." },
-    { f: "Fase B", t: "Penggunaan Tanda Koma (,) Perincian", v: "Ibu membeli apel jeruk dan mangga.", q: "Manakah peletakan tanda koma yang benar pada perincian lebih dari dua benda?", opts: [["🧺","Ibu membeli apel, jeruk, dan mangga.",1,""],["🧺","Ibu membeli, apel jeruk dan mangga.",0,"Koma diletakkan di antara unsur-unsur perincian."],["🧺","Ibu membeli apel jeruk, dan mangga.",0,"Sebelum 'jeruk' juga perlu diberi tanda koma."]], ok: "Tepat! Tanda koma memisahkan setiap item dalam perincian." },
-    { f: "Fase B", t: "Penggunaan Tanda Petik (\"...\")", v: "Ayah berkata ... Jangan lupa mengunci pintu.", q: "Tanda baca apakah yang mengapit ucapan langsung seseorang?", opts: [["💬","Tanda Petik (\"...\")",1,""],["💬","Tanda Kurung ((...))",0,"Tanda kurung digunakan untuk keterangan tambahan."],["💬","Tanda Garis Miring (/)",0,"Ucapan langsung diapit tanda petik dua."]], ok: "Benar! Kutipan langsung diapit tanda petik (\"...\")." },
-    { f: "Fase B", t: "Membedakan Fakta dan Opini", v: "1. Indonesia memiliki dua musim.  2. Musim hujan adalah musim paling menyenangkan.", q: "Manakah pernyataan yang merupakan OPINI (pendapat)?", opts: [["💭","Kalimat nomor 2",1,""],["💭","Kalimat nomor 1",0,"Indonesia beriklim tropis dengan dua musim adalah fakta geografis."],["💭","Keduanya fakta",0,"Rasa menyenangkan bersifat subjektif bagi tiap orang."]], ok: "Tepat! Kalimat 2 berisi penilaian pribadi (opini)." },
-    { f: "Fase B", t: "Kalimat Efektif (Tidak Boros Kata)", v: "Tidak efektif: 'Para siswa-siswa sedang berbaris di lapangan.'", q: "Perbaikan kalimat efektif yang tepat (tidak mengulang kata jamak) adalah?", opts: [["🏫","Para siswa sedang berbaris di lapangan.",1,""],["🏫","Para banyak siswa-siswa berbaris.",0,"Kata 'para' sudah bermakna banyak sehingga 'siswa' tidak perlu diulang."],["🏫","Siswa-siswa para berbaris di lapangan.",0,"Cukup gunakan 'Para siswa' atau 'Siswa-siswa'."]], ok: "Cerdas! Menghilangkan pengulangan kata jamak membuat kalimat efektif." },
-    { f: "Fase B", t: "Memahami Petunjuk Arah & Denah", v: "🧭 Rumah Budi menghadap ke Selatan. Sekolah berada tepat di sebelah kanan rumah Budi.", q: "Jika keluar dari pintu rumah menghadap Selatan, arah kananmu adalah arah mata angin apa?", opts: [["⬅️","Barat",1,""],["➡️","Timur",0,"Jika menghadap Selatan, sebelah kiri adalah Timur dan kanan adalah Barat."],["⬆️","Utara",0,"Utara berada di belakang rumah."]], ok: "Tepat! Menghadap Selatan membuat arah Barat berada di sebelah kanan." },
-    { f: "Fase B", t: "Membaca Teks Petunjuk (Prosedur)", v: "Langkah membuat teh: 1. Masukkan teh celup. 2. Tuang air panas. 3. Tambahkan gula dan aduk.", q: "Apa yang terjadi jika langkah ke-2 (air panas) diganti air dingin?", opts: [["🍵","Teh dan gula sulit larut sempurna",1,""],["🍵","Teh langsung mendidih",0,"Air dingin tidak membuat teh terekstrak maksimal."],["🍵","Gelas menjadi pecah",0,"Air panas membantu melarutkan teh dan gula."]], ok: "Benar! Urutan dan bahan dalam teks prosedur memengaruhi hasil akhir." },
-    { f: "Fase B", t: "Mengenal Rima dalam Puisi", v: "Pergi ke sawah menanam padi (a) / Pulang ke rumah senang di hati (a)", q: "Persamaan bunyi di akhir baris puisi tersebut disebut?", opts: [["🎶","Rima / Sajak",1,""],["🎶","Judul",0,"Judul adalah nama karangan."],["🎶","Alur",0,"Alur adalah jalan cerita."]], ok: "Tepat! Persamaan bunyi di akhir baris disebut rima." },
-    { f: "Fase B", t: "Memahami Isi Puisi Anak", v: "Puisi: 'Engkau pelita dalam gulita / Membimbing kami membaca dunia'", q: "Siapakah sosok yang digambarkan sebagai 'pelita' dalam penggalan puisi tersebut?", opts: [["👩‍🏫","Guru",1,""],["👨‍🚒","Pemadam Kebakaran",0,"Kata kunci 'membimbing kami membaca dunia' merujuk pada guru."],["👨‍🌾","Petani",0,"Sosok pendidik yang membimbing belajar adalah guru."]], ok: "Benar! Guru diibaratkan pelita yang menerangi ilmu." },
-    { f: "Fase B", t: "Kata Sifat (Adjektiva)", v: "Anak yang rajin dan jujur disayangi teman.", q: "Kata manakah yang termasuk kata sifat dalam kalimat tersebut?", opts: [["✨","Rajin dan jujur",1,""],["✨","Anak dan teman",0,"'Anak' dan 'teman' adalah kata benda (nomina)."],["✨","Disayangi",0,"'Disayangi' adalah kata kerja pasif."]], ok: "Tepat! 'Rajin' dan 'jujur' menerangkan sifat seseorang." },
-    { f: "Fase B", t: "Kata Kerja (Verba)", v: "Nelayan menangkap ikan di laut lepas.", q: "Kata manakah yang menunjukkan aktivitas atau kata kerja?", opts: [["🎣","Menangkap",1,""],["🎣","Nelayan",0,"Nelayan adalah pelaku (kata benda)."],["🎣","Laut",0,"Laut adalah nama tempat."]], ok: "Benar! 'Menangkap' adalah kata kerja." },
-    { f: "Fase B", t: "Kalimat Anjuran / Saran", v: "Temanmu sering lupa membawa jadwal pelajaran.", q: "Kalimat saran yang sopan menggunakan kata 'sebaiknya' adalah?", opts: [["💡","Sebaiknya kamu menempel jadwal di meja belajar.",1,""],["💡","Kamu memang pelupa sekali!",0,"Itu bukan saran, melainkan celaan."],["💡","Jangan sekolah lagi kalau lupa!",0,"Saran harus memberi solusi yang membangun."]], ok: "Tepat! Saran disampaikan dengan santun dan memberi solusi." },
-    { f: "Fase B", t: "Memahami Informasi Poster Layanan", v: "Poster: 'Matikan Keran Air Setelah Digunakan! Hemat Air, Selamatkan Bumi.'", q: "Siapakah sasaran pembaca poster tersebut?", opts: [["🌍","Semua pengguna air di rumah maupun sekolah",1,""],["🌍","Hanya petugas pemadam kebakaran",0,"Poster imbauan umum ditujukan kepada seluruh masyarakat."],["🌍","Hanya nelayan di laut",0,"Semua orang perlu menghemat air bersih."]], ok: "Benar! Poster layanan masyarakat ditujukan untuk seluruh pembaca." },
-    { f: "Fase B", t: "Menentukan Topik Wawancara", v: "Pertanyaan: 'Sejak kapan Bapak mulai menanam padi organik dan bagaimana cara merawatnya?'", q: "Siapakah narasumber yang paling tepat untuk pertanyaan wawancara tersebut?", opts: [["👨‍🌾","Petani",1,""],["👨‍⚕️","Dokter Gigi",0,"Pertanyaan membahas cara menanam padi."],["👮","Polisi Lalu Lintas",0,"Narasumber yang ahli di bidang pertanian adalah petani."]], ok: "Tepat! Narasumber dipilih sesuai keahliannya." },
-    { f: "Fase B", t: "Kata Ganti Orang", v: "'Rina dan Sinta pergi ke perpustakaan. ... meminjam buku cerita.'", q: "Kata ganti orang yang tepat untuk menggantikan 'Rina dan Sinta' adalah?", opts: [["👭","Mereka",1,""],["👭","Dia",0,"'Dia' digunakan untuk satu orang saja."],["👭","Kami",0,"'Kami' menyertakan pembicara."]], ok: "Benar! 'Mereka' digunakan untuk menggantikan dua orang atau lebih." },
-    { f: "Fase B", t: "Singkatan Umum Sehari-hari", v: "Singkatan: SD, SMP, SMA", q: "Bagaimana aturan penulisan singkatan nama lembaga tersebut?", opts: [["🔠","Huruf kapital semua tanpa tanda titik",1,""],["🔠","Huruf kecil semua",0,"Singkatan nama lembaga ditulis dengan huruf kapital."],["🔠","Diberi titik di setiap huruf (S.D.)",0,"Singkatan resmi lembaga tidak memakai tanda titik."]], ok: "Tepat! SD, SMP, SMA ditulis kapital tanpa tanda titik." },
-    { f: "Fase B", t: "Menarik Kesimpulan Paragraf", v: "Bacaan: 'Sampah plastik sulit terurai tanah. Jika dibuang ke sungai, plastik menyumbat aliran air dan merusak ekosistem ikan.'", q: "Kesimpulan yang tepat dari bacaan tersebut adalah?", opts: [["♻️","Membuang sampah plastik sembarangan merusak lingkungan",1,""],["♻️","Sampah plastik menjadi makanan ikan",0,"Plastik justru merusak ekosistem ikan."],["♻️","Sungai adalah tempat membuang plastik",0,"Kesimpulan merangkum dampak buruk sampah plastik."]], ok: "Hebat! Fase B tuntas! Lanjut ke Fase C." },
-
-    // ================= FASE C: LEVEL 66 - 100 (KELAS 5 - 6 SD) =================
-    { f: "Fase C", t: "Unsur Intrinsik: Tokoh Protagonis", v: "Tokoh cerita yang memiliki watak baik, suka menolong, dan menjadi teladan.", q: "Disebut apakah peran tokoh berwatak baik dalam sebuah cerita?", opts: [["🌟","Protagonis",1,""],["🌟","Antagonis",0,"Antagonis adalah tokoh penentang atau berwatak buruk."],["🌟","Figuran",0,"Figuran adalah tokoh pelengkap."]], ok: "Tepat! Protagonis adalah tokoh utama yang mendukung kebaikan." },
-    { f: "Fase C", t: "Unsur Intrinsik: Latar (Setting)", v: "Kutipan: 'Ketika matahari terbenam di ufuk barat, nelayan itu menambatkan perahunya di dermaga.'", q: "Latar waktu dan tempat pada kutipan cerita tersebut adalah?", opts: [["🌅","Sore hari di dermaga",1,""],["🌅","Pagi hari di pegunungan",0,"Matahari terbenam menunjukkan waktu sore/senja dan dermaga adalah tempatnya."],["🌅","Siang hari di pasar",0,"Perhatikan kata 'matahari terbenam' dan 'dermaga'."]], ok: "Benar! Latar waktunya sore hari dan tempatnya di dermaga." },
-    { f: "Fase C", t: "Unsur Intrinsik: Amanat Cerita", v: "Pesan moral yang ingin disampaikan pengarang kepada pembaca melalui cerita.", q: "Disebut apakah pesan kebaikan dalam sebuah karya sastra?", opts: [["📜","Amanat",1,""],["📜","Judul",0,"Judul adalah kepala karangan."],["📜","Alur",0,"Alur adalah rangkaian peristiwa."]], ok: "Tepat! Amanat adalah pesan moral cerita." },
-    { f: "Fase C", t: "Kata Baku vs Tidak Baku (EYD V)", v: "Apotik  •  Nasihat  •  Praktek  •  Ijin", q: "Manakah satu-satunya kata BAKU yang benar sesuai Kamus Besar Bahasa Indonesia (KBBI)?", opts: [["📘","Nasihat",1,""],["📘","Apotik",0,"Bentuk bakunya adalah 'Apotek'."],["📘","Praktek",0,"Bentuk bakunya adalah 'Praktik'."]], ok: "Pintar! 'Nasihat' adalah bentuk baku (bukan nasehat)." },
-    { f: "Fase C", t: "Identifikasi Kata Baku Lanjutan", v: "Aktifitas  •  Kualitas  •  Jadual  •  Resiko", q: "Manakah penulisan kata BAKU yang tepat di antara pilihan berikut?", opts: [["📘","Kualitas",1,""],["📘","Aktifitas",0,"Bentuk bakunya adalah 'Aktivitas' (memakai huruf v)."],["📘","Resiko",0,"Bentuk bakunya adalah 'Risiko'."]], ok: "Benar! 'Kualitas' adalah kata baku (bukan kwalitas)." },
-    { f: "Fase C", t: "Kalimat Langsung ke Tidak Langsung", v: "Langsung: Ibu berkata, \"Belajarlah dengan tekun!\"", q: "Jika diubah menjadi kalimat tidak langsung, bentuk yang tepat adalah?", opts: [["🗣️","Ibu menasihati agar aku belajar dengan tekun.",1,""],["🗣️","Ibu berkata, belajarlah dengan tekun.",0,"Kalimat tidak langsung tidak lagi memakai tanda petik dan berubah sudut pandangnya."],["🗣️","\"Ibu menyuruh belajar dengan tekun.\"",0,"Tanda petik dihilangkan pada kalimat tidak langsung."]], ok: "Tepat! Kalimat tidak langsung melaporkan ucapan tanpa tanda petik." },
-    { f: "Fase C", t: "Makna Ungkapan (Idiom)", v: "Kalimat: 'Pengusaha itu gulung tikar karena tidak jujur kepada pelanggan.'", q: "Apa makna ungkapan 'gulung tikar' pada kalimat tersebut?", opts: [["📉","Bangkrut / Tutup Usaha",1,""],["📉","Membersihkan Lantai",0,"'Gulung tikar' adalah ungkapan kiasan, bukan arti sebenarnya."],["📉","Pindah Rumah Baru",0,"Gulung tikar bermakna mengalami kerugian hingga usahanya tutup."]], ok: "Benar! Gulung tikar artinya bangkrut." },
-    { f: "Fase C", t: "Makna Ungkapan 'Besar Kepala'", v: "Kalimat: 'Meskipun juara kelas, Nadia tidak pernah besar kepala.'", q: "Apa arti ungkapan 'besar kepala'?", opts: [["👑","Sombong / Angkuh",1,""],["👑","Sakit Kepala",0,"Besar kepala adalah kiasan sifat sombong."],["👑","Cerdas Sekali",0,"Nadia tetap rendah hati dan tidak sombong."]], ok: "Tepat! Besar kepala berarti sombong." },
-    { f: "Fase C", t: "Memahami Peribahasa", v: "Peribahasa: 'Air beriak tanda tak dalam.'", q: "Apakah makna peribahasa tersebut?", opts: [["🌊","Orang yang banyak bicara biasanya kurang ilmunya",1,""],["🌊","Sungai yang dangkal tidak ada ikannya",0,"Peribahasa memiliki makna kiasan tentang sifat manusia."],["🌊","Air laut selalu berombak besar",0,"Orang berilmu tinggi biasanya tenang seperti air dalam."]], ok: "Cerdas! Banyak bicara tanpa isi diibaratkan air beriak yang dangkal." },
-    { f: "Fase C", t: "Peribahasa 'Tong Kosong Nyaring Bunyinya'", v: "Peribahasa klasik tentang pengetahuan", q: "Peribahasa manakah yang memiliki arti sama dengan 'Air beriak tanda tak dalam'?", opts: [["🥁","Tong kosong nyaring bunyinya",1,""],["🥁","Sedia payung sebelum hujan",0,"Sedia payung sebelum hujan artinya bersiap sebelum bahaya datang."],["🥁","Berakit-rakit ke hulu",0,"Itu bermakna bersusah-susah dahulu sebelum senang."]], ok: "Benar! Keduanya menyindir orang yang banyak bicara tetapi sedikit ilmunya." },
-    { f: "Fase C", t: "Struktur Pantun (Sampiran & Isi)", v: "1. Jalan-jalan ke Kota Blitar / 2. Jangan lupa membeli sukun / 3. Jika ingin menjadi pintar / 4. Belajarlah dengan tekun", q: "Baris nomor berapakah yang merupakan ISI (pesan utama) pantun tersebut?", opts: [["📜","Baris ke-3 dan ke-4",1,""],["📜","Baris ke-1 dan ke-2",0,"Baris 1 dan 2 adalah sampiran pengantar rima."],["📜","Baris ke-1 dan ke-4",0,"Isi pantun selalu terletak pada dua baris terakhir."]], ok: "Tepat! Baris 1–2 adalah sampiran, sedangkan baris 3–4 adalah isi pantun." },
-    { f: "Fase C", t: "Jenis-Jenis Pantun", v: "Isi: 'Jika kamu rajin menabung / Kelak hidupmu akan beruntung'", q: "Berdasarkan isinya, pantun tersebut termasuk jenis pantun apa?", opts: [["💡","Pantun Nasihat",1,""],["💡","Pantun Jenaka",0,"Pantun jenaka berisi hal lucu atau humor."],["💡","Pantun Teka-teki",0,"Pantun teka-teki berisi pertanyaan untuk ditebak."]], ok: "Benar! Pantun yang berisi anjuran kebaikan disebut pantun nasihat." },
-    { f: "Fase C", t: "Ciri Teks Eksplanasi Ilmiah", v: "Contoh: Proses Terjadinya Hujan & Terjadinya Pelangi", q: "Apakah tujuan utama dari teks eksplanasi?", opts: [["🔬","Menjelaskan proses terjadinya fenomena alam atau sosial",1,""],["🔬","Mempromosikan barang dagangan",0,"Promosi adalah tujuan teks iklan."],["🔬","Menceritakan kisah dongeng fiksi",0,"Teks eksplanasi bersifat faktual dan ilmiah."]], ok: "Tepat! Teks eksplanasi memaparkan proses sebab-akibat suatu fenomena." },
-    { f: "Fase C", t: "Ciri Teks Persuasi (Ajakan)", v: "Kalimat: 'Mari kurangi penggunaan plastik sekali pakai demi kelestarian laut kita!'", q: "Mengapa kalimat di atas termasuk teks persuasi?", opts: [["📣","Membujuk dan mengajak pembaca melakukan sesuatu",1,""],["📣","Hanya melaporkan hasil pengamatan",0,"Kata 'mari' bertujuan memengaruhi pembaca."],["📣","Menceritakan pengalaman masa lalu",0,"Teks persuasi bersifat mengajak."]], ok: "Benar! Persuasi bertujuan meyakinkan dan mengajak pembaca." },
-    { f: "Fase C", t: "Memahami Struktur Formulir", v: "Bagian Formulir: Nama Lengkap, Tempat/Tanggal Lahir, Alamat, Tanda Tangan", q: "Mengapa pengisian formulir pendaftaran harus menggunakan data yang jujur dan sesuai identitas resmi?", opts: [["📋","Agar data sah dan memudahkan verifikasi administrasi",1,""],["📋","Supaya tulisan terlihat penuh",0,"Keabsahan data sangat penting dalam administrasi."],["📋","Agar bisa diganti setiap hari",0,"Data identitas harus konsisten dengan akta/kartu identitas."]], ok: "Tepat! Data yang valid menjamin keabsahan pendaftaran." },
-    { f: "Fase C", t: "Membedakan Surat Resmi dan Surat Pribadi", v: "Ciri: Memiliki Kop Surat, Nomor Surat, Lampiran, dan Stempel Instansi", q: "Termasuk jenis surat apakah yang memiliki ciri-ciri tersebut?", opts: [["🏢","Surat Resmi (Dinas)",1,""],["🏢","Surat Pribadi untuk Sahabat",0,"Surat pribadi tidak memakai kop surat maupun nomor surat."],["🏢","Kartu Ucapan Ulang Tahun",0,"Kop dan nomor surat adalah ciri surat resmi instansi."]], ok: "Benar! Surat resmi dikeluarkan oleh lembaga/instansi dengan format baku." },
-    { f: "Fase C", t: "Penulisan Tanggal Surat yang Benar", v: "Tempat: Cirebon • Tanggal: 17 Agustus 2026", q: "Manakah penulisan tempat dan tanggal surat yang tepat sesuai kaidah EYD?", opts: [["📅","Cirebon, 17 Agustus 2026",1,""],["📅","Cirebon, 17 Agustus 2026.",0,"Penulisan tanggal surat tidak diakhiri tanda titik."],["📅","cirebon 17 agustus 2026",0,"Nama kota dan bulan diawali huruf kapital serta dipisah koma."]], ok: "Tepat! Cirebon, 17 Agustus 2026 (tanpa titik di akhir)." },
-    { f: "Fase C", t: "Memahami Informasi Grafik / Infografik", v: "Infografik: '70% Tubuh Manusia Terdiri dari Air • Minum 8 Gelas Sehari'", q: "Informasi tersirat yang dapat disimpulkan dari infografik tersebut adalah?", opts: [["🥤","Kekurangan minum air dapat mengganggu fungsi tubuh",1,""],["🥤","Manusia tidak perlu makan nasi",0,"Infografik fokus pada pentingnya asupan air bagi tubuh."],["🥤","Air hanya dibutuhkan saat berolahraga",0,"Kebutuhan 8 gelas berlaku setiap hari."]], ok: "Cerdas! Kesimpulan tersirat diambil dari hubungan fakta dalam infografik." },
-    { f: "Fase C", t: "Membedakan Kalimat Utama dan Kalimat Penjelas", v: "1. Sampah organik dapat diolah menjadi pupuk kompos. 2. Daun kering dan sisa sayuran dikumpulkan dalam lubang biopori. 3. Setelah membusuk, bahan itu menyuburkan tanaman.", q: "Kalimat nomor berapakah yang menjadi kalimat utama?", opts: [["1️⃣","Kalimat nomor 1",1,""],["2️⃣","Kalimat nomor 2",0,"Kalimat 2 menjelaskan cara pengolahannya."],["3️⃣","Kalimat nomor 3",0,"Kalimat 3 menjelaskan hasil akhirnya."]], ok: "Benar! Kalimat 1 bersifat umum dan dijelaskan oleh kalimat 2 dan 3." },
-    { f: "Fase C", t: "Jenis Paragraf Deduktif vs Induktif", v: "Paragraf dengan kalimat utama berada di AWAL paragraf.", q: "Disebut apakah paragraf yang gagasan utamanya terletak di awal?", opts: [["⬆️","Paragraf Deduktif",1,""],["⬇️","Paragraf Induktif",0,"Induktif memiliki kalimat utama di akhir paragraf."],["↔️","Paragraf Campuran",0,"Campuran memiliki gagasan utama di awal dan ditegaskan lagi di akhir."]], ok: "Tepat! Deduktif = depan (awal paragraf)." },
-    { f: "Fase C", t: "Kata Serapan dari Bahasa Asing", v: "Kata: 'Teknologi' (dari 'Technology') dan 'Sistem' (dari 'System')", q: "Bagaimana prinsip penulisan kata serapan bahasa asing dalam bahasa Indonesia?", opts: [["🌐","Disesuaikan dengan ejaan dan pelafalan bahasa Indonesia",1,""],["🌐","Harus selalu ditulis dalam bahasa Inggris asli",0,"Kata yang sudah diserap baku ditulis sesuai ejaan bahasa Indonesia."],["🌐","Tidak boleh dipakai dalam buku pelajaran",0,"Kata serapan memperkaya kosakata ilmiah bahasa Indonesia."]], ok: "Benar! Kata serapan disesuaikan kaidah ejaan Indonesia (contoh: sistem, bukan system)." },
-    { f: "Fase C", t: "Sinonim Kata Ilmiah / Formal", v: "Kalimat: 'Pemerintah melakukan EVAKUASI warga dari daerah rawan banjir.'", q: "Apa arti kata 'evakuasi' pada kalimat berita tersebut?", opts: [["🚑","Pemindahan ke tempat yang aman",1,""],["🚑","Pembangunan jembatan baru",0,"Evakuasi berarti memindahkan penduduk dari lokasi berbahaya ke tempat aman."],["🚑","Pembagian bibit tanaman",0,"Arti evakuasi adalah pengungsian atau pemindahan ke tempat aman."]], ok: "Tepat! Evakuasi berarti pemindahan ke tempat aman." },
-    { f: "Fase C", t: "Antonim Kata Formal", v: "Kata: 'Mayoritas' (Sebagian Besar)", q: "Apakah lawan kata (antonim) dari 'mayoritas'?", opts: [["📊","Minoritas (Sebagian Kecil)",1,""],["📊","Prioritas",0,"Prioritas berarti hal yang diutamakan."],["📊","Kualitas",0,"Lawan kata mayoritas adalah minoritas."]], ok: "Benar! Mayoritas berlawanan dengan minoritas." },
-    { f: "Fase C", t: "Penggunaan Kata Hubung Antarkalimat", v: "'Cuaca hari ini sangat mendung. ..., panitia tetap menyiapkan tenda cadangan.'", q: "Kata hubung antarkalimat yang tepat (diikuti tanda koma) adalah?", opts: [["⛺","Oleh karena itu",1,""],["⛺","Dan",0,"'Dan' adalah konjungsi intrakalimat, tidak diawali di awal kalimat."],["⛺","Tetapi",0,"Untuk antarkalimat digunakan 'Namun,' atau 'Oleh karena itu,'."]], ok: "Tepat! 'Oleh karena itu,' menghubungkan dua kalimat secara logis." },
-    { f: "Fase C", t: "Majas Hiperbola (Melebih-lebihkan)", v: "Kalimat: 'Suaranya menggelegar membelah angkasa saat bersorak.'", q: "Mengapa kalimat tersebut menggunakan majas hiperbola?", opts: [["⚡","Melebih-lebihkan kenyataan untuk memberi kesan kuat",1,""],["⚡","Membandingkan dua benda secara langsung",0,"Suara manusia tidak mungkin membelah angkasa secara harfiah."],["⚡","Menghaluskan kata yang kasar",0,"Hiperbola adalah gaya bahasa yang melebih-lebihkan."]], ok: "Benar! Hiperbola menyatakan sesuatu secara berlebihan." },
-    { f: "Fase C", t: "Majas Metafora (Perbandingan Langsung)", v: "Kalimat: 'Buku adalah jendela dunia.'", q: "Apa makna majas metafora 'jendela dunia' pada kalimat tersebut?", opts: [["🌍","Buku membuka wawasan kita tentang berbagai hal di dunia",1,""],["🌍","Buku dipasang di dinding rumah seperti kaca",0,"Metafora membandingkan dua hal secara langsung tanpa kata 'seperti'."],["🌍","Buku hanya dijual di luar negeri",0,"Membaca buku membuat kita mengenal dunia luas."]], ok: "Tepat! Metafora menyamakan buku dengan jendela pembuka wawasan." },
-    { f: "Fase C", t: "Menilai Kredibilitas Sumber Informasi", v: "Berita A: Dari situs resmi lembaga kesehatan. Berita B: Pesan tanpa penulis di grup.", q: "Berita manakah yang lebih layak dipercaya dan dijadikan rujukan?", opts: [["✅","Berita A karena bersumber dari lembaga resmi",1,""],["✅","Berita B karena lebih pendek",0,"Panjang pendek berita tidak menentukan kebenarannya."],["✅","Keduanya sama-sama benar",0,"Informasi valid harus memiliki sumber yang jelas dan tepercaya."]], ok: "Cerdas! Selalu periksa kejelasan sumber dan penulis informasi." },
-    { f: "Fase C", t: "Struktur Pidato Persuasif", v: "Bagian Pidato: 1. Salam Pembuka  2. Pendahuluan  3. Isi Pidato  4. Penutup", q: "Pada bagian manakah ajakan utama dan pesan penting pidato disampaikan?", opts: [["🎤","Bagian Isi Pidato",1,""],["🎤","Salam Pembuka",0,"Salam pembuka berisi sapaan penghormatan kepada hadirin."],["🎤","Daftar Pustaka",0,"Pidato tidak memiliki daftar pustaka."]], ok: "Benar! Gagasan utama dan ajakan berada di bagian isi pidato." },
-    { f: "Fase C", t: "Mengubah Puisi Menjadi Prosa (Parafrase)", v: "Puisi: 'Mentari pagi menyapa hangat / Membakar semangat jiwa yang penat'", q: "Makna parafrase yang tepat dari dua larik puisi tersebut adalah?", opts: [["☀️","Sinar matahari pagi memberikan semangat baru untuk beraktivitas",1,""],["☀️","Matahari pagi membakar rumah warga",0,"Kata 'membakar semangat' bermakna kiasan menumbuhkan semangat."],["☀️","Malam hari terasa sangat dingin",0,"Puisi menggambarkan suasana pagi hari."]], ok: "Tepat! Parafrase mengubah bahasa kias puisi menjadi kalimat biasa yang jelas." },
-    { f: "Fase C", t: "Analisis Ringkasan & Sintesis Bacaan", v: "Bacaan: 'Hutan mangrove menahan gelombang abrasi pantai. Selain itu, akar bakau menjadi tempat berkembang biak ikan dan kepiting.'", q: "Ringkasan paling lengkap yang mencakup seluruh gagasan bacaan adalah?", opts: [["🌿","Hutan mangrove mencegah abrasi pantai sekaligus menjadi habitat biota laut",1,""],["🌿","Hutan mangrove hanya tempat hidup kepiting",0,"Ringkasan harus mencakup fungsi penahan abrasi dan habitat biota laut."],["🌿","Gelombang laut merusak semua pohon bakau",0,"Justru pohon bakau menahan gelombang abrasi."]], ok: "Luar biasa! Seluruh 100 Level Bahasa Indonesia SD (Fase A – C) Tuntas!" }
-  ];
-
-  // Susun array LEVELS 1 - 100 (Fase A: Lv 1-30 Gratis, Fase B & C: Lv 31-100 VIP)
-  const LEVELS = TOPICS_100.map((item, idx) => {
-    const id = idx + 1;
-    return {
-      id,
-      fase: item.f,
-      isVip: id > 30,
-      shortPrompt: `Lv ${id}: ${item.t}`,
-      voicePrompt: `${item.t}. ${item.q}`,
-      visual: item.v,
-      context: item.q,
-      options: item.opts.map(o => ({ ico: o[0], lbl: o[1], ok: o[2] === 1, err: o[3] })),
-      winMsg: item.ok
-    };
-  });
-
-  // Konfigurasi Rentang Fase SD
-  const FASES = [
-    { id: "Fase A", label: "Fase A", sub: "Kelas 1–2 (Lv 1–30)", start: 1, end: 30 },
-    { id: "Fase B", label: "Fase B", sub: "Kelas 3–4 (Lv 31–65)", start: 31, end: 65 },
-    { id: "Fase C", label: "Fase C", sub: "Kelas 5–6 (Lv 66–100)", start: 66, end: 100 }
-  ];
-
-  // 3. State Progres Tersimpan (Kunci localStorage terpisah dari Matematika)
-  const defaultState = {
-    unlocked: 1,
-    done: [],
-    vip: false,
-    currentLvl: 1,
-    activeFaseIdx: 0,
-    activeSubPage: 0
-  };
-
-  let appState = JSON.parse(localStorage.getItem('bahasaIndonesiaSD100V1')) || defaultState;
-
-  function saveState() {
-    localStorage.setItem('bahasaIndonesiaSD100V1', JSON.stringify(appState));
-  }
-
-  function resetAll() {
-    localStorage.removeItem('bahasaIndonesiaSD100V1');
-    appState = JSON.parse(JSON.stringify(defaultState));
-    render();
-  }
-
-  function renderFaseTabs() {
-    const tabsEl = document.getElementById('faseTabs');
-    tabsEl.innerHTML = '';
-
-    FASES.forEach((f, idx) => {
-      const doneInFase = appState.done.filter(id => id >= f.start && id <= f.end).length;
-      const totalInFase = f.end - f.start + 1;
-      const btn = document.createElement('button');
-      btn.className = `f-tab ${appState.activeFaseIdx === idx ? 'active' : ''}`;
-      btn.innerHTML = `
-        ${f.label}
-        <small>${f.sub.split(' ')[0]} ${f.sub.split(' ')[1]} • ⭐${doneInFase}/${totalInFase}</small>
-      `;
-      btn.onclick = () => {
-        appState.activeFaseIdx = idx;
-        appState.activeSubPage = 0;
-        appState.currentLvl = f.start;
-        saveState();
-        render();
-      };
-      tabsEl.appendChild(btn);
-    });
-
-    document.getElementById('totalStarBadge').textContent = `⭐ ${appState.done.length} / 100`;
-  }
-
-  function renderSubtierBar() {
-    const subBar = document.getElementById('subtierBar');
-    subBar.innerHTML = '';
-    const fase = FASES[appState.activeFaseIdx];
-    const totalLevels = fase.end - fase.start + 1;
-    const pageCount = Math.ceil(totalLevels / 10);
-
-    for (let p = 0; p < pageCount; p++) {
-      const s = fase.start + p * 10;
-      const e = Math.min(fase.end, s + 9);
-      const btn = document.createElement('button');
-      btn.className = `subtier-btn ${appState.activeSubPage === p ? 'active' : ''}`;
-      const crown = s > 30 ? ' 👑' : '';
-      btn.textContent = `Lv ${s}–${e}${crown}`;
-      btn.onclick = () => {
-        appState.activeSubPage = p;
-        appState.currentLvl = s;
-        saveState();
-        render();
-      };
-      subBar.appendChild(btn);
+  const SUBJECTS = [
+    {
+      id: "bahasa-indonesia",
+      title: "Bahasa Indonesia",
+      folder: "./bahasa-indonesia/index.html",
+      icon: "📕",
+      category: "bahasa-agama",
+      totalLevels: 100,
+      freeLevels: 30,
+      storageKeys: ["bahasaIndoSD100V1", "bIndoSD100V1", "indoSD100V1"],
+      desc: "Membaca permulaan, suku kata, kosakata baku, kalimat efektif, majas, hingga ide pokok paragraf.",
+      themeColor: "#dc2626",
+      themeBg: "#fef2f2",
+      themeBorder: "#fecaca"
+    },
+    {
+      id: "matematika",
+      title: "Matematika",
+      folder: "./matematika/index.html",
+      icon: "🔢",
+      category: "umum",
+      totalLevels: 100,
+      freeLevels: 30,
+      storageKeys: ["mathSD100V1", "matematikaSD100V1"],
+      desc: "Berhitung, nilai tempat, perkalian & pembagian, pecahan, bangun datar/ruang, hingga satuan waktu & kecepatan.",
+      themeColor: "#2563eb",
+      themeBg: "#eff6ff",
+      themeBorder: "#bfdbfe"
+    },
+    {
+      id: "pai",
+      title: "Pendidikan Agama Islam",
+      folder: "./pai/index.html",
+      icon: "🕌",
+      category: "bahasa-agama",
+      totalLevels: 100,
+      freeLevels: 30,
+      storageKeys: ["paiSD100V1"],
+      desc: "Rukun Iman & Islam, tata cara wudhu & shalat, tajwid dasar, akhlak terpuji, dan kisah teladan para Nabi.",
+      themeColor: "#059669",
+      themeBg: "#ecfdf5",
+      themeBorder: "#a7f3d0"
+    },
+    {
+      id: "ipas",
+      title: "IPAS (IPA & IPS)",
+      folder: "./ipas/index.html",
+      icon: "🔬",
+      category: "umum",
+      totalLevels: 100,
+      freeLevels: 30,
+      storageKeys: ["ipasSD100V1"],
+      desc: "Pancaindra, metamorfosis, gaya & energi, tata surya, kenampakan alam, sejarah Nusantara, dan ekonomi.",
+      themeColor: "#7c3aed",
+      themeBg: "#f5f3ff",
+      themeBorder: "#ddd6fe"
+    },
+    {
+      id: "pendidikan-pancasila",
+      title: "Pendidikan Pancasila",
+      folder: "./pendidikan-pancasila/index.html",
+      icon: "🦅",
+      category: "umum",
+      totalLevels: 100,
+      freeLevels: 30,
+      storageKeys: ["pendidikanPancasilaSD100V1"],
+      desc: "Simbol & makna sila Pancasila, hak dan kewajiban, norma masyarakat, UUD 1945, dan Bhinneka Tunggal Ika.",
+      themeColor: "#b45309",
+      themeBg: "#fffbeb",
+      themeBorder: "#fde68a"
+    },
+    {
+      id: "bahasa-inggris",
+      title: "Bahasa Inggris",
+      folder: "./bahasa-inggris/index.html",
+      icon: "🇬🇧",
+      category: "bahasa-agama",
+      totalLevels: 150,
+      freeLevels: 45,
+      storageKeys: ["bahasaInggrisSD150V1"],
+      desc: "Greetings, vocabulary, telling time, daily routines, tenses dasar, percakapan, serta pelafalan Native English.",
+      themeColor: "#0891b2",
+      themeBg: "#ecfeff",
+      themeBorder: "#a5f3fc"
+    },
+    {
+      id: "bahasa-arab",
+      title: "Bahasa Arab SD/MI",
+      folder: "./bahasa-arab/index.html",
+      icon: "🕋",
+      category: "bahasa-agama",
+      totalLevels: 150,
+      freeLevels: 45,
+      storageKeys: ["bahasaArabSD150V1"],
+      desc: "At-Ta'aruf, kosakata berharakat, Isim Isyarah, Fi'il Mudhori' & Madhi, jam, percakapan, dan pelafalan Arab.",
+      themeColor: "#0f766e",
+      themeBg: "#f0fdfa",
+      themeBorder: "#99f6e4"
     }
+  ];
+
+  let activeFilter = "all";
+
+  function readSubjectProgress(subj) {
+    for (const key of subj.storageKeys) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            doneCount: Array.isArray(parsed.done) ? parsed.done.length : 0,
+            vip: Boolean(parsed.vip)
+          };
+        }
+      } catch (e) {}
+    }
+    return { doneCount: 0, vip: false };
   }
 
-  function renderLevelBar() {
-    const bar = document.getElementById('levelBar');
-    bar.innerHTML = '';
-    const fase = FASES[appState.activeFaseIdx];
-    const s = fase.start + appState.activeSubPage * 10;
-    const e = Math.min(fase.end, s + 9);
+  function setFilter(category, btnEl) {
+    activeFilter = category;
+    document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    renderPortal();
+  }
 
-    const sliceLevels = LEVELS.filter(l => l.id >= s && l.id <= e);
+  function resetToHome(e) {
+    if (e) e.preventDefault();
+    activeFilter = "all";
+    document.querySelectorAll('.pill-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.cat === 'all');
+    });
+    renderPortal();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-    sliceLevels.forEach(lvl => {
-      const isDone = appState.done.includes(lvl.id);
-      const isVipLocked = (lvl.isVip && !appState.vip);
-      const isSeqLocked = (!isVipLocked && lvl.id > appState.unlocked);
+  function renderPortal() {
+    const grid = document.getElementById('catalogGrid');
+    grid.innerHTML = '';
 
-      const btn = document.createElement('button');
-      btn.className = `lvl-btn ${lvl.id === appState.currentLvl ? 'active' : ''} ${isDone ? 'done' : ''} ${isVipLocked ? 'vip-locked' : (isSeqLocked ? 'locked' : '')}`;
+    let totalDoneAll = 0;
+    let totalMaxAll = 0;
 
-      let badge = `Lv ${lvl.id}`;
-      if (isDone) badge = `✅ ${lvl.id}`;
-      else if (isVipLocked) badge = `👑 ${lvl.id}`;
-      else if (isSeqLocked) badge = `🔒 ${lvl.id}`;
+    SUBJECTS.forEach(subj => {
+      const prog = readSubjectProgress(subj);
+      totalDoneAll += prog.doneCount;
+      totalMaxAll += subj.totalLevels;
 
-      btn.textContent = badge;
+      if (activeFilter !== 'all' && subj.category !== activeFilter) return;
 
-      if (!isSeqLocked) {
-        btn.onclick = () => {
-          appState.currentLvl = lvl.id;
-          saveState();
-          render();
-        };
+      const pct = Math.min(100, Math.round((prog.doneCount / subj.totalLevels) * 100));
+
+      let statusHtml = `<span class="status-tag">Gratis Lv 1–${subj.freeLevels}</span>`;
+      if (prog.doneCount >= subj.totalLevels) {
+        statusHtml = `<span class="status-tag completed">✅ Tuntas 100%</span>`;
+      } else if (prog.vip) {
+        statusHtml = `<span class="status-tag vip-on">👑 VIP Aktif</span>`;
       }
-      bar.appendChild(btn);
-    });
-  }
 
-  function unlockVip() {
-    const val = document.getElementById('vipPinInput').value.trim();
-    if (val === ACCESS_PIN) {
-      appState.vip = true;
-      if (appState.unlocked < 31) appState.unlocked = 31;
-      saveState();
-      beep(660, 0.2);
-      render();
-    } else {
-      beep(200, 0.25);
-      speak("Kode PIN belum tepat. Silakan periksa kembali kode akses dari orang tua atau guru.");
-      document.getElementById('pinErr').style.display = 'block';
-    }
-  }
+      const card = document.createElement('a');
+      card.className = 'subject-card';
+      card.href = subj.folder;
+      card.style.setProperty('--theme-color', subj.themeColor);
+      card.style.setProperty('--theme-bg', subj.themeBg);
+      card.style.setProperty('--theme-border', subj.themeBorder);
 
-  function handleWin(lvl) {
-    beep(660, 0.2);
-    speak(lvl.winMsg);
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <div class="icon-box">${subj.icon}</div>
+            ${statusHtml}
+          </div>
+          <h2>${subj.title}</h2>
+          <p class="subject-desc">${subj.desc}</p>
+        </div>
 
-    if (!appState.done.includes(lvl.id)) appState.done.push(lvl.id);
-    if (lvl.id === appState.unlocked && lvl.id < 100) {
-      appState.unlocked = lvl.id + 1;
-    }
-    saveState();
-    renderFaseTabs();
-    renderLevelBar();
-
-    const fb = document.getElementById('fbBox');
-    fb.className = 'feedback ok';
-    let nextBtn = "";
-    if (lvl.id < 100) {
-      nextBtn = `<button class="btn-next" onclick="goNextLevel(${lvl.id + 1})">Lanjut Level ${lvl.id + 1} ➡️</button>`;
-    } else {
-      nextBtn = `<div style="margin-top:12px; font-size:1.05rem;">🎉 Selamat! Seluruh 100 Level Bahasa Indonesia SD (Fase A – C) Tuntas!</div>`;
-    }
-    fb.innerHTML = `🌟 ${lvl.winMsg}${nextBtn}`;
-  }
-
-  function handleWrong(msg) {
-    beep(200, 0.25);
-    speak(msg);
-    const fb = document.getElementById('fbBox');
-    fb.className = 'feedback err';
-    fb.innerHTML = `💡 ${msg}`;
-  }
-
-  function goNextLevel(nextId) {
-    appState.currentLvl = nextId;
-    const fIdx = FASES.findIndex(f => nextId >= f.start && nextId <= f.end);
-    if (fIdx !== -1) {
-      appState.activeFaseIdx = fIdx;
-      appState.activeSubPage = Math.floor((nextId - FASES[fIdx].start) / 10);
-    }
-    saveState();
-    render();
-  }
-
-  function renderStage() {
-    const stage = document.getElementById('stage');
-    const lvl = LEVELS.find(l => l.id === appState.currentLvl) || LEVELS[0];
-
-    if (lvl.isVip && !appState.vip) {
-      stage.innerHTML = `
-        <div class="vip-gate">
-          <div style="font-size:2.8rem;">👑🔒</div>
-          <h2>Buka Fase B & Fase C (Level 31 – 100)</h2>
-          <p>Level 1–30 (Fase A) gratis untuk dicoba.<br>Masukkan <strong>PIN Akses</strong> untuk membuka 70 level lanjutan Kelas 3 sampai Kelas 6 SD:</p>
-          <input type="password" inputmode="numeric" maxlength="6" id="vipPinInput" class="pin-input" placeholder="••••" /><br>
-          <button class="btn-action-primary" style="background:#d97706; width:220px;" onclick="unlockVip()">🔓 Buka Level 31–100</button>
-          <div id="pinErr" style="display:none; color:#dc2626; font-weight:700; margin-top:10px;">Kode PIN salah. Coba lagi!</div>
-          <div style="margin-top:12px; font-size:0.78rem; color:#92400e;">
-            PIN Default Demo: <strong>${ACCESS_PIN}</strong>
+        <div>
+          <div class="prog-wrap">
+            <div class="prog-meta">
+              <span>⭐ ${prog.doneCount} / ${subj.totalLevels} Level</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+          <div class="enter-btn">
+            <span>Mulai Belajar</span>
+            <span>➡️</span>
           </div>
         </div>
       `;
-      speak("Level lanjutan Fase B dan Fase C terkunci. Masukkan kode PIN untuk membukanya.");
-      return;
-    }
 
-    let html = `
-      <div class="voice-bar" onclick="speak(currentVoiceScript)">
-        <button class="speaker-btn" type="button">🔊</button>
-        <div class="voice-text">${lvl.shortPrompt}</div>
-        <span class="lvl-pill">${lvl.fase} • ${lvl.id}/100</span>
-      </div>
-      <div class="context-box">
-        <span class="visual-big">${lvl.visual}</span>
-        ${lvl.context}
-      </div>
-      <div class="card-grid">
-        ${lvl.options.map((opt, idx) => `
-          <div class="big-card" onclick="checkChoice(${idx})">
-            <span class="ico">${opt.ico}</span>
-            <span class="lbl">${opt.lbl}</span>
-          </div>
-        `).join('')}
-      </div>
-      <div class="feedback" id="fbBox"></div>
-    `;
-    stage.innerHTML = html;
+      grid.appendChild(card);
+    });
 
-    speak(lvl.voicePrompt);
+    document.getElementById('statStars').textContent = `⭐ ${totalDoneAll} / ${totalMaxAll}`;
+    const globalPct = totalMaxAll > 0 ? Math.round((totalDoneAll / totalMaxAll) * 100) : 0;
+    document.getElementById('statPercent').textContent = `${globalPct}%`;
   }
 
-  function checkChoice(idx) {
-    const lvl = LEVELS.find(l => l.id === appState.currentLvl);
-    const opt = lvl.options[idx];
-    if (opt.ok) handleWin(lvl);
-    else handleWrong(opt.err);
-  }
+  window.addEventListener('pageshow', renderPortal);
+  window.addEventListener('focus', renderPortal);
 
-  function render() {
-    renderFaseTabs();
-    renderSubtierBar();
-    renderLevelBar();
-    renderStage();
-  }
-
-  render();
+  renderPortal();
 </script>
 </body>
 </html>
