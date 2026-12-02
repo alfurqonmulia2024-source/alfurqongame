@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahasa Inggris SD - 150 Level Berjenjang (Fase A, B, C)</title>
+  <style>
+    :root {
+      --bg: #ecfeff;
+      --card: #ffffff;
+      --primary: #0e7490;
+      --primary-light: #0891b2;
+      --vip: #d97706;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #cffafe 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 580px;
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: 0 14px 34px rgba(14, 116, 144, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #155e75 0%, #0891b2 100%);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 1.24rem; letter-spacing: 0.3px; }
+    header small { display: block; font-size: 0.76rem; opacity: 0.92; font-weight: 600; margin-top: 2px; }
+    .stars {
+      background: rgba(255,255,255,0.22);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* Tab 3 Fase SD (Fase A, Fase B, Fase C) */
+    .fase-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 14px 6px;
+      background: #cffafe;
+    }
+    .f-tab {
+      border: 2.5px solid transparent;
+      background: rgba(255,255,255,0.92);
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #155e75;
+      transition: 0.15s;
+    }
+    .f-tab small { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .f-tab.active {
+      background: white;
+      border-color: var(--primary);
+      box-shadow: 0 3px 8px rgba(14,116,144,0.18);
+    }
+
+    /* Sub-kelompok 10 Level dalam Fase Aktif */
+    .subtier-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px 14px 4px;
+      background: #ecfeff;
+      overflow-x: auto;
+    }
+    .subtier-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 2px solid #a5f3fc;
+      background: white;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #155e75;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .subtier-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Grid 10 Tombol Level */
+    .level-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 8px 14px 12px;
+      background: #ecfeff;
+      border-bottom: 2px solid #cffafe;
+    }
+    .lvl-btn {
+      border: 2px solid var(--border);
+      background: white;
+      border-radius: 11px;
+      padding: 7px 2px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.8rem;
+      transition: 0.12s;
+    }
+    .lvl-btn.active { border-color: var(--primary); background: #cffafe; color: #155e75; transform: scale(1.04); }
+    .lvl-btn.done { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .lvl-btn.locked { opacity: 0.45; cursor: not-allowed; background: #e2e8f0; }
+    .lvl-btn.vip-locked { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
+
+    /* Area Utama */
+    .stage { padding: 16px 20px; flex: 1; text-align: center; }
+
+    /* Bar Suara */
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fef3c7;
+      border: 3px solid #fbbf24;
+      border-radius: 20px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .voice-bar:active { transform: scale(0.98); }
+    .speaker-btn {
+      background: #f59e0b;
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+    }
+    .voice-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #78350f;
+      text-align: left;
+      flex: 1;
+    }
+    .lvl-pill {
+      background: #fde68a;
+      color: #92400e;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Kotak Soal & Konteks */
+    .context-box {
+      background: #f8fafc;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .visual-big {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #155e75;
+      display: block;
+      margin-bottom: 8px;
+      background: #ecfeff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #a5f3fc;
+    }
+    .en-listen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      background: #0e7490;
+      color: white;
+      border: none;
+      border-radius: 99px;
+      padding: 5px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .en-listen-btn:active { transform: scale(0.96); }
+
+    /* Grid Kartu Pilihan */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .big-card {
+      background: white;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .big-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .big-card:active { transform: scale(0.96); }
+    .big-card .ico { font-size: 1.8rem; line-height: 1.1; }
+    .big-card .lbl { font-size: 0.88rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+
+    /* Gerbang VIP */
+    .vip-gate {
+      background: #fffbeb;
+      border: 3px solid #f59e0b;
+      border-radius: 24px;
+      padding: 22px 16px;
+      margin-top: 4px;
+    }
+    .vip-gate h2 { margin: 8px 0; color: #92400e; font-size: 1.2rem; }
+    .vip-gate p { color: #78350f; font-size: 0.9rem; margin-bottom: 14px; line-height: 1.45; }
+    .pin-input {
+      width: 180px;
+      padding: 12px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 6px;
+      border: 3px solid #f59e0b;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .btn-next {
+      margin-top: 12px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: var(--success);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-action-primary {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: none;
+      text-align: left;
+    }
+    .feedback.ok { display: block; background: var(--success-bg); border: 3px solid var(--success); color: #14532d; }
+    .feedback.err { display: block; background: var(--danger-bg); border: 3px solid var(--danger); color: #7f1d1d; }
+
+    footer {
+      padding: 10px 18px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .reset-link { background: none; border: none; color: var(--danger); text-decoration: underline; cursor: pointer; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div>
+      <h1>Bahasa Inggris SD</h1>
+      <small>150 Level Berjenjang • Fase A, Fase B & Fase C</small>
+    </div>
+    <div class="stars" id="totalStarBadge">⭐ 0 / 150</div>
+  </header>
+
+  <div class="fase-tabs" id="faseTabs"></div>
+  <div class="subtier-bar" id="subtierBar"></div>
+  <div class="level-bar" id="levelBar"></div>
+
+  <div class="stage" id="stage"></div>
+
+  <footer>
+    <span>Ketuk 🔊 untuk mendengar soal & pelafalan English</span>
+    <button class="reset-link" onclick="resetAll()">Reset Progres</button>
+  </footer>
+</div>
+
+<script>
+  // PIN Akses untuk membuka Level 46 - 150 (Fase B & Fase C)
+  const ACCESS_PIN = "2026";
+
+  // 1. Mesin Suara Ganda (Indonesia & English Pronunciation)
+  let currentVoiceScript = "";
+  function speak(text, lang = 'id-ID') {
+    if (lang === 'id-ID') currentVoiceScript = text;
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    utter.rate = lang === 'en-US' ? 0.85 : 0.92;
+    utter.pitch = 1.08;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function speakEnglishPhrase(rawVisual) {
+    // Bersihkan emoji agar mesin TTS Inggris membacakan teks bahasa Inggris dengan jernih
+    const cleanText = rawVisual.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}•]/gu, ' ').replace(/\s+/g, ' ').trim();
+    if (cleanText) speak(cleanText, 'en-US');
+  }
+
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function beep(freq, dur) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  }
+
+  // 2. 150 KOMPETENSI BAHASA INGGRIS SD BERJENJANG (FASE A: 1-45, FASE B: 46-100, FASE C: 101-150)
+  const TOPICS_150 = [
+    // ================= FASE A: LEVEL 1 - 45 (KELAS 1 - 2 SD) =================
+    { f: "Fase A", t: "Greetings: Morning", v: "🌅 Good morning, Teacher!", q: "Apa arti sapaan 'Good morning' dalam Bahasa Indonesia?", opts: [["☀️","Selamat pagi",1,""],["🌙","Selamat malam",0,"Selamat malam adalah Good night / Good evening."],["🌇","Selamat sore",0,"Selamat sore adalah Good afternoon."]], ok: "Great! Good morning artinya Selamat pagi." },
+    { f: "Fase A", t: "Greetings: Afternoon", v: "☀️ Good afternoon!", q: "Kapan kita mengucapkan sapaan 'Good afternoon'?", opts: [["🌤️","Siang hingga sore hari",1,""],["🌅","Pagi hari saat bangun tidur",0,"Pagi hari kita mengucapkan Good morning."],["🛌","Malam hari sebelum tidur",0,"Sebelum tidur kita mengucapkan Good night."]], ok: "Correct! Good afternoon diucapkan pada siang hingga sore hari." },
+    { f: "Fase A", t: "Greetings: Good Night", v: "🌙 Good night, Mom!", q: "Kapan ungkapan 'Good night' digunakan?", opts: [["😴","Saat hendak berpisah di malam hari atau pergi tidur",1,""],["🏫","Saat baru tiba di sekolah pagi hari",0,"Saat tiba di sekolah pagi hari ucapkan Good morning."],["🍽️","Saat mengajak teman makan siang",0,"Good night diucapkan saat berpisah malam hari atau menjelang tidur."]], ok: "Awesome! Good night digunakan saat berpisah di malam hari." },
+    { f: "Fase A", t: "Asking How Someone Is", v: "💬 How are you today?", q: "Bagaimana jawaban yang tepat saat teman bertanya 'How are you?'", opts: [["😊","I am fine, thank you!",1,""],["📛","My name is Rudi",0,"My name is... digunakan untuk menjawab What is your name."],["🎂","I am seven years old",0,"I am seven years old digunakan untuk menjawab usia."]], ok: "Excellent! 'I am fine, thank you' artinya Saya baik-baik saja, terima kasih." },
+    { f: "Fase A", t: "Introducing Your Name", v: "🪪 What is your name?", q: "Kalimat manakah yang tepat untuk memperkenalkan nama diri dalam Bahasa Inggris?", opts: [["👋","My name is Aisyah",1,""],["🏠","I live in Bandung",0,"I live in... artinya saya tinggal di..."],["🍎","I like apples",0,"I like... artinya saya suka..."]], ok: "Good job! 'My name is...' digunakan untuk menyebutkan nama." },
+    { f: "Fase A", t: "Asking Someone's Age", v: "🎂 How old are you?", q: "Jika usiamu 7 tahun, bagaimana cara menjawab pertanyaan 'How old are you?'", opts: [["7️⃣","I am seven years old",1,""],["🔟","I am ten years old",0,"Ten artinya sepuluh, sedangkan 7 adalah seven."],["5️⃣","I am five years old",0,"Five artinya lima, sedangkan 7 adalah seven."]], ok: "Great! Seven = 7. I am seven years old." },
+    { f: "Fase A", t: "Partings: Goodbye", v: "👋 See you tomorrow!", q: "Apa arti ungkapan perpisahan 'See you tomorrow'?", opts: [["📅","Sampai jumpa besok",1,""],["🙏","Terima kasih banyak",0,"Terima kasih banyak adalah Thank you very much."],["🤝","Apa kabar",0,"Apa kabar adalah How are you."]], ok: "Correct! Tomorrow artinya besok." },
+    { f: "Fase A", t: "Polite Words: Thank You", v: "🎁 Here is a pencil for you.", q: "Apa yang sebaiknya kamu ucapkan ketika teman meminjamkan pensil?", opts: [["🙏","Thank you!",1,""],["😢","I am sorry",0,"I am sorry diucapkan saat meminta maaf."],["👋","Goodbye",0,"Goodbye diucapkan saat berpisah."]], ok: "Wonderful! Biasakan mengucapkan Thank you saat menerima bantuan." },
+    { f: "Fase A", t: "Polite Words: Sorry & Excuse Me", v: "🙏 I am sorry", q: "Kapan kita mengucapkan 'I am sorry' kepada teman?", opts: [["🤝","Saat tidak sengaja menjatuhkan buku teman",1,""],["🎉","Saat mendapat hadiah ulang tahun",0,"Saat mendapat hadiah ucapkan Thank you."],["☀️","Saat menyapa guru di pagi hari",0,"I am sorry digunakan untuk meminta maaf."]], ok: "Right! I am sorry artinya Saya minta maaf." },
+    { f: "Fase A", t: "Numbers 1 to 5", v: "1️⃣ One • 2️⃣ Two • 3️⃣ Three • 4️⃣ Four • 5️⃣ Five", q: "Bahasa Inggris dari angka 3 adalah?", opts: [["3️⃣","Three",1,""],["2️⃣","Two",0,"Two adalah angka 2."],["4️⃣","Four",0,"Four adalah angka 4."]], ok: "Super! 1 One, 2 Two, 3 Three." },
+    { f: "Fase A", t: "Numbers 6 to 10", v: "6️⃣ Six • 7️⃣ Seven • 8️⃣ Eight • 9️⃣ Nine • 🔟 Ten", q: "Angka berapakah 'Eight'?", opts: [["8️⃣","8",1,""],["6️⃣","6",0,"6 dalam Bahasa Inggris adalah Six."],["9️⃣","9",0,"9 dalam Bahasa Inggris adalah Nine."]], ok: "Correct! Eight adalah angka 8." },
+    { f: "Fase A", t: "Numbers 11 to 15", v: "11 Eleven • 12 Twelve • 13 Thirteen • 14 Fourteen • 15 Fifteen", q: "Apa Bahasa Inggris dari angka 12?", opts: [["🕛","Twelve",1,""],["🕚","Eleven",0,"Eleven adalah angka 11."],["🕒","Thirteen",0,"Thirteen adalah angka 13."]], ok: "Great! Twelve artinya dua belas." },
+    { f: "Fase A", t: "Numbers 16 to 20", v: "16 Sixteen • 17 Seventeen • 18 Eighteen • 19 Nineteen • 20 Twenty", q: "Apa Bahasa Inggris dari angka 20?", opts: [["2️⃣0️⃣","Twenty",1,""],["1️⃣2️⃣","Twelve",0,"Twelve adalah 12, sedangkan 20 adalah Twenty."],["1️⃣0️⃣","Ten",0,"Ten adalah 10."]], ok: "Awesome! Twenty artinya dua puluh." },
+    { f: "Fase A", t: "Counting Objects", v: "🍎🍎🍎🍎 Four apples", q: "Jika ada 5 buku di atas meja, bagaimana cara menyebutkannya dalam Bahasa Inggris?", opts: [["📚","Five books",1,""],["📚","Three books",0,"Three artinya 3, sedangkan 5 adalah Five."],["📚","Four books",0,"Four artinya 4."]], ok: "Good job! Five books = lima buku." },
+    { f: "Fase A", t: "Primary Colors", v: "🔴 Red • 🔵 Blue • 🟡 Yellow", q: "Apakah warna langit cerah di siang hari dalam Bahasa Inggris?", opts: [["🔵","Blue",1,""],["🔴","Red",0,"Red artinya merah."],["🟡","Yellow",0,"Yellow artinya kuning."]], ok: "Correct! Blue artinya biru." },
+    { f: "Fase A", t: "More Colors", v: "🟢 Green • 🟠 Orange • 🟣 Purple", q: "Apakah warna daun tumbuhan yang sehat dalam Bahasa Inggris?", opts: [["🟢","Green",1,""],["🟣","Purple",0,"Purple artinya ungu."],["🟠","Orange",0,"Orange artinya jingga."]], ok: "Great! Green artinya hijau." },
+    { f: "Fase A", t: "Black and White", v: "⚫ Black • ⚪ White • 🟤 Brown", q: "Apa arti dari kata 'Black' dan 'White'?", opts: [["🐼","Hitam dan Putih",1,""],["🦊","Cokelat dan Merah",0,"Cokelat adalah Brown dan Merah adalah Red."],["🐸","Hijau dan Kuning",0,"Black = hitam, White = putih."]], ok: "Super! Seperti panda yang berwarna black and white." },
+    { f: "Fase A", t: "Classroom Objects 1", v: "📘 Book • ✏️ Pencil • 🎒 Bag", q: "Benda apakah yang bernama 'Bag' dalam Bahasa Inggris?", opts: [["🎒","Tas sekolah",1,""],["✏️","Pensil",0,"Pensil adalah Pencil."],["📘","Buku",0,"Buku adalah Book."]], ok: "Correct! Bag artinya tas." },
+    { f: "Fase A", t: "Classroom Objects 2", v: "📏 Ruler • 🧽 Eraser • ✂️ Scissors", q: "Benda apakah yang digunakan untuk menghapus tulisan pensil?", opts: [["🧽","Eraser",1,""],["📏","Ruler",0,"Ruler adalah penggaris."],["✂️","Scissors",0,"Scissors adalah gunting."]], ok: "Excellent! Eraser artinya penghapus." },
+    { f: "Fase A", t: "Classroom Furniture", v: "🪑 Chair • 🪵 Table • ⬛ Blackboard", q: "Apa arti dari kata 'Chair' di dalam ruang kelas?", opts: [["🪑","Kursi",1,""],["🚪","Pintu",0,"Pintu adalah Door."],["🪟","Jendela",0,"Jendela adalah Window."]], ok: "Right! Chair = kursi, Table = meja." },
+    { f: "Fase A", t: "Basic Shapes", v: "⭕ Circle • 🟥 Square • 🔺 Triangle", q: "Bentuk apakah yang bernama 'Triangle'?", opts: [["🔺","Segitiga",1,""],["⭕","Lingkaran",0,"Lingkaran adalah Circle."],["🟥","Persegi",0,"Persegi adalah Square."]], ok: "Great! Tri = tiga, Triangle = segitiga." },
+    { f: "Fase A", t: "Family Members: Parents", v: "👨 Father • 👩 Mother", q: "Apa Bahasa Inggris dari 'Ayah' dan 'Ibu'?", opts: [["👨‍👩‍👧","Father and Mother",1,""],["👦👧","Brother and Sister",0,"Brother dan Sister adalah saudara laki-laki dan perempuan."],["👴👵","Grandfather and Grandmother",0,"Grandfather dan Grandmother adalah kakek dan nenek."]], ok: "Correct! Father = Ayah, Mother = Ibu." },
+    { f: "Fase A", t: "Family Members: Siblings", v: "👦 Brother • 👧 Sister", q: "Saudara perempuan dalam Bahasa Inggris disebut?", opts: [["👧","Sister",1,""],["👦","Brother",0,"Brother adalah saudara laki-laki."],["👩","Aunt",0,"Aunt adalah bibi."]], ok: "Good job! Sister = saudara perempuan." },
+    { f: "Fase A", t: "Family Members: Grandparents", v: "👴 Grandfather • 👵 Grandmother", q: "Apa arti kata 'Grandmother' dalam Bahasa Indonesia?", opts: [["👵","Nenek",1,""],["👴","Kakek",0,"Kakek adalah Grandfather."],["👨","Paman",0,"Paman adalah Uncle."]], ok: "Awesome! Grandmother = Nenek." },
+    { f: "Fase A", t: "Pets & Farm Animals", v: "🐱 Cat • 🐶 Dog • 🐇 Rabbit", q: "Hewan apakah 'Rabbit' dalam Bahasa Indonesia?", opts: [["🐇","Kelinci",1,""],["🐱","Kucing",0,"Kucing adalah Cat."],["🐶","Anjing",0,"Anjing adalah Dog."]], ok: "Correct! Rabbit artinya kelinci." },
+    { f: "Fase A", t: "Water & Sky Animals", v: "🐟 Fish • 🐦 Bird • 🦋 Butterfly", q: "Hewan apakah yang dapat berenang di air dan bernama 'Fish'?", opts: [["🐟","Ikan",1,""],["🐦","Burung",0,"Burung adalah Bird."],["🦋","Kupu-kupu",0,"Kupu-kupu adalah Butterfly."]], ok: "Great! Fish = ikan." },
+    { f: "Fase A", t: "Wild Animals", v: "🐘 Elephant • 🦁 Lion • 🐒 Monkey", q: "Hewan bertubuh besar dengan belalai panjang dalam Bahasa Inggris disebut?", opts: [["🐘","Elephant",1,""],["🐒","Monkey",0,"Monkey adalah monyet."],["🦁","Lion",0,"Lion adalah singa."]], ok: "Super! Elephant artinya gajah." },
+    { f: "Fase A", t: "Fruits 1", v: "🍎 Apple • 🍌 Banana • 🍊 Orange", q: "Buah berwarna kuning yang disukai monyet adalah?", opts: [["🍌","Banana",1,""],["🍎","Apple",0,"Apple adalah apel."],["🍇","Grape",0,"Grape adalah anggur."]], ok: "Correct! Banana artinya pisang." },
+    { f: "Fase A", t: "Fruits 2", v: "🍉 Watermelon • 🥭 Mango • 🍓 Strawberry", q: "Buah besar berkulit hijau dengan daging merah dan banyak air disebut?", opts: [["🍉","Watermelon",1,""],["🥭","Mango",0,"Mango adalah mangga."],["🍍","Pineapple",0,"Pineapple adalah nanas."]], ok: "Awesome! Watermelon artinya semangka." },
+    { f: "Fase A", t: "Food and Drinks", v: "🍚 Rice • 🍞 Bread • 🥛 Milk • 💧 Water", q: "Apa arti dari 'I drink milk' dalam Bahasa Indonesia?", opts: [["🥛","Saya minum susu",1,""],["🍚","Saya makan nasi",0,"Saya makan nasi adalah I eat rice."],["🍞","Saya makan roti",0,"Drink = minum, Milk = susu."]], ok: "Great! I drink milk = Saya minum susu." },
+    { f: "Fase A", t: "Parts of the Face", v: "👀 Eyes • 👃 Nose • 👄 Mouth • 👂 Ears", q: "Bagian wajah yang berfungsi untuk mencium bau adalah?", opts: [["👃","Nose",1,""],["👀","Eyes",0,"Eyes adalah mata."],["👂","Ears",0,"Ears adalah telinga."]], ok: "Correct! Nose artinya hidung." },
+    { f: "Fase A", t: "Parts of the Body", v: "🗣️ Head • ✋ Hand • 🦵 Leg • 🦶 Foot", q: "Apa Bahasa Inggris dari 'Tangan'?", opts: [["✋","Hand",1,""],["🦶","Foot",0,"Foot adalah kaki."],["🗣️","Head",0,"Head adalah kepala."]], ok: "Good job! Hand = tangan." },
+    { f: "Fase A", t: "Classroom Commands 1", v: "🧍 Stand up! • 🪑 Sit down!", q: "Apa yang harus dilakukan siswa saat guru berkata 'Stand up, please!'?", opts: [["🧍","Berdiri dari tempat duduk",1,""],["🪑","Duduk kembali di kursi",0,"Duduk kembali adalah Sit down."],["😴","Tidur di meja",0,"Stand up artinya berdiri."]], ok: "Right! Stand up = berdiri, Sit down = duduk." },
+    { f: "Fase A", t: "Classroom Commands 2", v: "📖 Open your book! • 📕 Close your book!", q: "Apa arti perintah guru 'Open your book'?", opts: [["📖","Buka bukumu",1,""],["📕","Tutup bukumu",0,"Tutup bukumu adalah Close your book."],["✏️","Simpan pensilmu",0,"Open = buka, Book = buku."]], ok: "Correct! Open your book = Buka bukumu." },
+    { f: "Fase A", t: "Classroom Commands 3", v: "🤫 Be quiet! • 👂 Listen carefully!", q: "Apa arti ungkapan 'Listen carefully'?", opts: [["👂","Dengarkan dengan saksama",1,""],["🏃","Berlarilah dengan cepat",0,"Listen artinya mendengarkan."],["🗣️","Berbicaralah dengan keras",0,"Listen carefully = Dengarkan baik-baik."]], ok: "Great! Listen = mendengarkan." },
+    { f: "Fase A", t: "Feelings & Emotions", v: "😊 Happy • 😢 Sad • 😴 Sleepy", q: "Kata Bahasa Inggris yang menggambarkan perasaan 'Senang / Bahagia' adalah?", opts: [["😊","Happy",1,""],["😢","Sad",0,"Sad artinya sedih."],["😠","Angry",0,"Angry artinya marah."]], ok: "Wonderful! I am happy = Saya senang." },
+    { f: "Fase A", t: "Adjectives: Big and Small", v: "🐘 Big elephant  vs  🐜 Small ant", q: "Apa arti kata 'Big' dan 'Small'?", opts: [["📏","Besar dan Kecil",1,""],["📏","Tinggi dan Pendek",0,"Tinggi adalah Tall dan Pendek adalah Short."],["📏","Cepat dan Lambat",0,"Big = besar, Small = kecil."]], ok: "Correct! Gajah itu big, semut itu small." },
+    { f: "Fase A", t: "Adjectives: Tall and Short", v: "🦒 Tall giraffe  vs  🐇 Short rabbit", q: "Jerapah memiliki leher yang sangat tinggi. Kata sifat yang tepat adalah?", opts: [["🦒","Tall",1,""],["🐜","Small",0,"Tinggi untuk makhluk hidup/benda menjulang menggunakan Tall."],["🐢","Slow",0,"Slow artinya lambat."]], ok: "Great! Tall artinya tinggi." },
+    { f: "Fase A", t: "Action Verbs 1", v: "🏃 Run • 🚶 Walk • 🦘 Jump", q: "Apa arti kata kerja 'Jump' dalam Bahasa Indonesia?", opts: [["🦘","Melompat",1,""],["🏃","Berlari",0,"Berlari adalah Run."],["🚶","Berjalan",0,"Berjalan adalah Walk."]], ok: "Super! Jump = melompat." },
+    { f: "Fase A", t: "Action Verbs 2", v: "📖 Read • ✍️ Write • 🎨 Draw", q: "Kegiatan menulis dengan pensil di buku dalam Bahasa Inggris disebut?", opts: [["✍️","Write",1,""],["📖","Read",0,"Read artinya membaca."],["🎤","Sing",0,"Sing artinya bernyanyi."]], ok: "Correct! Write = menulis, Read = membaca." },
+    { f: "Fase A", t: "Toys & Games", v: "⚽ Ball • 🎎 Doll • 🪁 Kite", q: "Mainan yang diterbangkan saat angin bertiup kencang adalah?", opts: [["🪁","Kite",1,""],["⚽","Ball",0,"Ball adalah bola."],["🚗","Toy car",0,"Kite artinya layang-layang."]], ok: "Awesome! Kite = layang-layang." },
+    { f: "Fase A", t: "Nature Around Us", v: "☀️ Sun • 🌙 Moon • ⭐ Star • 🌳 Tree", q: "Apa Bahasa Inggris dari 'Bintang' dan 'Pohon'?", opts: [["🌟","Star and Tree",1,""],["☀️","Sun and Moon",0,"Sun = matahari, Moon = bulan."],["🌸","Flower and Leaf",0,"Star = bintang, Tree = pohon."]], ok: "Great! Star and Tree." },
+    { f: "Fase A", t: "Article: A vs An", v: "🍎 An apple  •  📘 A book", q: "Kata sandang manakah yang tepat untuk kata benda berawalan huruf vokal seperti 'umbrella' (payung)?", opts: [["☂️","An umbrella",1,""],["☂️","A umbrella",0,"Gunakan 'An' di depan bunyi huruf vokal (a, i, u, e, o)."],["☂️","Two umbrella",0,"Umbrella tunggal berawalan bunyi vokal menggunakan An."]], ok: "Pintar! An apple, an egg, an umbrella." },
+    { f: "Fase A", t: "Yes / No Question: Is it a...?", v: "🐱 Is it a cat? — Yes, it is!", q: "Jika ada gambar pisang dan ditanya 'Is it an apple?', bagaimana jawaban yang benar?", opts: [["🍌","No, it is not. It is a banana.",1,""],["🍎","Yes, it is.",0,"Gambarnya adalah pisang (banana), bukan apel."],["🐶","Yes, it is a dog.",0,"Jawaban negatif menggunakan No, it is not."]], ok: "Correct! No, it is not. It is a banana." },
+    { f: "Fase A", t: "Phase A Review: Self & Surrounding", v: "👋 Hello! My name is Budi. I have two books.", q: "Apa arti kalimat 'I have two books'?", opts: [["📚","Saya mempunyai dua buah buku",1,""],["📚","Saya membeli dua buah tas",0,"Have = mempunyai, Two = dua, Books = buku."],["📚","Saya membaca sepuluh buku",0,"Kalimat itu berarti Saya mempunyai dua buku."]], ok: "Fantastic! Fase A (Level 1–45) tuntas! Lanjut ke Fase B." },
+
+    // ================= FASE B: LEVEL 46 - 100 (KELAS 3 - 4 SD) =================
+    { f: "Fase B", t: "Days of the Week 1", v: "📅 Sunday • Monday • Tuesday • Wednesday", q: "Hari apakah 'Monday' dalam Bahasa Indonesia?", opts: [["📅","Hari Senin",1,""],["📅","Hari Minggu",0,"Hari Minggu adalah Sunday."],["📅","Hari Rabu",0,"Hari Rabu adalah Wednesday."]], ok: "Great! Monday adalah hari Senin." },
+    { f: "Fase B", t: "Days of the Week 2", v: "📅 Thursday • Friday • Saturday", q: "Hari apakah setelah hari Kamis (Thursday)?", opts: [["🕌","Friday (Jumat)",1,""],["🏫","Tuesday (Selasa)",0,"Setelah Thursday (Kamis) adalah Friday (Jumat)."],["🏡","Sunday (Minggu)",0,"Urutannya: Thursday, Friday, Saturday."]], ok: "Correct! Friday adalah hari Jumat." },
+    { f: "Fase B", t: "Before and After Days", v: "🗓️ Today is Wednesday.", q: "Jika hari ini hari Rabu (Wednesday), hari apakah kemarin (Yesterday)?", opts: [["📆","Tuesday (Selasa)",1,""],["📆","Thursday (Kamis)",0,"Thursday adalah besok (Tomorrow), sedangkan kemarin adalah Tuesday."],["📆","Friday (Jumat)",0,"Sebelum Wednesday adalah Tuesday."]], ok: "Smart! Yesterday = kemarin, Today = hari ini, Tomorrow = besok." },
+    { f: "Fase B", t: "Months of the Year 1", v: "🎆 January • February • March • April • May • June", q: "Bulan ke berapakah 'March' dalam kalender Masehi?", opts: [["3️⃣","Bulan ke-3 (Maret)",1,""],["5️⃣","Bulan ke-5 (Mei)",0,"Bulan ke-5 adalah May."],["1️⃣","Bulan ke-1 (Januari)",0,"January, February, March (ke-3)."]], ok: "Right! March adalah bulan Maret." },
+    { f: "Fase B", t: "Months of the Year 2", v: "🇮🇩 July • August • September • October • November • December", q: "Pada bulan apakah Indonesia merayakan Hari Kemerdekaan (17 Agustus)?", opts: [["🇮🇩","August",1,""],["🇮🇩","October",0,"October adalah bulan Oktober."],["🇮🇩","December",0,"August adalah bulan Agustus."]], ok: "Awesome! Indonesian Independence Day is in August." },
+    { f: "Fase B", t: "Telling Time: O'clock", v: "🕖 07:00 — It is seven o'clock.", q: "Bagaimana cara menyebutkan pukul 09:00 tepat dalam Bahasa Inggris?", opts: [["🕘","It is nine o'clock",1,""],["🕕","It is six o'clock",0,"Six adalah 6, sedangkan 9 adalah nine."],["🕙","It is ten o'clock",0,"O'clock digunakan untuk jam tepat (menit 00)."]], ok: "Great! It is nine o'clock = Pukul sembilan tepat." },
+    { f: "Fase B", t: "Telling Time: Half Past", v: "🕢 07:30 — It is half past seven.", q: "Pukul berapakah 'It is half past eight'?", opts: [["🕣","08:30 (Setengah sembilan / 8 lewat 30 menit)",1,""],["🕗","08:00 (Delapan tepat)",0,"Half past berarti lewat 30 menit (setengah jam)."],["🕦","11:30",0,"Half past eight = 08:30."]], ok: "Excellent! Half past = lewat 30 menit." },
+    { f: "Fase B", t: "Weather Vocabulary", v: "☀️ Sunny • 🌧️ Rainy • ☁️ Cloudy • 🌬️ Windy", q: "Cuaca apakah yang digambarkan dengan kata 'Rainy'?", opts: [["🌧️","Hujan",1,""],["☀️","Cerah terik",0,"Cerah adalah Sunny."],["🌬️","Berangin kencang",0,"Berangin adalah Windy."]], ok: "Correct! Bring an umbrella on a rainy day." },
+    { f: "Fase B", t: "Seasons in Indonesia & World", v: "🌴 Dry Season & Rainy Season", q: "Apa nama dua musim utama yang ada di Indonesia dalam Bahasa Inggris?", opts: [["🌦️","Dry season (kemarau) and Rainy season (hujan)",1,""],["❄️","Winter (dingin) and Spring (semi)",0,"Indonesia beriklim tropis sehingga memiliki musim kemarau dan musim hujan."],["🍂","Autumn (gugur) and Summer (panas)",0,"Dry = kering/kemarau, Rainy = hujan."]], ok: "Smart! Indonesia has two seasons: dry season and rainy season." },
+    { f: "Fase B", t: "Rooms in the House 1", v: "🛋️ Living room • 🛏️ Bedroom • 🍳 Kitchen", q: "Di ruangan manakah ibu memasak makanan?", opts: [["🍳","In the kitchen",1,""],["🛏️","In the bedroom",0,"Bedroom adalah kamar tidur."],["🛋️","In the living room",0,"Living room adalah ruang tamu."]], ok: "Right! Kitchen artinya dapur." },
+    { f: "Fase B", t: "Rooms in the House 2", v: "🚿 Bathroom • 🍽️ Dining room • 🚗 Garage", q: "Apa fungsi dari 'Dining room' di dalam rumah?", opts: [["🍽️","Ruang makan bersama keluarga",1,""],["🚿","Kamar mandi",0,"Kamar mandi adalah Bathroom."],["🚗","Tempat menyimpan mobil",0,"Tempat menyimpan mobil adalah Garage."]], ok: "Correct! Dining room = ruang makan." },
+    { f: "Fase B", t: "Things in the Bedroom", v: "🛏️ Bed • 🛌 Pillow • 🧣 Blanket • 🪞 Mirror", q: "Apa arti dari kata 'Pillow' dan 'Blanket'?", opts: [["🛌","Bantal dan Selimut",1,""],["🪑","Meja dan Kursi",0,"Pillow = bantal, Blanket = selimut."],["🚿","Sabun dan Handuk",0,"Sabun = Soap, Handuk = Towel."]], ok: "Great! Pillow = bantal, Blanket = selimut." },
+    { f: "Fase B", t: "Prepositions of Place 1: In, On, Under", v: "🐱 The cat is UNDER the table.", q: "Di manakah posisi kucing jika kalimatnya 'The cat is on the chair'?", opts: [["🪑","Di atas kursi",1,""],["📦","Di dalam kotak",0,"Di dalam adalah In."],["⬇️","Di bawah meja",0,"Di bawah adalah Under."]], ok: "Correct! On = di atas (menempel permukaan)." },
+    { f: "Fase B", t: "Prepositions of Place 2: Behind, In front of, Beside", v: "🌳 The boy is BEHIND the tree.", q: "Apa arti preposisi 'In front of'?", opts: [["➡️","Di depan",1,""],["⬅️","Di belakang",0,"Di belakang adalah Behind."],["↔️","Di samping / sebelah",0,"Di samping adalah Beside / Next to."]], ok: "Awesome! In front of = di depan." },
+    { f: "Fase B", t: "Prepositions of Place 3: Between", v: "🏫 The library is BETWEEN the office and the canteen.", q: "Apa arti kata 'Between' dalam kalimat tersebut?", opts: [["↔️","Di antara dua tempat",1,""],["⬆️","Di atas atap",0,"Between berarti berada di tengah-tengah antara dua benda/tempat."],["⬇️","Di bawah tanah",0,"Perpustakaan berada di antara kantor dan kantin."]], ok: "Smart! Between = di antara (dua objek)." },
+    { f: "Fase B", t: "Personal Pronouns (Subject)", v: "👦 He (Dia laki-laki) • 👧 She (Dia perempuan) • 🐱 It (Benda/Hewan)", q: "Kata ganti subjek manakah yang tepat untuk menggantikan 'Siti'?", opts: [["👧","She",1,""],["👦","He",0,"He digunakan untuk satu orang laki-laki."],["👥","They",0,"They digunakan untuk mereka (jamak)."]], ok: "Correct! Siti adalah perempuan, jadi kata gantinya She." },
+    { f: "Fase B", t: "Pronouns: We and They", v: "🤝 We (Kami/Kita) • 👥 They (Mereka)", q: "Kata ganti apakah yang tepat untuk 'Ali and Budi'?", opts: [["👥","They",1,""],["👦","He",0,"Karena berjumlah dua orang (jamak), gunakan They."],["👧","She",0,"They artinya mereka."]], ok: "Great! Ali and Budi = They." },
+    { f: "Fase B", t: "To Be: Am, Is, Are", v: "I am • He/She/It is • You/We/They are", q: "Lengkapi kalimat berikut: 'They ___ good students.'", opts: [["✅","are",1,""],["❌","is",0,"Is digunakan untuk subjek tunggal (He, She, It)."],["❌","am",0,"Am hanya digunakan untuk subjek I."]], ok: "Excellent! They are good students." },
+    { f: "Fase B", t: "To Be with Singular Subject", v: "👧 She ___ a diligent girl.", q: "Kata kerja bantu (To Be) manakah yang melengkapi kalimat tersebut?", opts: [["✅","is",1,""],["❌","are",0,"Are digunakan untuk You, We, They."],["❌","am",0,"Am hanya berpasangan dengan I."]], ok: "Correct! She is a diligent girl." },
+    { f: "Fase B", t: "Demonstratives: This vs That", v: "👈 This (Ini - dekat)  •  👉 That (Itu - jauh)", q: "Jika kamu memegang sebuah apel di tanganmu, kalimat manakah yang benar?", opts: [["🍎","This is an apple",1,""],["🍎","That is an apple",0,"Gunakan This untuk benda tunggal yang dekat dengan kita."],["🍎","Those are apples",0,"Those untuk benda jamak yang jauh."]], ok: "Right! This is = Ini adalah (tunggal, dekat)." },
+    { f: "Fase B", t: "Demonstratives: These vs Those", v: "📚 These (Ini - banyak/dekat)  •  🌳 Those (Itu - banyak/jauh)", q: "Lengkapi kalimat untuk menunjuk banyak burung di langit yang jauh: '___ are birds.'", opts: [["🐦","Those",1,""],["🐦","This",0,"This untuk benda tunggal dekat."],["🐦","That",0,"Karena burungnya banyak (birds) dan jauh, gunakan Those."]], ok: "Awesome! Those = itu (jamak, jauh)." },
+    { f: "Fase B", t: "Daily Routines: Morning", v: "⏰ Wake up • 🪥 Brush teeth • 🚿 Take a bath", q: "Apa arti kegiatan pagi 'Take a bath'?", opts: [["🚿","Mandi",1,""],["🪥","Menggosok gigi",0,"Menggosok gigi adalah Brush teeth."],["🍳","Sarapan pagi",0,"Sarapan adalah Have breakfast."]], ok: "Correct! Take a bath = mandi." },
+    { f: "Fase B", t: "Daily Routines: Meals", v: "🌅 Breakfast • ☀️ Lunch • 🌙 Dinner", q: "Apa nama kegiatan makan pada siang hari dalam Bahasa Inggris?", opts: [["☀️","Have lunch",1,""],["🌅","Have breakfast",0,"Breakfast adalah sarapan pagi."],["🌙","Have dinner",0,"Dinner adalah makan malam."]], ok: "Great! Breakfast (pagi), Lunch (siang), Dinner (malam)." },
+    { f: "Fase B", t: "Daily Routines: Evening & Night", v: "📚 Do homework • 📺 Watch TV • 😴 Go to bed", q: "Apa arti ungkapan 'Do homework'?", opts: [["📝","Mengerjakan pekerjaan rumah (PR)",1,""],["🧹","Menyapu halaman rumah",0,"Menyapu adalah Sweep the floor."],["🛌","Pergi tidur malam",0,"Pergi tidur adalah Go to bed."]], ok: "Right! Homework = pekerjaan rumah (PR)." },
+    { f: "Fase B", t: "Hobbies & Leisure Activities", v: "📖 Reading • 🎨 Painting • 🍳 Cooking • 🏊 Swimming", q: "Jika seseorang suka berenang, bagaimana cara mengatakannya dalam Bahasa Inggris?", opts: [["🏊","My hobby is swimming",1,""],["🎣","My hobby is fishing",0,"Fishing artinya memancing."],["🎤","My hobby is singing",0,"Singing artinya bernyanyi."]], ok: "Correct! Swimming = berenang." },
+    { f: "Fase B", t: "Sports Vocabulary", v: "⚽ Football • 🏸 Badminton • 🏀 Basketball", q: "Olahraga raket dan kok yang sangat populer di Indonesia dalam Bahasa Inggris disebut?", opts: [["🏸","Badminton",1,""],["⚽","Football",0,"Football adalah sepak bola."],["🏊","Swimming",0,"Badminton = bulu tangkis."]], ok: "Awesome! Badminton = bulu tangkis." },
+    { f: "Fase B", t: "Transportation: Land", v: "🚌 Bus • 🚂 Train • 🚲 Bicycle • 🏍️ Motorcycle", q: "Kendaraan panjang yang berjalan di atas rel besi disebut?", opts: [["🚂","Train",1,""],["🚌","Bus",0,"Bus berjalan di jalan raya."],["🚲","Bicycle",0,"Bicycle adalah sepeda."]], ok: "Great! Train = kereta api." },
+    { f: "Fase B", t: "Transportation: Air and Water", v: "✈️ Airplane • 🚁 Helicopter • 🚢 Ship • ⛵ Boat", q: "Kendaraan besar yang berlayar menyeberangi lautan luas disebut?", opts: [["🚢","Ship",1,""],["✈️","Airplane",0,"Airplane adalah pesawat terbang."],["🚗","Car",0,"Ship = kapal laut."]], ok: "Correct! Ship = kapal laut." },
+    { f: "Fase B", t: "Clothing & Accessories", v: "👕 T-shirt • 👖 Trousers • 👟 Shoes • 🧢 Cap", q: "Apa arti kata 'Shoes' dan 'Socks'?", opts: [["👟","Sepatu dan Kaus kaki",1,""],["👕","Kemeja dan Celana",0,"Kemeja = Shirt, Celana = Trousers."],["🎩","Topi dan Dasi",0,"Topi = Hat/Cap, Dasi = Tie."]], ok: "Right! Shoes = sepatu, Socks = kaus kaki." },
+    { f: "Fase B", t: "Expressing Likes and Dislikes", v: "👍 I like fried rice.  •  👎 I don't like spicy food.", q: "Bagaimana cara menyatakan 'Saya tidak suka kopi' dalam Bahasa Inggris?", opts: [["☕","I don't like coffee",1,""],["☕","I like coffee",0,"I like artinya saya suka."],["☕","I drink coffee",0,"I don't like = Saya tidak suka."]], ok: "Correct! Use 'don't like' for I, You, We, They." },
+    { f: "Fase B", t: "Likes & Dislikes with He / She", v: "👧 She likes ice cream.  •  👦 He doesn't like durian.", q: "Lengkapi kalimat berikut: 'Rina ___ reading storybooks.'", opts: [["📖","likes",1,""],["📖","like",0,"Untuk subjek tunggal (He, She, Rina), kata kerja ditambah -s menjadi likes."],["📖","liking",0,"Simple present untuk Rina menggunakan likes."]], ok: "Smart! She/He/Rina + likes." },
+    { f: "Fase B", t: "Hungry and Thirsty", v: "🍽️ I am hungry.  •  🥤 I am thirsty.", q: "Jika kamu merasa haus dan ingin minum air, kata sifat apa yang tepat?", opts: [["🥤","Thirsty",1,""],["🍔","Hungry",0,"Hungry artinya lapar."],["😴","Sleepy",0,"Sleepy artinya mengantuk."]], ok: "Great! Hungry = lapar, Thirsty = haus." },
+    { f: "Fase B", t: "Ability: Can and Can't", v: "🐦 A bird can fly.  •  🐟 A fish can't walk.", q: "Apa arti kalimat 'I can ride a bicycle'?", opts: [["🚲","Saya bisa mengendarai sepeda",1,""],["🚲","Saya tidak bisa naik sepeda",0,"Tidak bisa menggunakan can't (cannot)."],["🚲","Saya membeli sepeda baru",0,"Can menyatakan kemampuan (bisa/dapat)."]], ok: "Correct! Can = bisa/mampu." },
+    { f: "Fase B", t: "Asking Permission: May I...?", v: "🙋 May I go to the toilet, please?", q: "Bagaimana cara sopan meminta izin meminjam penggaris teman dalam Bahasa Inggris?", opts: [["📏","May I borrow your ruler, please?",1,""],["📏","Give me your ruler now!",0,"Gunakan May I... please? agar terdengar sopan."],["📏","Where is my bag?",0,"Borrow artinya meminjam."]], ok: "Wonderful! May I borrow... = Bolehkah saya meminjam..." },
+    { f: "Fase B", t: "Possessive Adjectives: My, Your, His, Her", v: "👦 His book (Bukunya - lk) • 👧 Her bag (Tasnya - pr)", q: "Lengkapi kalimat berikut: 'Dina has a cat. ___ cat is very cute.'", opts: [["🐱","Her",1,""],["🐱","His",0,"His untuk kepemilikan laki-laki, sedangkan Dina perempuan jadi gunakan Her."],["🐱","My",0,"My artinya milikku."]], ok: "Smart! Her cat = kucing miliknya (Dina)." },
+    { f: "Fase B", t: "Ordinal Numbers: 1st, 2nd, 3rd", v: "🥇 First (1st) • 🥈 Second (2nd) • 🥉 Third (3rd)", q: "Apa arti kata 'First' dalam lomba lari?", opts: [["🥇","Pertama / Juara ke-1",1,""],["🥈","Kedua / Juara ke-2",0,"Kedua adalah Second."],["🥉","Ketiga / Juara ke-3",0,"Ketiga adalah Third."]], ok: "Great! First = pertama (1st)." },
+    { f: "Fase B", t: "School Subjects", v: "🔢 Math • 🔬 Science • 🎨 Art • 🏃 Physical Education (PE)", q: "Pelajaran apakah yang bernama 'Science' dalam Bahasa Indonesia?", opts: [["🔬","Ilmu Pengetahuan Alam (IPA)",1,""],["🔢","Matematika",0,"Matematika adalah Mathematics (Math)."],["🎨","Seni Rupa",0,"Seni adalah Art."]], ok: "Correct! Science = IPA." },
+    { f: "Fase B", t: "Classroom Activities: Have / Has", v: "I/You/We/They have  •  He/She/It has", q: "Lengkapi kalimat berikut: 'Budi ___ a new blue bag.'", opts: [["🎒","has",1,""],["🎒","have",0,"Untuk subjek tunggal He/She/Budi, gunakan has."],["🎒","having",0,"Budi has = Budi mempunyai."]], ok: "Right! Budi has a new blue bag." },
+    { f: "Fase B", t: "Adjectives: Clean vs Dirty", v: "✨ Clean classroom  vs  🗑️ Dirty shoes", q: "Lawan kata dari 'Clean' (bersih) dalam Bahasa Inggris adalah?", opts: [["🗑️","Dirty",1,""],["✨","Tidy",0,"Tidy artinya rapi."],["🌟","Bright",0,"Dirty artinya kotor."]], ok: "Correct! Clean = bersih, Dirty = kotor." },
+    { f: "Fase B", t: "Adjectives: Fast vs Slow", v: "🐆 Fast cheetah  vs  🐢 Slow turtle", q: "Kura-kura berjalan sangat lambat. Kata sifat yang tepat adalah?", opts: [["🐢","Slow",1,""],["🐆","Fast",0,"Fast artinya cepat."],["🐘","Heavy",0,"Heavy artinya berat."]], ok: "Great! Fast = cepat, Slow = lambat." },
+    { f: "Fase B", t: "Vegetables Vocabulary", v: "🥕 Carrot • 🍅 Tomato • 🥔 Potato • 🥬 Cabbage", q: "Sayuran berwarna oranye yang baik untuk kesehatan mata adalah?", opts: [["🥕","Carrot",1,""],["🥔","Potato",0,"Potato adalah kentang."],["🌽","Corn",0,"Carrot artinya wortel."]], ok: "Awesome! Carrot = wortel." },
+    { f: "Fase B", t: "Question Word: What & Where", v: "❓ What (Apa)  •  📍 Where (Di mana)", q: "Kata tanya manakah yang tepat untuk melengkapi: '___ do you live?'", opts: [["🏠","Where",1,""],["❓","What",0,"What menanyakan benda/hal, sedangkan tempat menggunakan Where."],["⏰","When",0,"When menanyakan waktu."]], ok: "Correct! Where do you live? = Di mana kamu tinggal?" },
+    { f: "Fase B", t: "Question Word: Who & When", v: "👤 Who (Siapa)  •  ⏰ When (Kapan)", q: "Kata tanya apakah yang digunakan untuk menanyakan orang ('Siapa')?", opts: [["👤","Who",1,""],["⏰","When",0,"When menanyakan waktu (kapan)."],["📍","Where",0,"Where menanyakan tempat."]], ok: "Great! Who is your English teacher? = Siapa guru Bahasa Inggrismu?" },
+    { f: "Fase B", t: "Simple Reading: My Pet", v: "🐇 I have a white rabbit. It likes eating carrots.", q: "Berdasarkan bacaan singkat tersebut, apa makanan kesukaan kelinci itu?", opts: [["🥕","Carrots (Wortel)",1,""],["🐟","Fish (Ikan)",0,"Bacaan menyebutkan 'It likes eating carrots'."],["🍌","Bananas (Pisang)",0,"Carrots artinya wortel."]], ok: "Smart! Membaca pemahaman dimulai dari memahami kalimat sederhana." },
+    { f: "Fase B", t: "Phase B Review: Daily Life", v: "🕖 I wake up at six o'clock and go to school by bicycle.", q: "Bagaimana cara tokoh dalam kalimat tersebut berangkat ke sekolah?", opts: [["🚲","Naik sepeda (by bicycle)",1,""],["🚌","Naik bus (by bus)",0,"Kalimat menyebutkan 'go to school by bicycle'."],["🚗","Naik mobil (by car)",0,"By bicycle artinya naik sepeda."]], ok: "Hebat! Fase B (Level 46–100) tuntas! Lanjut ke Fase C." },
+
+    // ================= FASE C: LEVEL 101 - 150 (KELAS 5 - 6 SD) =================
+    { f: "Fase C", t: "Present Continuous Tense: Now", v: "📖 She IS READING a book right now.", q: "Kapan bentuk kalimat 'is/am/are + Verb-ing' digunakan?", opts: [["⏱️","Untuk menyatakan kegiatan yang sedang berlangsung saat ini juga",1,""],["📅","Untuk menyatakan kejadian tahun lalu",0,"Kejadian masa lalu menggunakan Past Tense."],["🔮","Untuk menyatakan rencana tahun depan",0,"Present Continuous menyatakan aksi yang sedang terjadi sekarang."]], ok: "Excellent! Right now = sekarang juga." },
+    { f: "Fase C", t: "Forming Present Continuous", v: "⚽ The boys ___ playing football in the yard.", q: "Kata bantu manakah yang melengkapi kalimat tersebut?", opts: [["✅","are",1,""],["❌","is",0,"Karena subjeknya 'The boys' (jamak), gunakan are."],["❌","am",0,"The boys are playing = Anak-anak laki-laki sedang bermain."]], ok: "Correct! Jamak + are + V-ing." },
+    { f: "Fase C", t: "Present Continuous Negative", v: "😴 He is NOT sleeping. He is studying.", q: "Apa arti kalimat 'He is not sleeping'?", opts: [["📖","Dia tidak sedang tidur",1,""],["😴","Dia sudah tidur nyenyak",0,"Not sleeping berarti sedang tidak tidur."],["🏃","Dia sedang berlari",0,"Is not + V-ing menyatakan hal yang sedang tidak dilakukan."]], ok: "Great! He is not sleeping = Dia tidak sedang tidur." },
+    { f: "Fase C", t: "Simple Present: Habits & Routines", v: "🌅 I ALWAYS brush my teeth every morning.", q: "Kata kerja manakah yang tepat: 'My father ___ to the office every day.'", opts: [["🚗","goes",1,""],["🚗","go",0,"Subjek tunggal (My father = He) pada Simple Present mendapat akhiran -es menjadi goes."],["🚗","going",0,"Without to be, use goes for routine actions."]], ok: "Smart! My father goes to the office every day." },
+    { f: "Fase C", t: "Adverbs of Frequency", v: "100% Always • 80% Usually • 50% Sometimes • 0% Never", q: "Kata keterangan apakah yang berarti 'Tidak pernah' (0%)?", opts: [["🚫","Never",1,""],["🔄","Always",0,"Always artinya selalu (100%)."],["⚖️","Sometimes",0,"Sometimes artinya kadang-kadang."]], ok: "Correct! Never = tidak pernah." },
+    { f: "Fase C", t: "Simple Present Negative: Don't vs Doesn't", v: "I/You/We/They don't  •  He/She/It doesn't", q: "Lengkapi kalimat berikut: 'Siti ___ eat spicy food.'", opts: [["🌶️","doesn't",1,""],["🌶️","don't",0,"Subjek tunggal Siti (She) menggunakan doesn't."],["🌶️","isn't",0,"Sebelum kata kerja dasar (eat), gunakan doesn't."]], ok: "Right! Siti doesn't eat spicy food." },
+    { f: "Fase C", t: "Comparative Adjectives (-er than)", v: "🐘 An elephant is BIGGER than a cat.", q: "Bagaimana bentuk perbandingan yang benar untuk kata 'tall' (lebih tinggi dari)?", opts: [["📏","Taller than",1,""],["📏","Tallest than",0,"Tallest adalah paling tinggi (superlative)."],["📏","More tall than",0,"Kata sifat satu suku kata cukup ditambah -er (taller than)."]], ok: "Great! Taller than = lebih tinggi daripada." },
+    { f: "Fase C", t: "Comparative Adjectives (More ... than)", v: "💎 Gold is MORE EXPENSIVE than silver.", q: "Mengapa kata 'expensive' (mahal) menggunakan 'more expensive than'?", opts: [["📚","Karena memiliki 3 suku kata atau lebih (kata sifat panjang)",1,""],["📚","Karena merupakan kata kerja",0,"Kata sifat panjang (beautiful, expensive, diligent) menggunakan more ... than."],["📚","Karena artinya murah",0,"Expensive = mahal, more expensive = lebih mahal."]], ok: "Smart! More + long adjective + than." },
+    { f: "Fase C", t: "Superlative Adjectives (The -est / Most)", v: "🏔️ Mount Everest is THE HIGHEST mountain in the world.", q: "Apa arti frasa 'The fastest runner'?", opts: [["🏆","Pelari yang paling cepat",1,""],["🐢","Pelari yang paling lambat",0,"Fastest = paling cepat."],["🚶","Pelari yang sedang berjalan",0,"The + adjective-est menyatakan tingkat paling (superlative)."]], ok: "Excellent! The fastest = yang tercepat." },
+    { f: "Fase C", t: "Public Places in Town 1", v: "🏥 Hospital • 🏦 Bank • 📮 Post office • 🏫 School", q: "Ke tempat manakah kita pergi untuk memeriksakan diri ke dokter saat sakit?", opts: [["🏥","Hospital (Rumah sakit)",1,""],["📮","Post office (Kantor pos)",0,"Kantor pos untuk mengirim surat/paket."],["🏦","Bank",0,"Hospital = rumah sakit."]], ok: "Correct! Doctors and nurses work in a hospital." },
+    { f: "Fase C", t: "Public Places in Town 2", v: "📚 Library • 🕌 Mosque • 🛒 Supermarket • ✈️ Airport", q: "Tempat manakah yang menyediakan banyak buku untuk dibaca dan dipinjam dengan tenang?", opts: [["📚","Library (Perpustakaan)",1,""],["✈️","Airport (Bandara)",0,"Airport adalah bandar udara."],["🛒","Supermarket",0,"Library = perpustakaan."]], ok: "Great! Library = perpustakaan (berbeda dengan bookstore = toko buku)." },
+    { f: "Fase C", t: "Giving Directions 1", v: "⬆️ Go straight • ⬅️ Turn left • ➡️ Turn right", q: "Apa arti petunjuk arah 'Turn left at the corner'?", opts: [["⬅️","Belok kiri di tikungan",1,""],["➡️","Belok kanan di tikungan",0,"Belok kanan adalah Turn right."],["⬆️","Jalan lurus terus",0,"Left = kiri, Right = kanan."]], ok: "Right! Turn left = belok kiri." },
+    { f: "Fase C", t: "Giving Directions 2: Across from", v: "🏦 The bank is ACROSS FROM the park.", q: "Apa arti ungkapan lokasi 'Across from'?", opts: [["↔️","Di seberang jalan dari",1,""],["⬇️","Di bawah tanah",0,"Across from berarti berseberangan jalan."],["⬆️","Di dalam gedung",0,"Bank berada di seberang taman."]], ok: "Awesome! Across from = di seberang." },
+    { f: "Fase C", t: "Occupations & Professions 1", v: "👨‍🏫 Teacher • 👨‍⚕️ Doctor • 🚒 Firefighter • 👨‍✈️ Pilot", q: "Siapakah profesi yang bertugas menerbangkan pesawat terbang?", opts: [["👨‍✈️","Pilot",1,""],["🚒","Firefighter",0,"Firefighter adalah pemadam kebakaran."],["👨‍🏫","Teacher",0,"Pilot flies an airplane."]], ok: "Correct! A pilot flies an airplane." },
+    { f: "Fase C", t: "Occupations & Professions 2", v: "👨‍🍳 Chef • 👮 Police officer • 👩‍🌾 Farmer", q: "Siapakah yang bekerja menanam padi dan sayuran di sawah/ladang?", opts: [["👩‍🌾","Farmer (Petani)",1,""],["👨‍🍳","Chef (Koki)",0,"Chef memasak di restoran."],["👮","Police officer",0,"Farmer = petani."]], ok: "Great! A farmer grows rice and vegetables." },
+    { f: "Fase C", t: "Health & Illnesses 1", v: "🤕 Headache • 🦷 Toothache • 🤒 Fever", q: "Apa keluhan kesehatan seseorang jika ia berkata 'I have a toothache'?", opts: [["🦷","Sakit gigi",1,""],["🤕","Sakit kepala",0,"Sakit kepala adalah headache."],["🤒","Demam tinggi",0,"Tooth = gigi, ache = rasa sakit."]], ok: "Correct! Toothache = sakit gigi." },
+    { f: "Fase C", t: "Health & Illnesses 2", v: "🤢 Stomachache • 🤧 Cough • 😷 Sore throat", q: "Jika seseorang kebanyakan makan makanan pedas lalu perutnya sakit, apa istilah Bahasa Inggrisnya?", opts: [["🤢","Stomachache (Sakit perut)",1,""],["👂","Earache (Sakit telinga)",0,"Stomach = perut, Stomachache = sakit perut."],["🤧","Sneezing (Bersin)",0,"Stomachache = sakit perut."]], ok: "Right! Stomachache = sakit perut." },
+    { f: "Fase C", t: "Giving Health Advice: Should", v: "💊 You SHOULD take a rest and drink warm water.", q: "Kata bantu apakah yang digunakan untuk memberikan saran yang baik dalam Bahasa Inggris?", opts: [["💡","Should (Sebaiknya)",1,""],["🚫","Mustn't (Dilarang)",0,"Should digunakan untuk memberi nasihat/saran."],["❓","Did",0,"You should see a doctor = Kamu sebaiknya pergi ke dokter."]], ok: "Smart! Should = sebaiknya / seharusnya." },
+    { f: "Fase C", t: "Simple Past Tense: Regular Verbs (-ed)", v: "⚽ Yesterday, we PLAYED football together.", q: "Bagaimana bentuk lampau (Verb 2) dari kata kerja beraturan 'visit' (mengunjungi)?", opts: [["🏛️","Visited",1,""],["🏛️","Visiting",0,"Regular verb cukup ditambah akhiran -ed menjadi visited."],["🏛️","Visits",0,"Yesterday I visited my grandmother."]], ok: "Correct! Visit → Visited." },
+    { f: "Fase C", t: "Simple Past Tense: Irregular Verbs 1", v: "Go → Went  •  Eat → Ate  •  Drink → Drank", q: "Lengkapi kalimat lampau berikut: 'Last Sunday, my family ___ to the beach.'", opts: [["🏖️","went",1,""],["🏖️","go",0,"Bentuk lampau (Verb 2) dari go adalah went."],["🏖️","goes",0,"Last Sunday menunjukkan waktu lampau, gunakan went."]], ok: "Excellent! Go → Went (pergi)." },
+    { f: "Fase C", t: "Simple Past Tense: Irregular Verbs 2", v: "See → Saw  •  Buy → Bought  •  Read → Read", q: "Bentuk lampau (Verb 2) dari kata kerja 'buy' (membeli) adalah?", opts: [["🛍️","Bought",1,""],["🛍️","Buyed",0,"Buy adalah irregular verb; bentuk lampaunya bought."],["🛍️","Buying",0,"Mother bought some fruits yesterday."]], ok: "Great! Buy → Bought." },
+    { f: "Fase C", t: "Past To Be: Was vs Were", v: "I/He/She/It was  •  You/We/They were", q: "Lengkapi kalimat berikut: 'They ___ in Bali last month.'", opts: [["🏝️","were",1,""],["🏝️","was",0,"Was untuk subjek tunggal, sedangkan They menggunakan were."],["🏝️","are",0,"Karena ada keterangan waktu 'last month' (bulan lalu), gunakan were."]], ok: "Smart! They were in Bali last month." },
+    { f: "Fase C", t: "Simple Past Negative: Didn't", v: "🌧️ We DIDN'T go to the park because it rained.", q: "Setelah kata 'didn't', bentuk kata kerja apa yang digunakan?", opts: [["✅","Kata kerja dasar (Verb 1): didn't go",1,""],["❌","Kata kerja lampau (Verb 2): didn't went",0,"Setelah didn't, kata kerja kembali ke bentuk dasar (Verb 1)."],["❌","Kata kerja -ing: didn't going",0,"Didn't + Verb 1 adalah rumus kalimat negatif lampau."]], ok: "Awesome! Didn't go (bukan didn't went)." },
+    { f: "Fase C", t: "Time Expressions for Past", v: "📆 Yesterday • Last week • Two days ago", q: "Apa arti frasa waktu 'Two days ago'?", opts: [["⏪","Dua hari yang lalu",1,""],["⏩","Dua hari lagi",0,"Ago artinya yang lalu."],["📅","Setiap dua hari",0,"Two days ago = dua hari yang lalu."]], ok: "Correct! Ago = yang lalu." },
+    { f: "Fase C", t: "Future Plans: Going to", v: "🎒 I am GOING TO visit my grandparents tomorrow.", q: "Kapan ungkapan 'be going to + Verb 1' digunakan?", opts: [["🔮","Untuk menyatakan rencana kegiatan di masa depan (yang akan datang)",1,""],["⏪","Untuk menceritakan kejadian minggu lalu",0,"Going to digunakan untuk rencana yang akan dilakukan."],["⏱️","Untuk kejadian yang sudah selesai",0,"Tomorrow (besok) menunjukkan waktu yang akan datang."]], ok: "Great! I am going to... = Saya berencana akan..." },
+    { f: "Fase C", t: "Future Simple: Will", v: "🤝 I WILL help you carry those heavy books.", q: "Apa arti kalimat 'I will help you'?", opts: [["💖","Saya akan membantumu",1,""],["🚫","Saya tidak mau membantumu",0,"Will artinya akan."],["⏪","Saya sudah membantumu kemarin",0,"Will + Verb 1 menyatakan janji atau tindakan yang akan dilakukan."]], ok: "Right! Will = akan." },
+    { f: "Fase C", t: "Countable vs Uncountable Nouns", v: "🍎 Three apples (bisa dihitung)  •  💧 Some water (tidak bisa dihitung)", q: "Manakah kata benda yang termasuk UNCOUNTABLE NOUN (tidak bisa dihitung satu per satu)?", opts: [["🍚","Sugar and Rice (Gula dan Beras)",1,""],["📚","Books and Pencils",0,"Buku dan pensil dapat dihitung (1 book, 2 books)."],["🪑","Chairs and Tables",0,"Gula, air, dan beras diukur dengan takaran/berat."]], ok: "Smart! Uncountable nouns menggunakan some/much." },
+    { f: "Fase C", t: "Quantifiers: How much vs How many", v: "🔢 How many books?  •  💰 How much money?", q: "Kata tanya manakah yang tepat untuk menanyakan harga barang: '___ is this bag?'", opts: [["💵","How much",1,""],["🔢","How many",0,"How many menanyakan jumlah benda yang bisa dihitung, sedangkan harga menggunakan How much."],["❓","How old",0,"How much is it? = Berapa harganya?"]], ok: "Correct! How much digunakan untuk harga dan benda tak terhitung." },
+    { f: "Fase C", t: "Imperative & Prohibition Signs", v: "🚭 No smoking • 📵 Turn off your phone • 🚮 Keep clean", q: "Apa arti tanda peringatan 'Don't litter!' di taman kota?", opts: [["🚮","Dilarang membuang sampah sembarangan!",1,""],["🌸","Silakan memetik bunga di taman!",0,"Litter artinya sampah yang berserakan; Don't litter = Jangan buang sampah sembarangan."],["🏃","Dilarang berlari di rumput!",0,"Keep our environment clean!"]], ok: "Awesome! Don't litter = Jangan buang sampah sembarangan." },
+    { f: "Fase C", t: "Conjunctions: And, But, Because", v: "🔗 And (dan) • But (tetapi) • Because (karena)", q: "Lengkapi kalimat berikut: 'Rani stayed at home ___ she was sick.'", opts: [["🤒","because",1,""],["🤒","but",0,"Because (karena) menyatakan hubungan sebab-akibat."],["🤒","or",0,"Rani di rumah karena dia sedang sakit."]], ok: "Excellent! Because = karena." },
+    { f: "Fase C", t: "Conjunction: But (Contrast)", v: "⚖️ The turtle is slow, BUT it never gives up.", q: "Kata hubung apakah yang tepat: 'The bag is small, ___ it is very strong.'", opts: [["🎒","but",1,""],["🎒","because",0,"But (tetapi) menghubungkan dua hal yang berlawanan."],["🎒","so",0,"Tasnya kecil, tetapi sangat kuat."]], ok: "Correct! But = tetapi." },
+    { f: "Fase C", t: "Describing People: Appearance", v: "💇 Curly hair • Straight hair • Wearing glasses", q: "Apa arti kalimat 'He has short curly hair and wears glasses'?", opts: [["👓","Dia berambut keriting pendek dan memakai kacamata",1,""],["👓","Dia berambut lurus panjang dan memakai topi",0,"Curly = keriting, Short = pendek, Glasses = kacamata."],["👓","Dia tidak memiliki rambut",0,"Describing people menjelaskan ciri fisik seseorang."]], ok: "Great! Curly hair = rambut keriting, Glasses = kacamata." },
+    { f: "Fase C", t: "Describing Animals: Habitat & Diet", v: "🦁 Lions are carnivores. They live in the savanna.", q: "Apa arti istilah 'Carnivores' dalam teks deskripsi hewan?", opts: [["🥩","Hewan pemakan daging",1,""],["🌿","Hewan pemakan tumbuhan",0,"Pemakan tumbuhan disebut herbivores."],["🍎","Hewan pemakan segala",0,"Pemakan segala disebut omnivores."]], ok: "Smart! Carnivores = pemakan daging." },
+    { f: "Fase C", t: "Shopping Dialogue: Asking Price", v: "🛒 Customer: How much are these bananas? Seller: Ten thousand rupiahs.", q: "Berapa harga pisang yang disebutkan penjual dalam dialog tersebut?", opts: [["💵","Rp 10.000 (Ten thousand rupiahs)",1,""],["💵","Rp 100.000 (One hundred thousand)",0,"Ten thousand artinya sepuluh ribu."],["💵","Rp 2.000 (Two thousand)",0,"Ten = 10, Thousand = ribu."]], ok: "Correct! Ten thousand rupiahs = Sepuluh ribu rupiah." },
+    { f: "Fase C", t: "Ordering Food at a Restaurant", v: "🍽️ Waiter: What would you like to order? Guest: I'd like fried chicken, please.", q: "Apa yang dipesan tamu dalam percakapan restoran tersebut?", opts: [["🍗","Ayam goreng (Fried chicken)",1,""],["🍜","Mi goreng (Fried noodles)",0,"Fried chicken artinya ayam goreng."],["🐟","Ikan bakar (Grilled fish)",0,"I'd like = I would like (Saya ingin memesan)."]], ok: "Awesome! Fried chicken = ayam goreng." },
+    { f: "Fase C", t: "Asking for Help Politely", v: "📦 Could you help me carry this box, please?", q: "Bagaimana respon sopan jika kamu bersedia membantu teman yang meminta tolong?", opts: [["🤝","Sure, with pleasure! / Of course!",1,""],["😒","Go away, I don't care!",0,"Sure / Of course artinya tentu saja dengan senang hati."],["😴","I don't know your name.",0,"Ungkapan sopan memperkuat komunikasi internasional."]], ok: "Great! 'Sure, with pleasure' = Tentu, dengan senang hati." },
+    { f: "Fase C", t: "Expressing Gratitude & Response", v: "🙏 Thank you so much for your help! — You're welcome!", q: "Apa balasan standar yang tepat ketika seseorang mengucapkan 'Thank you'?", opts: [["😊","You're welcome / My pleasure",1,""],["🙏","I am sorry",0,"I am sorry adalah permintaan maaf."],["👋","Good morning",0,"You're welcome artinya sama-sama / terima kasih kembali."]], ok: "Correct! You're welcome = Sama-sama." },
+    { f: "Fase C", t: "Making Suggestions: Let's...", v: "🌳 Let's plant trees to keep our school green!", q: "Apa arti ajakan 'Let's clean our classroom together'?", opts: [["🧹","Mari kita bersihkan ruang kelas kita bersama-sama",1,""],["🚫","Jangan bersihkan ruang kelas kita",0,"Let's (Let us) digunakan untuk mengajak melakukan sesuatu bersama."],["🏃","Ayo kita pulang ke rumah sekarang",0,"Let's = Ayo / Mari kita."]], ok: "Right! Let's = Mari kita." },
+    { f: "Fase C", t: "Expressing Opinion: I think...", v: "💡 I think reading books is very useful.", q: "Apa fungsi ungkapan 'I think...' dalam percakapan?", opts: [["🗣️","Menyatakan pendapat atau pandangan pribadi",1,""],["⏰","Menanyakan jam berapa sekarang",0,"I think artinya menurut saya / saya pikir."],["📍","Menunjukkan arah jalan",0,"I think digunakan saat berdiskusi."]], ok: "Smart! I think = Menurut pendapat saya." },
+    { f: "Fase C", t: "Agreement & Disagreement", v: "👍 I agree with you.  •  👎 I disagree with you.", q: "Jika kamu sependapat dengan ide temanmu, ungkapan mana yang kamu pilih?", opts: [["✅","I agree with you",1,""],["❌","I disagree with you",0,"Disagree artinya tidak setuju."],["❓","Who are you?",0,"Agree = setuju."]], ok: "Correct! I agree with you = Saya setuju denganmu." },
+    { f: "Fase C", t: "Reading Comprehension 1: Holiday Story", v: "🏔️ Last holiday, Dina went to Bandung with her family. They visited a tea plantation and felt very happy.", q: "Ke manakah Dina pergi berlibur bersama keluarganya?", opts: [["🏔️","Ke Bandung (kebun teh)",1,""],["🏖️","Ke Bali",0,"Teks menyebutkan 'Dina went to Bandung'."],["🏝️","Ke Lombok",0,"Tea plantation artinya perkebunan teh."]], ok: "Great! Dina visited a tea plantation in Bandung." },
+    { f: "Fase C", t: "Reading Comprehension 2: Main Idea", v: "♻️ Plastic waste harms ocean animals. We must reduce plastic bags and recycle bottles.", q: "Apa pesan utama paragraf pendek tersebut?", opts: [["🌍","Kita harus mengurangi sampah plastik dan mendaur ulang botol demi melindungi hewan laut",1,""],["🛍️","Kita harus membeli lebih banyak kantong plastik",0,"Teks mengajak mengurangi (reduce) dan mendaur ulang (recycle) plastik."],["🐟","Hewan laut suka memakan plastik",0,"Sampah plastik membahayakan (harms) hewan laut."]], ok: "Excellent! Reduce and recycle protect our oceans." },
+    { f: "Fase C", t: "Vocabulary: Synonyms (Similar Meaning)", v: "😊 Happy = Glad  •  🧠 Smart = Clever", q: "Kata manakah yang memiliki arti sama (sinonim) dengan 'Smart' (pintar)?", opts: [["💡","Clever / Intelligent",1,""],["😴","Lazy",0,"Lazy artinya malas."],["😢","Sad",0,"Smart, clever, dan intelligent sama-sama berarti pintar."]], ok: "Awesome! Smart = Clever = Pintar." },
+    { f: "Fase C", t: "Vocabulary: Antonyms (Opposite Meaning)", v: "☀️ Hot >< Cold  •  💡 Easy >< Difficult", q: "Apa lawan kata (antonim) dari 'Difficult' (sulit)?", opts: [["✨","Easy (Mudah)",1,""],["🏋️","Heavy (Berat)",0,"Heavy lawannya Light (ringan)."],["🌑","Dark (Gelap)",0,"Difficult = sulit, Easy = mudah."]], ok: "Correct! Easy >< Difficult." },
+    { f: "Fase C", t: "Telling Dates in English", v: "🇮🇩 August 17th, 1945 (August the seventeenth, nineteen forty-five)", q: "Bagaimana cara membaca tahun '2026' dalam Bahasa Inggris?", opts: [["📅","Twenty twenty-six (atau Two thousand and twenty-six)",1,""],["📅","Twelve twenty-six",0,"Twelve adalah 12, sedangkan 20 adalah twenty."],["📅","Two hundred twenty-six",0,"2026 dibaca Twenty twenty-six."]], ok: "Great! Twenty twenty-six." },
+    { f: "Fase C", t: "Conditional Sentence Type 0 (General Truth)", v: "🧊 If you heat ice, it MELTS.", q: "Apa arti fakta ilmiah 'If you heat ice, it melts'?", opts: [["💧","Jika kamu memanaskan es, es itu akan mencair",1,""],["❄️","Jika kamu memanaskan es, es menjadi batu",0,"Melt artinya mencair."],["🔥","Es tidak pernah mencair",0,"If + Simple Present, Simple Present menyatakan fakta alam."]], ok: "Smart! Melt = mencair." },
+    { f: "Fase C", t: "Environmental Care in English", v: "🌱 Save water • Turn off the lights • Plant more trees", q: "Apa arti slogan lingkungan 'Save water, save life'?", opts: [["💧","Hemat air, selamatkan kehidupan",1,""],["🌊","Buang-buang air setiap hari",0,"Save di sini bermakna menghemat dan menjaga."],["🔥","Nyalakan keran air sepanjang malam",0,"Menghemat air menjaga keberlangsungan hidup di bumi."]], ok: "Correct! Save water = Hemat air." },
+    { f: "Fase C", t: "Cultural Pride in English", v: "🇮🇩 Batik is a traditional Indonesian cloth recognized by UNESCO.", q: "Apa makna kalimat tersebut dalam Bahasa Indonesia?", opts: [["👘","Batik adalah kain tradisional Indonesia yang diakui oleh UNESCO",1,""],["👘","Batik berasal dari luar negeri",0,"Traditional Indonesian cloth = kain tradisional Indonesia."],["👘","Batik tidak dikenal dunia",0,"Recognized = diakui."]], ok: "Wonderful! Proud to be Indonesian!" },
+    { f: "Fase C", t: "Summarizing a Short Story", v: "🐜 The ant worked hard in summer, so it had plenty of food in winter.", q: "Pesan moral apakah yang dapat dipetik dari cerita semut tersebut?", opts: [["💪","Kerja keras dan persiapan sejak dini membuahkan hasil baik di masa depan",1,""],["😴","Bermalas-malasan adalah kunci kesuksesan",0,"Semut bekerja keras mengumpulkan makanan sebelum musim dingin tiba."],["❄️","Musim dingin tidak pernah datang",0,"Hard work pays off!"]], ok: "Brilliant! Kerja keras selalu membuahkan hasil." },
+    { f: "Fase C", t: "Phase C Mastery: Global Communication", v: "🎓 Congratulations! You have completed all 150 English Levels!", q: "Apa arti kata 'Congratulations' yang diberikan atas keberhasilanmu menamatkan 150 level ini?", opts: [["🏆","Selamat atas pencapaian hebatmu!",1,""],["😢","Sampai jumpa lagi tahun depan",0,"Congratulations adalah ucapan selamat atas keberhasilan."],["🙏","Mohon maaf atas kesalahan",0,"You did an amazing job!"]], ok: "Congratulations! Seluruh 150 Level Bahasa Inggris SD (Fase A – C) Tuntas!" }
+  ];
+
+  // Susun array LEVELS 1 - 150 (Fase A: Lv 1-45 Gratis, Fase B & C: Lv 46-150 VIP)
+  const LEVELS = TOPICS_150.map((item, idx) => {
+    const id = idx + 1;
+    return {
+      id,
+      fase: item.f,
+      isVip: id > 45,
+      shortPrompt: `Lv ${id}: ${item.t}`,
+      voicePrompt: `${item.t}. ${item.q}`,
+      visual: item.v,
+      context: item.q,
+      options: item.opts.map(o => ({ ico: o[0], lbl: o[1], ok: o[2] === 1, err: o[3] })),
+      winMsg: item.ok
+    };
+  });
+
+  // Konfigurasi Rentang Fase SD (Total 150 Level)
+  const FASES = [
+    { id: "Fase A", label: "Fase A", sub: "Kelas 1–2 (Lv 1–45)", start: 1, end: 45 },
+    { id: "Fase B", label: "Fase B", sub: "Kelas 3–4 (Lv 46–100)", start: 46, end: 100 },
+    { id: "Fase C", label: "Fase C", sub: "Kelas 5–6 (Lv 101–150)", start: 101, end: 150 }
+  ];
+
+  // 3. State Progres Tersimpan (Kunci localStorage terpisah untuk Bahasa Inggris)
+  const defaultState = {
+    unlocked: 1,
+    done: [],
+    vip: false,
+    currentLvl: 1,
+    activeFaseIdx: 0,
+    activeSubPage: 0
+  };
+
+  let appState = JSON.parse(localStorage.getItem('bahasaInggrisSD150V1')) || defaultState;
+
+  function saveState() {
+    localStorage.setItem('bahasaInggrisSD150V1', JSON.stringify(appState));
+  }
+
+  function resetAll() {
+    localStorage.removeItem('bahasaInggrisSD150V1');
+    appState = JSON.parse(JSON.stringify(defaultState));
+    render();
+  }
+
+  function renderFaseTabs() {
+    const tabsEl = document.getElementById('faseTabs');
+    tabsEl.innerHTML = '';
+
+    FASES.forEach((f, idx) => {
+      const doneInFase = appState.done.filter(id => id >= f.start && id <= f.end).length;
+      const totalInFase = f.end - f.start + 1;
+      const btn = document.createElement('button');
+      btn.className = `f-tab ${appState.activeFaseIdx === idx ? 'active' : ''}`;
+      btn.innerHTML = `
+        ${f.label}
+        <small>${f.sub.split(' ')[0]} ${f.sub.split(' ')[1]} • ⭐${doneInFase}/${totalInFase}</small>
+      `;
+      btn.onclick = () => {
+        appState.activeFaseIdx = idx;
+        appState.activeSubPage = 0;
+        appState.currentLvl = f.start;
+        saveState();
+        render();
+      };
+      tabsEl.appendChild(btn);
+    });
+
+    document.getElementById('totalStarBadge').textContent = `⭐ ${appState.done.length} / 150`;
+  }
+
+  function renderSubtierBar() {
+    const subBar = document.getElementById('subtierBar');
+    subBar.innerHTML = '';
+    const fase = FASES[appState.activeFaseIdx];
+    const totalLevels = fase.end - fase.start + 1;
+    const pageCount = Math.ceil(totalLevels / 10);
+
+    for (let p = 0; p < pageCount; p++) {
+      const s = fase.start + p * 10;
+      const e = Math.min(fase.end, s + 9);
+      const btn = document.createElement('button');
+      btn.className = `subtier-btn ${appState.activeSubPage === p ? 'active' : ''}`;
+      const crown = s > 45 ? ' 👑' : '';
+      btn.textContent = `Lv ${s}–${e}${crown}`;
+      btn.onclick = () => {
+        appState.activeSubPage = p;
+        appState.currentLvl = s;
+        saveState();
+        render();
+      };
+      subBar.appendChild(btn);
+    }
+  }
+
+  function renderLevelBar() {
+    const bar = document.getElementById('levelBar');
+    bar.innerHTML = '';
+    const fase = FASES[appState.activeFaseIdx];
+    const s = fase.start + appState.activeSubPage * 10;
+    const e = Math.min(fase.end, s + 9);
+
+    const sliceLevels = LEVELS.filter(l => l.id >= s && l.id <= e);
+
+    sliceLevels.forEach(lvl => {
+      const isDone = appState.done.includes(lvl.id);
+      const isVipLocked = (lvl.isVip && !appState.vip);
+      const isSeqLocked = (!isVipLocked && lvl.id > appState.unlocked);
+
+      const btn = document.createElement('button');
+      btn.className = `lvl-btn ${lvl.id === appState.currentLvl ? 'active' : ''} ${isDone ? 'done' : ''} ${isVipLocked ? 'vip-locked' : (isSeqLocked ? 'locked' : '')}`;
+
+      let badge = `Lv ${lvl.id}`;
+      if (isDone) badge = `✅ ${lvl.id}`;
+      else if (isVipLocked) badge = `👑 ${lvl.id}`;
+      else if (isSeqLocked) badge = `🔒 ${lvl.id}`;
+
+      btn.textContent = badge;
+
+      if (!isSeqLocked) {
+        btn.onclick = () => {
+          appState.currentLvl = lvl.id;
+          saveState();
+          render();
+        };
+      }
+      bar.appendChild(btn);
+    });
+  }
+
+  function unlockVip() {
+    const val = document.getElementById('vipPinInput').value.trim();
+    if (val === ACCESS_PIN) {
+      appState.vip = true;
+      if (appState.unlocked < 46) appState.unlocked = 46;
+      saveState();
+      beep(660, 0.2);
+      render();
+    } else {
+      beep(200, 0.25);
+      speak("Kode PIN belum tepat. Silakan periksa kembali kode akses dari orang tua atau guru.");
+      document.getElementById('pinErr').style.display = 'block';
+    }
+  }
+
+  function handleWin(lvl) {
+    beep(660, 0.2);
+    speak(lvl.winMsg, 'id-ID');
+
+    if (!appState.done.includes(lvl.id)) appState.done.push(lvl.id);
+    if (lvl.id === appState.unlocked && lvl.id < 150) {
+      appState.unlocked = lvl.id + 1;
+    }
+    saveState();
+    renderFaseTabs();
+    renderLevelBar();
+
+    const fb = document.getElementById('fbBox');
+    fb.className = 'feedback ok';
+    let nextBtn = "";
+    if (lvl.id < 150) {
+      nextBtn = `<button class="btn-next" onclick="goNextLevel(${lvl.id + 1})">Lanjut Level ${lvl.id + 1} ➡️</button>`;
+    } else {
+      nextBtn = `<div style="margin-top:12px; font-size:1.05rem;">🎉 Congratulations! Seluruh 150 Level Bahasa Inggris SD (Fase A – C) Tuntas!</div>`;
+    }
+    fb.innerHTML = `🌟 ${lvl.winMsg}${nextBtn}`;
+  }
+
+  function handleWrong(msg) {
+    beep(200, 0.25);
+    speak(msg, 'id-ID');
+    const fb = document.getElementById('fbBox');
+    fb.className = 'feedback err';
+    fb.innerHTML = `💡 ${msg}`;
+  }
+
+  function goNextLevel(nextId) {
+    appState.currentLvl = nextId;
+    const fIdx = FASES.findIndex(f => nextId >= f.start && nextId <= f.end);
+    if (fIdx !== -1) {
+      appState.activeFaseIdx = fIdx;
+      appState.activeSubPage = Math.floor((nextId - FASES[fIdx].start) / 10);
+    }
+    saveState();
+    render();
+  }
+
+  function renderStage() {
+    const stage = document.getElementById('stage');
+    const lvl = LEVELS.find(l => l.id === appState.currentLvl) || LEVELS[0];
+
+    if (lvl.isVip && !appState.vip) {
+      stage.innerHTML = `
+        <div class="vip-gate">
+          <div style="font-size:2.8rem;">👑🔒</div>
+          <h2>Buka Fase B & Fase C (Level 46 – 150)</h2>
+          <p>Level 1–45 (Fase A) gratis untuk dicoba.<br>Masukkan <strong>PIN Akses</strong> untuk membuka 105 level lanjutan Kelas 3 sampai Kelas 6 SD:</p>
+          <input type="password" inputmode="numeric" maxlength="6" id="vipPinInput" class="pin-input" placeholder="••••" /><br>
+          <button class="btn-action-primary" style="background:#d97706; width:220px;" onclick="unlockVip()">🔓 Buka Level 46–150</button>
+          <div id="pinErr" style="display:none; color:#dc2626; font-weight:700; margin-top:10px;">Kode PIN salah. Coba lagi!</div>
+          <div style="margin-top:12px; font-size:0.78rem; color:#92400e;">
+            PIN Default Demo: <strong>${ACCESS_PIN}</strong>
+          </div>
+        </div>
+      `;
+      speak("Level lanjutan Fase B dan Fase C terkunci. Masukkan kode PIN untuk membukanya.");
+      return;
+    }
+
+    const safeVisualAttr = lvl.visual.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+
+    let html = `
+      <div class="voice-bar" onclick="speak(currentVoiceScript, 'id-ID')">
+        <button class="speaker-btn" type="button">🔊</button>
+        <div class="voice-text">${lvl.shortPrompt}</div>
+        <span class="lvl-pill">${lvl.fase} • ${lvl.id}/150</span>
+      </div>
+      <div class="context-box">
+        <span class="visual-big">
+          ${lvl.visual}
+          <div>
+            <button type="button" class="en-listen-btn" onclick="speakEnglishPhrase('${safeVisualAttr}')">🗣️ Dengarkan Pelafalan English</button>
+          </div>
+        </span>
+        ${lvl.context}
+      </div>
+      <div class="card-grid">
+        ${lvl.options.map((opt, idx) => `
+          <div class="big-card" onclick="checkChoice(${idx})">
+            <span class="ico">${opt.ico}</span>
+            <span class="lbl">${opt.lbl}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fbBox"></div>
+    `;
+    stage.innerHTML = html;
+
+    speak(lvl.voicePrompt, 'id-ID');
+  }
+
+  function checkChoice(idx) {
+    const lvl = LEVELS.find(l => l.id === appState.currentLvl);
+    const opt = lvl.options[idx];
+    if (opt.ok) handleWin(lvl);
+    else handleWrong(opt.err);
+  }
+
+  function render() {
+    renderFaseTabs();
+    renderSubtierBar();
+    renderLevelBar();
+    renderStage();
+  }
+
+  render();
+</script>
+</body>
+</html>
