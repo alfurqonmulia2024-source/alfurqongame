@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAI & Budi Pekerti SD - 100 Level Berjenjang (Fase A, B, C)</title>
+  <style>
+    :root {
+      --bg: #ecfdf5;
+      --card: #ffffff;
+      --primary: #047857;
+      --primary-light: #059669;
+      --vip: #d97706;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #d1fae5 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 580px;
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: 0 14px 34px rgba(4, 120, 87, 0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #065f46 0%, #059669 100%);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 1.24rem; letter-spacing: 0.3px; }
+    header small { display: block; font-size: 0.76rem; opacity: 0.92; font-weight: 600; margin-top: 2px; }
+    .stars {
+      background: rgba(255,255,255,0.22);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* Tab 3 Fase SD (Fase A, Fase B, Fase C) */
+    .fase-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 14px 6px;
+      background: #d1fae5;
+    }
+    .f-tab {
+      border: 2.5px solid transparent;
+      background: rgba(255,255,255,0.92);
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #065f46;
+      transition: 0.15s;
+    }
+    .f-tab small { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .f-tab.active {
+      background: white;
+      border-color: var(--primary);
+      box-shadow: 0 3px 8px rgba(4,120,87,0.18);
+    }
+
+    /* Sub-kelompok 10 Level dalam Fase Aktif */
+    .subtier-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px 14px 4px;
+      background: #ecfdf5;
+      overflow-x: auto;
+    }
+    .subtier-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 2px solid #a7f3d0;
+      background: white;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #065f46;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .subtier-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Grid 10 Tombol Level */
+    .level-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 8px 14px 12px;
+      background: #ecfdf5;
+      border-bottom: 2px solid #d1fae5;
+    }
+    .lvl-btn {
+      border: 2px solid var(--border);
+      background: white;
+      border-radius: 11px;
+      padding: 7px 2px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.8rem;
+      transition: 0.12s;
+    }
+    .lvl-btn.active { border-color: var(--primary); background: #d1fae5; color: #065f46; transform: scale(1.04); }
+    .lvl-btn.done { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .lvl-btn.locked { opacity: 0.45; cursor: not-allowed; background: #e2e8f0; }
+    .lvl-btn.vip-locked { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
+
+    /* Area Utama */
+    .stage { padding: 16px 20px; flex: 1; text-align: center; }
+
+    /* Bar Suara */
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fef3c7;
+      border: 3px solid #fbbf24;
+      border-radius: 20px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .voice-bar:active { transform: scale(0.98); }
+    .speaker-btn {
+      background: #f59e0b;
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+    }
+    .voice-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #78350f;
+      text-align: left;
+      flex: 1;
+    }
+    .lvl-pill {
+      background: #fde68a;
+      color: #92400e;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Kotak Soal & Konteks */
+    .context-box {
+      background: #f8fafc;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .visual-big {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #065f46;
+      display: block;
+      margin-bottom: 8px;
+      background: #ecfdf5;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #a7f3d0;
+    }
+
+    /* Grid Kartu Pilihan */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .big-card {
+      background: white;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .big-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .big-card:active { transform: scale(0.96); }
+    .big-card .ico { font-size: 1.8rem; line-height: 1.1; }
+    .big-card .lbl { font-size: 0.88rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+
+    /* Gerbang VIP */
+    .vip-gate {
+      background: #fffbeb;
+      border: 3px solid #f59e0b;
+      border-radius: 24px;
+      padding: 22px 16px;
+      margin-top: 4px;
+    }
+    .vip-gate h2 { margin: 8px 0; color: #92400e; font-size: 1.2rem; }
+    .vip-gate p { color: #78350f; font-size: 0.9rem; margin-bottom: 14px; line-height: 1.45; }
+    .pin-input {
+      width: 180px;
+      padding: 12px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 6px;
+      border: 3px solid #f59e0b;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .btn-next {
+      margin-top: 12px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: var(--success);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-action-primary {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: none;
+      text-align: left;
+    }
+    .feedback.ok { display: block; background: var(--success-bg); border: 3px solid var(--success); color: #14532d; }
+    .feedback.err { display: block; background: var(--danger-bg); border: 3px solid var(--danger); color: #7f1d1d; }
+
+    footer {
+      padding: 10px 18px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .reset-link { background: none; border: none; color: var(--danger); text-decoration: underline; cursor: pointer; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div>
+      <h1>PAI & Budi Pekerti SD</h1>
+      <small>100 Level Berjenjang • Fase A, Fase B & Fase C</small>
+    </div>
+    <div class="stars" id="totalStarBadge">⭐ 0 / 100</div>
+  </header>
+
+  <div class="fase-tabs" id="faseTabs"></div>
+  <div class="subtier-bar" id="subtierBar"></div>
+  <div class="level-bar" id="levelBar"></div>
+
+  <div class="stage" id="stage"></div>
+
+  <footer>
+    <span>Ketuk 🔊 untuk mendengarkan soal & pembahasan</span>
+    <button class="reset-link" onclick="resetAll()">Reset Progres</button>
+  </footer>
+</div>
+
+<script>
+  // PIN Akses untuk membuka Level 31 - 100 (Fase B & Fase C)
+  const ACCESS_PIN = "2026";
+
+  // 1. Mesin Suara Hangat & Natural
+  let currentVoiceScript = "";
+  function speak(text) {
+    currentVoiceScript = text;
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'id-ID';
+    utter.rate = 0.92;
+    utter.pitch = 1.1;
+    window.speechSynthesis.speak(utter);
+  }
+
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function beep(freq, dur) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  }
+
+  // 2. 100 KOMPETENSI PAI & BUDI PEKERTI SD BERJENJANG (FASE A: 1-30, FASE B: 31-65, FASE C: 66-100)
+  const TOPICS_100 = [
+    // ================= FASE A: LEVEL 1 - 30 (KELAS 1 - 2 SD) =================
+    { f: "Fase A", t: "Mengenal Huruf Hijaiyah Awal", v: "ا  •  ب  •  ت  •  ث  •  ❓", q: "Huruf hijaiyah kelima setelah Alif, Ba, Ta, Tsa adalah?", opts: [["🕌","Jim (ج)",1,""],["🕌","Dal (د)",0,"Huruf Dal berada setelah Ha dan Kha."],["🕌","Sin (س)",0,"Urutannya adalah Alif, Ba, Ta, Tsa, Jim."]], ok: "Tepat! Urutan kelima huruf hijaiyah adalah Jim (ج)." },
+    { f: "Fase A", t: "Mengenal Harakat Fathah", v: "بَ  •  تَ  •  ثَ", q: "Tanda garis miring di atas huruf hijaiyah (Fathah) menghasilkan bunyi vokal apa?", opts: [["🔊","Bunyi 'a'",1,""],["🔊","Bunyi 'i'",0,"Bunyi 'i' dihasilkan oleh tanda kasrah di bawah huruf."],["🔊","Bunyi 'u'",0,"Bunyi 'u' dihasilkan oleh tanda dammah."]], ok: "Benar! Harakat fathah dibaca dengan bunyi 'a'." },
+    { f: "Fase A", t: "Mengenal Harakat Kasrah & Dammah", v: "بِ (bi)  •  بُ (bu)", q: "Tanda harakat yang bentuknya seperti huruf wau kecil di atas huruf disebut?", opts: [["📖","Dammah (bunyi 'u')",1,""],["📖","Kasrah (bunyi 'i')",0,"Kasrah terletak di bawah huruf."],["📖","Sukun (tanda mati)",0,"Sukun berbentuk bulat kecil untuk mematikan huruf."]], ok: "Tepat! Dammah menghasilkan bunyi vokal 'u'." },
+    { f: "Fase A", t: "Kalimah Tayyibah: Basmalah", v: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", q: "Kapan waktu yang tepat bagi seorang muslim mengucapkan Basmalah?", opts: [["🤲","Sebelum memulai perbuatan baik",1,""],["🤲","Saat masuk ke kamar mandi",0,"Saat masuk kamar mandi dianjurkan membaca doa masuk kamar mandi, bukan Basmalah."],["🤲","Saat bersin keras",0,"Saat bersin mengucapkan Alhamdulillah."]], ok: "Pintar! Membaca Basmalah sebelum memulai kegiatan membawa keberkahan." },
+    { f: "Fase A", t: "Kalimah Tayyibah: Hamdalah", v: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", q: "Bacaan 'Alhamdulillah' diucapkan sebagai ungkapan rasa apa kepada Allah SWT?", opts: [["🌟","Syukur atas nikmat Allah",1,""],["🌟","Kaget melihat bahaya",0,"Saat terkejut atau kagum kita mengucapkan Subhanallah atau Masyaallah."],["🌟","Meminta ampun atas dosa",0,"Meminta ampun mengucapkan Astaghfirullah."]], ok: "Benar! Hamdalah adalah pujian dan rasa syukur kepada Allah." },
+    { f: "Fase A", t: "Rukun Islam Pertama", v: "🕌 Lima Pilar Utama Rukun Islam", q: "Apakah Rukun Islam yang pertama dan paling utama?", opts: [["☝️","Mengucapkan Dua Kalimat Syahadat",1,""],["☝️","Menunaikan Zakat Fitrah",0,"Zakat adalah Rukun Islam yang ketiga."],["☝️","Berpuasa di Bulan Ramadan",0,"Puasa Ramadan adalah Rukun Islam yang keempat."]], ok: "Tepat! Syahadat adalah pintu masuk memeluk agama Islam." },
+    { f: "Fase A", t: "Urutan Rukun Islam", v: "1. Syahadat • 2. Salat • 3. Zakat • 4. Puasa • 5. ❓", q: "Apakah Rukun Islam yang kelima bagi umat Islam yang mampu?", opts: [["🕋","Menunaikan Ibadah Haji",1,""],["🕋","Membaca Al-Qur'an",0,"Membaca Al-Qur'an ibadah mulia, sedangkan Rukun Islam ke-5 adalah Haji."],["🕋","Bersedekah setiap hari",0,"Rukun Islam ke-5 adalah pergi haji ke Baitullah bagi yang mampu."]], ok: "Benar! Kelima Rukun Islam: Syahadat, Salat, Zakat, Puasa, dan Haji." },
+    { f: "Fase A", t: "Rukun Iman Pertama", v: "💖 Enam Dasar Keyakinan Hati (Rukun Iman)", q: "Apakah Rukun Iman yang pertama?", opts: [["✨","Iman kepada Allah SWT",1,""],["✨","Iman kepada Malaikat",0,"Iman kepada malaikat adalah Rukun Iman yang kedua."],["✨","Iman kepada Kitab-Kitab Allah",0,"Iman kepada kitab adalah Rukun Iman yang ketiga."]], ok: "Tepat! Rukun Iman pertama adalah meyakini keesaan Allah SWT." },
+    { f: "Fase A", t: "Surah Al-Fatihah (Ummul Qur'an)", v: "📖 Surah Pembuka dalam Al-Qur'an", q: "Berapa jumlah ayat dalam Surah Al-Fatihah yang wajib dibaca setiap rakaat salat?", opts: [["7️⃣","7 Ayat",1,""],["5️⃣","5 Ayat",0,"Surah Al-Fatihah terdiri dari 7 ayat."],["4️⃣","4 Ayat",0,"4 ayat adalah jumlah ayat Surah Al-Ikhlas."]], ok: "Benar! Al-Fatihah artinya pembukaan dan terdiri atas 7 ayat." },
+    { f: "Fase A", t: "Pesan Pokok Surah Al-Ikhlas", v: "قُلْ هُوَ اللَّهُ أَحَدٌ", q: "Apa pesan utama dari Surah Al-Ikhlas ayat pertama tersebut?", opts: [["☝️","Allah SWT itu Maha Esa (Tunggal)",1,""],["☝️","Perintah berpuasa di bulan Ramadan",0,"Al-Ikhlas mengajarkan tauhid bahwa Allah Maha Esa."],["☝️","Kisah pasukan gajah Raja Abrahah",0,"Itu kisah dalam Surah Al-Fil."]], ok: "Tepat! Surah Al-Ikhlas menegaskan bahwa Allah Maha Esa dan tempat bergantung." },
+    { f: "Fase A", t: "Asmaul Husna: Ar-Rahman", v: "💖 Ar-Rahman (الرَّحْمَٰنُ)", q: "Apa arti dari Asmaul Husna 'Ar-Rahman'?", opts: [["🌍","Allah Maha Pengasih kepada semua makhluk",1,""],["🌍","Allah Maha Merajai alam semesta",0,"Maha Merajai adalah arti dari Al-Malik."],["🌍","Allah Maha Pencipta",0,"Maha Pencipta adalah arti dari Al-Khaliq."]], ok: "Benar! Ar-Rahman berarti Allah Maha Pengasih di dunia kepada seluruh makhluk-Nya." },
+    { f: "Fase A", t: "Asmaul Husna: Al-Khaliq", v: "🌌 Langit, Bumi, Matahari, dan Manusia", q: "Allah SWT menciptakan seluruh alam semesta tanpa bantuan siapa pun. Asmaul Husna yang sesuai adalah?", opts: [["✨","Al-Khaliq (Maha Pencipta)",1,""],["✨","As-Sami' (Maha Mendengar)",0,"As-Sami' berarti Maha Mendengar."],["✨","Al-Basir (Maha Melihat)",0,"Al-Basir berarti Maha Melihat."]], ok: "Tepat! Al-Khaliq artinya Allah Maha Pencipta." },
+    { f: "Fase A", t: "Bersuci Sebelum Salat (Wudu)", v: "💧 Urutan Awal Berwudu", q: "Anggota tubuh manakah yang pertama kali dibasuh setelah membaca niat dan membasuh telapak tangan, berkumur, serta membasuh hidung?", opts: [["😊","Membasuh Muka (Wajah)",1,""],["🦶","Membasuh Kedua Kaki",0,"Membasuh kaki dilakukan di bagian akhir wudu."],["👂","Mengusap Kedua Telinga",0,"Mengusap telinga dilakukan setelah mengusap kepala."]], ok: "Benar! Membasuh seluruh wajah merupakan rukun wudu yang wajib dilakukan." },
+    { f: "Fase A", t: "Hal yang Membatalkan Wudu", v: "🚿 Menjaga Kesucian Diri", q: "Perbuatan manakah yang menyebabkan wudu seseorang menjadi batal?", opts: [["💨","Buang angin (kentut) atau buang air",1,""],["📖","Membaca Al-Qur'an dengan suara pelan",0,"Membaca Al-Qur'an tidak membatalkan wudu."],["🚶","Berjalan kaki menuju masjid",0,"Berjalan kaki tidak membatalkan wudu."]], ok: "Tepat! Buang angin, buang air kecil/besar, dan tidur nyenyak membatalkan wudu." },
+    { f: "Fase A", t: "Salat Fardu Lima Waktu", v: "🕌 Kewajiban Harian Umat Islam", q: "Salat fardu manakah yang dikerjakan pada waktu matahari terbenam di ufuk barat sebanyak 3 rakaat?", opts: [["🌅","Salat Magrib",1,""],["☀️","Salat Zuhur",0,"Salat Zuhur dikerjakan siang hari sebanyak 4 rakaat."],["🌙","Salat Isya",0,"Salat Isya dikerjakan malam hari sebanyak 4 rakaat."]], ok: "Benar! Salat Magrib dikerjakan saat matahari terbenam sebanyak 3 rakaat." },
+    { f: "Fase A", t: "Jumlah Rakaat Salat Fardu Sehari", v: "Subuh (2) + Zuhur (4) + Asar (4) + Magrib (3) + Isya (4)", q: "Berapa jumlah total rakaat salat fardu wajib dalam sehari semalam?", opts: [["🔢","17 Rakaat",1,""],["🔢","15 Rakaat",0,"Hitung kembali: 2 + 4 + 4 + 3 + 4 = 17 rakaat."],["🔢","20 Rakaat",0,"Total salat wajib lima waktu adalah 17 rakaat."]], ok: "Pintar! Total salat fardu lima waktu adalah 17 rakaat setiap hari." },
+    { f: "Fase A", t: "Gerakan Salat: Rukuk dan Sujud", v: "🙇 Gerakan Membungkuk Memegang Lutut", q: "Disebut apakah gerakan salat membungkukkan badan dengan kedua tangan memegang lutut?", opts: [["🕌","Rukuk",1,""],["🕌","Sujud",0,"Sujud adalah meletakkan dahi, hidung, kedua telapak tangan, lutut, dan ujung kaki di lantai."],["🕌","Iktidal",0,"Iktidal adalah bangkit berdiri tegak setelah rukuk."]], ok: "Tepat! Gerakan membungkuk lurus memegang lutut disebut rukuk." },
+    { f: "Fase A", t: "Adab Berdoa kepada Allah", v: "🤲 Mengangkat Kedua Telapak Tangan", q: "Bagaimana sikap yang baik saat kita berdoa memohon kepada Allah SWT?", opts: [["💖","Khusyuk, lembut, dan yakin dikabulkan",1,""],["📢","Berteriak keras sambil bercanda",0,"Berdoa hendaknya dilakukan dengan tenang dan rendah hati."],["🏃","Berlari-lari di dalam masjid",0,"Berdoa dilakukan dengan sikap tenang dan sopan."]], ok: "Benar! Allah menyukai hamba yang berdoa dengan lembut dan penuh harap." },
+    { f: "Fase A", t: "Berbakti kepada Kedua Orang Tua", v: "👨‍👩‍👧 Birrul Walidain", q: "Sikap anak saleh ketika orang tua sedang menasihati adalah?", opts: [["👂","Mendengarkan dengan sopan dan mematuhinya",1,""],["🙉","Menutup telinga lalu pergi",0,"Membantah atau mengabaikan nasihat orang tua termasuk perbuatan tercela."],["😠","Menggerutu dengan wajah cemberut",0,"Kita harus menghormati dan menyayangi orang tua."]], ok: "Tepat! Ridha Allah terletak pada ridha kedua orang tua." },
+    { f: "Fase A", t: "Menghormati Guru di Sekolah", v: "👩‍🏫 Orang Tua Kita di Sekolah", q: "Bagaimana cara menunjukkan rasa hormat kepada Bapak dan Ibu Guru?", opts: [["👋","Mengucapkan salam dan menyimak pelajaran",1,""],["🗣️","Mengobrol ramai saat guru menjelaskan",0,"Mengobrol saat pelajaran berlangsung mengganggu teman dan tidak sopan."],["😴","Tidur di meja kelas",0,"Menyimak dengan baik adalah wujud hormat kepada guru."]], ok: "Benar! Menghormati guru membuat ilmu yang dipelajari menjadi berkah." },
+    { f: "Fase A", t: "Perilaku Jujur dalam Kehidupan", v: "💎 Menemukan Uang Jatuh di Halaman Sekolah", q: "Apa tindakan anak yang memiliki sifat jujur saat menemukan uang milik orang lain?", opts: [["🏫","Menyerahkannya kepada guru untuk diumumkan",1,""],["🍬","Langsung dipakai jajan di kantin",0,"Mengambil barang yang bukan hak kita bukan perilaku jujur."],["🤫","Menyembunyikannya di dalam tas",0,"Barang temuan harus dikembalikan kepada pemiliknya."]], ok: "Hebat! Kejujuran selalu membawa ketenangan hati dan kepercayaan orang lain." },
+    { f: "Fase A", t: "Perilaku Kasih Sayang Sesama", v: "🤝 Teman Terjatuh saat Bermain", q: "Apa yang sebaiknya segera kamu lakukan melihat teman terjatuh?", opts: [["🩹","Menolongnya berdiri dan mengobati lukanya",1,""],["😂","Menertawakannya bersama teman lain",0,"Menertawakan musibah orang lain dilarang dalam Islam."],["🏃","Pura-pura tidak melihat",0,"Sesama muslim wajib saling tolong-menolong dalam kebaikan."]], ok: "Tepat! Menolong sesama adalah akhlak mulia yang dicintai Allah." },
+    { f: "Fase A", t: "Hidup Bersih dan Sehat", v: "🧼 'Kebersihan adalah sebagian dari iman'", q: "Manakah kebiasaan yang mencerminkan cinta kebersihan?", opts: [["🗑️","Membuang bungkus makanan ke tempat sampah",1,""],["🛏️","Membiarkan kamar berantakan",0,"Kerapian dan kebersihan merupakan ajaran Islam."],["👟","Masuk rumah memakai sepatu berlumpur",0,"Menjaga kebersihan rumah termasuk perilaku terpuji."]], ok: "Benar! Allah mencintai orang-orang yang menyucikan diri dan menjaga kebersihan." },
+    { f: "Fase A", t: "Kisah Keteladanan Nabi Adam AS", v: "🌿 Manusia dan Nabi Pertama di Bumi", q: "Apa pelajaran penting dari kisah Nabi Adam AS ketika melakukan kesalahan?", opts: [["🤲","Segera bertaubat dan memohon ampun kepada Allah",1,""],["🙈","Menyalahkan orang lain atas kesalahannya",0,"Nabi Adam AS segera mengakui kekhilafan dan berdoa memohon ampunan."],["😠","Berputus asa dari rahmat Allah",0,"Nabi Adam AS mengajarkan kita untuk segera bertaubat."]], ok: "Tepat! Mengakui kesalahan dan memohon ampun adalah sifat terpuji Nabi Adam AS." },
+    { f: "Fase A", t: "Kisah Nabi Nuh AS (Kerja Keras & Sabar)", v: "🚢 Membuat Kapal Besar di Atas Bukit", q: "Bagaimana sikap Nabi Nuh AS ketika kaumnya mengejek saat beliau membuat kapal?", opts: [["🛡️","Tetap sabar dan tekun menaati perintah Allah",1,""],["🔨","Berhenti bekerja karena malu diejek",0,"Nabi Nuh AS tidak terpengaruh ejekan kaumnya dan terus bekerja."],["😡","Membalas mengejek mereka",0,"Nabi Nuh AS bersabar dan berdakwah dengan penuh ketabahan."]], ok: "Benar! Kesabaran dan ketaatan Nabi Nuh AS menyelamatkan beliau dan pengikutnya." },
+    { f: "Fase A", t: "Kelahiran Nabi Muhammad SAW", v: "🕌 Tahun Gajah • Kota Makkah", q: "Di kota manakah Nabi Muhammad SAW dilahirkan pada tanggal 12 Rabiul Awal?", opts: [["🕋","Kota Makkah",1,""],["🌴","Kota Madinah",0,"Madinah adalah kota tujuan hijrah Nabi Muhammad SAW."],["🏔️","Kota Taif",0,"Nabi Muhammad SAW lahir di Kota Makkah."]], ok: "Tepat! Nabi Muhammad SAW lahir di Kota Makkah pada Tahun Gajah." },
+    { f: "Fase A", t: "Gelar Al-Amin Nabi Muhammad SAW", v: "🌟 Gelar Kehormatan Sejak Muda", q: "Apa arti gelar 'Al-Amin' yang diberikan penduduk Makkah kepada Nabi Muhammad SAW?", opts: [["💎","Orang yang dapat dipercaya",1,""],["💎","Orang yang paling kaya raya",0,"Al-Amin artinya terpercaya karena beliau tidak pernah berbohong."],["💎","Panglima perang terkuat",0,"Gelar Al-Amin bermakna jujur dan dapat dipercaya."]], ok: "Pintar! Nabi Muhammad SAW dijuluki Al-Amin karena kejujurannya." },
+    { f: "Fase A", t: "Adab Makan dan Minum Islami", v: "🍽️ Sunah Rasulullah SAW Saat Makan", q: "Manakah adab makan yang sesuai tuntunan Nabi Muhammad SAW?", opts: [["✋","Duduk tenang dan makan dengan tangan kanan",1,""],["🚶","Makan sambil berjalan terburu-buru",0,"Rasulullah SAW menganjurkan makan dan minum sambil duduk."],["👈","Makan menggunakan tangan kiri",0,"Gunakanlah tangan kanan saat makan dan minum."]], ok: "Benar! Membaca Basmalah, duduk, dan memakai tangan kanan adalah adab makan Islami." },
+    { f: "Fase A", t: "Doa Sebelum Tidur", v: "بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ", q: "Apa arti dari doa sebelum tidur 'Bismika Allahumma ahya wa bismika amut'?", opts: [["🌙","Dengan nama-Mu ya Allah aku hidup dan dengan nama-Mu aku mati",1,""],["🌙","Segala puji bagi Allah yang memberi makan kami",0,"Itu adalah arti doa sesudah makan."],["🌙","Ya Allah tambahkanlah ilmuku",0,"Itu adalah arti doa sebelum belajar."]], ok: "Tepat! Membaca doa sebelum tidur menyerahkan penjagaan diri kepada Allah." },
+    { f: "Fase A", t: "Salam dalam Islam (Assalamu'alaikum)", v: "🤝 Menyebarkan Kedamaian", q: "Apa arti ucapan salam 'Assalamu'alaikum warahmatullahi wabarakatuh'?", opts: [["🕊️","Semoga keselamatan, rahmat, dan berkah Allah tercurah atas kalian",1,""],["🕊️","Sampai jumpa lagi besok pagi",0,"Salam Islam adalah doa keselamatan dan keberkahan bagi sesama."],["🕊️","Terima kasih atas bantuanmu",0,"Salam merupakan doa keselamatan."]], ok: "Luar biasa! Fase A tuntas! Lanjut ke Fase B." },
+
+    // ================= FASE B: LEVEL 31 - 65 (KELAS 3 - 4 SD) =================
+    { f: "Fase B", t: "Pesan Pokok Surah Al-Falaq", v: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", q: "Kepada siapakah kita memohon perlindungan dari segala kejahatan makhluk dalam Surah Al-Falaq?", opts: [["🛡️","Hanya kepada Allah SWT (Tuhan yang menguasai subuh)",1,""],["🛡️","Kepada jimat dan benda keramat",0,"Meminta perlindungan selain kepada Allah termasuk syirik."],["🛡️","Kepada dukun atau peramal",0,"Hanya Allah tempat berlindung dari kejahatan."]], ok: "Tepat! Al-Falaq mengajarkan kita berlindung hanya kepada Allah SWT." },
+    { f: "Fase B", t: "Pesan Pokok Surah An-Nas", v: "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", q: "Kejahatan bisikan setan yang bersembunyi di dalam dada manusia dijelaskan dalam surah apa?", opts: [["📖","Surah An-Nas",1,""],["📖","Surah Al-Kautsar",0,"Al-Kautsar menjelaskan nikmat yang banyak."],["📖","Surah Al-Asr",0,"Al-Asr membahas pentingnya menghargai waktu."]], ok: "Benar! Surah An-Nas mengajarkan perlindungan dari bisikan setan dan manusia." },
+    { f: "Fase B", t: "Pesan Pokok Surah Al-Kautsar", v: "فَصَلِّ لِرَبِّكَ وَانْحَرْ", q: "Dua perintah ibadah utama yang terdapat pada ayat ke-2 Surah Al-Kautsar adalah?", opts: [["🐑","Dirikanlah salat dan berkurbanlah",1,""],["🐑","Berpuasa dan menunaikan haji",0,"'Fashalli lirabbika wanhar' berarti dirikanlah salat dan berkurbanlah."],["🐑","Membayar zakat dan berinfak",0,"Ayat tersebut memerintahkan salat dan kurban sebagai tanda syukur."]], ok: "Tepat! Salat dan berkurban adalah wujud syukur atas nikmat Allah yang melimpah." },
+    { f: "Fase B", t: "Pesan Pokok Surah Al-Asr", v: "وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", q: "Menurut Surah Al-Asr, siapakah golongan manusia yang TIDAK merugi waktunya?", opts: [["⏳","Orang yang beriman, beramal saleh, dan saling menasihati dalam kebenaran",1,""],["⏳","Orang yang mengumpulkan harta sebanyak-banyaknya",0,"Harta tanpa iman dan amal saleh tidak menyelamatkan dari kerugian."],["⏳","Orang yang tidur sepanjang hari",0,"Surah Al-Asr menekankan iman, amal saleh, dan saling menasihati."]], ok: "Benar! Menghargai waktu dengan iman dan amal saleh menjauhkan manusia dari kerugian." },
+    { f: "Fase B", t: "Sifat Wajib bagi Allah: Wujud & Qidam", v: "✨ Sifat Wajib Allah SWT", q: "Apa arti sifat wajib Allah 'Qidam'?", opts: [["♾️","Terdahulu (tidak ada permulaan-Nya)",1,""],["♾️","Ada (Wujud)",0,"'Wujud' artinya Ada, sedangkan 'Qidam' artinya Terdahulu."],["♾️","Kekal (Baqa')",0,"'Baqa'' artinya Kekal."]], ok: "Tepat! Qidam berarti Allah Maha Terdahulu sebelum segala sesuatu ada." },
+    { f: "Fase B", t: "Sifat Wajib bagi Allah: Baqa' & Mukhalafatu lil Hawaditsi", v: "🌟 Allah Kekal Selamanya", q: "Semua makhluk akan rusak dan mati, sedangkan Allah SWT kekal abadi. Sifat wajib ini disebut?", opts: [["🌌","Baqa' (Kekal)",1,""],["🌌","Fana' (Rusak)",0,"Fana' adalah sifat mustahil bagi Allah."],["🌌","Iradah (Berkehendak)",0,"Iradah artinya berkehendak."]], ok: "Benar! Baqa' artinya Allah Maha Kekal dan tidak akan binasa." },
+    { f: "Fase B", t: "Asmaul Husna: Al-Quddus & As-Salam", v: "🕊️ As-Salam (السَّلَامُ)", q: "Apa arti dari Asmaul Husna 'As-Salam'?", opts: [["💖","Allah Maha Sejahtera / Pemberi Keselamatan",1,""],["💖","Allah Maha Suci",0,"Maha Suci adalah arti dari Al-Quddus."],["💖","Allah Maha Perkasa",0,"Maha Perkasa adalah arti dari Al-Aziz."]], ok: "Tepat! As-Salam berarti Allah Maha Sejahtera dan memberi keselamatan kepada hamba-Nya." },
+    { f: "Fase B", t: "Asmaul Husna: Al-Wahhab", v: "🎁 Allah Maha Pemberi Karunia", q: "Bagaimana cara meneladani Asmaul Husna 'Al-Wahhab' dalam kehidupan sehari-hari?", opts: [["🤝","Gemar berbagi dan memberi bantuan dengan ikhlas",1,""],["🤝","Menyimpan semua mainan agar tidak dipinjam teman",0,"Meneladani Al-Wahhab berarti suka memberi tanpa mengharap imbalan."],["🤝","Meminta-minta kepada orang lain",0,"Al-Wahhab mengajarkan sifat dermawan dan suka berbagi."]], ok: "Benar! Suka berbagi dengan tulus mencerminkan keteladanan terhadap sifat Al-Wahhab." },
+    { f: "Fase B", t: "Iman kepada Malaikat Allah", v: "🪽 Makhluk Gaib yang Selalu Taat kepada Allah", q: "Malaikat manakah yang bertugas menyampaikan wahyu Allah SWT kepada para nabi dan rasul?", opts: [["📜","Malaikat Jibril",1,""],["📜","Malaikat Mikail",0,"Malaikat Mikail bertugas membagi rezeki dan mengatur hujan."],["📜","Malaikat Israfil",0,"Malaikat Israfil bertugas meniup sangkakala."]], ok: "Tepat! Malaikat Jibril bertugas menyampaikan wahyu kepada para rasul." },
+    { f: "Fase B", t: "Malaikat Pencatat Amal (Raqib & Atid)", v: "✍️ Pengawasan Sepanjang Waktu", q: "Malaikat manakah yang bertugas mencatat amal kebaikan manusia?", opts: [["📝","Malaikat Raqib",1,""],["📝","Malaikat Atid",0,"Malaikat Atid mencatat amal keburukan."],["📝","Malaikat Malik",0,"Malaikat Malik bertugas menjaga pintu neraka."]], ok: "Benar! Malaikat Raqib mencatat amal baik, sedangkan Atid mencatat amal buruk." },
+    { f: "Fase B", t: "Iman kepada Kitab-Kitab Allah", v: "📚 Empat Kitab Suci yang Wajib Diimani", q: "Kitab suci manakah yang diturunkan Allah SWT kepada Nabi Musa AS?", opts: [["📜","Kitab Taurat",1,""],["📜","Kitab Zabur",0,"Kitab Zabur diturunkan kepada Nabi Daud AS."],["📜","Kitab Injil",0,"Kitab Injil diturunkan kepada Nabi Isa AS."]], ok: "Tepat! Taurat diturunkan kepada Nabi Musa AS sebagai petunjuk bagi Bani Israil." },
+    { f: "Fase B", t: "Al-Qur'an sebagai Kitab Penyempurna", v: "📖 Mukjizat Terbesar Nabi Muhammad SAW", q: "Di gua manakah Nabi Muhammad SAW menerima wahyu pertama Surah Al-'Alaq ayat 1–5?", opts: [["⛰️","Gua Hira",1,""],["⛰️","Gua Tsur",0,"Gua Tsur adalah tempat persembunyian Nabi saat hijrah bersama Abu Bakar."],["⛰️","Jabal Uhud",0,"Wahyu pertama turun di Gua Hira."]], ok: "Benar! Wahyu pertama turun di Gua Hira pada malam 17 Ramadan." },
+    { f: "Fase B", t: "Tayamum (Pengganti Wudu Saat Darurat)", v: "🏜️ Bersuci Menggunakan Debu Suci", q: "Dalam kondisi apa seorang muslim diperbolehkan bertayamum sebagai pengganti wudu?", opts: [["💧","Tidak ada air atau sakit yang berbahaya jika terkena air",1,""],["💧","Malas berjalan ke tempat wudu yang dekat",0,"Tayamum hanya boleh dilakukan saat ketiadaan air atau uzur sakit."],["💧","Air di keran terasa agak dingin",0,"Air dingin biasa tidak membolehkan tayamum jika tidak membahayakan kesehatan."]], ok: "Tepat! Tayamum adalah keringanan (rukhsah) dari Allah saat tidak ada air atau sakit." },
+    { f: "Fase B", t: "Syarat Sah Salat", v: "🕌 Ketentuan Sebelum Memulai Salat", q: "Manakah yang termasuk syarat sah salat?", opts: [["🧭","Suci dari hadas/najis, menutup aurat, dan menghadap kiblat",1,""],["🧭","Membaca doa qunut setiap salat",0,"Suci badan/pakaian/tempat, menutup aurat, masuk waktu, dan menghadap kiblat adalah syarat sah salat."],["🧭","Memakai baju berwarna putih saja",0,"Pakaian salat boleh warna apa saja asalkan suci dan menutup aurat."]], ok: "Benar! Tanpa syarat sah tersebut, salat menjadi tidak sah." },
+    { f: "Fase B", t: "Bacaan Zikir Setelah Salat (Tasbih, Tahmid, Takbir)", v: "📿 Zikir 33 Kali Setelah Salat Fardu", q: "Bacaan 'Subhanallah' yang dibaca 33 kali setelah salat memiliki arti?", opts: [["✨","Maha Suci Allah",1,""],["✨","Allah Maha Besar",0,"Allah Maha Besar adalah arti dari 'Allahu Akbar' (Takbir)."],["✨","Segala puji bagi Allah",0,"Segala puji bagi Allah adalah arti dari 'Alhamdulillah' (Tahmid)."]], ok: "Tepat! Subhanallah (Tasbih) artinya Maha Suci Allah." },
+    { f: "Fase B", t: "Keutamaan Salat Berjamaah", v: "🕌 Salat Bersama Imam dan Makmum", q: "Berapa derajat pahala salat berjamaah dibandingkan salat sendirian (munfarid) menurut hadis Nabi?", opts: [["🌟","27 Derajat lebih utama",1,""],["🌟","5 Derajat lebih utama",0,"Hadis sahih menyebutkan pahala salat berjamaah 27 derajat."],["🌟","10 Derajat lebih utama",0,"Salat berjamaah bernilai 27 derajat lebih utama."]], ok: "Benar! Salat berjamaah berpahala 27 derajat dan mempererat persaudaraan." },
+    { f: "Fase B", t: "Ketentuan Salat Jumat", v: "🕌 Ibadah Pekan Umat Islam", q: "Salat Jumat dilaksanakan pada hari Jumat waktu Zuhur sebanyak berapa rakaat dan didahului apa?", opts: [["📖","2 Rakaat didahului dua khotbah",1,""],["📖","4 Rakaat tanpa khotbah",0,"Salat Jumat berjumlah 2 rakaat dan wajib didahului dua khotbah."],["📖","3 Rakaat setelah khotbah",0,"Salat Jumat dikerjakan 2 rakaat."]], ok: "Tepat! Salat Jumat 2 rakaat didahului dua khotbah Jumat." },
+    { f: "Fase B", t: "Salat Sunah Rawatib", v: "🕌 Salat Sunah Pengiring Salat Fardu", q: "Disebut apakah salat sunah 2 rakaat yang dikerjakan SEBELUM salat fardu (misalnya sebelum Subuh)?", opts: [["🌅","Salat Sunah Qabliyah",1,""],["🌅","Salat Sunah Ba'diyah",0,"Ba'diyah dikerjakan sesudah salat fardu."],["🌅","Salat Duha",0,"Salat Duha dikerjakan pada waktu pagi setelah matahari naik."]], ok: "Benar! Qabliyah = sebelum salat fardu, sedangkan Ba'diyah = sesudah salat fardu." },
+    { f: "Fase B", t: "Ketentuan Puasa Ramadan", v: "🌙 Menahan Diri dari Terbit Fajar hingga Terbenam Matahari", q: "Manakah hal berikut yang dapat MEMBATALKAN puasa seseorang?", opts: [["🥤","Makan dan minum dengan sengaja di siang hari",1,""],["🥤","Berkumur saat berwudu tanpa menelan air",0,"Berkumur sewajarnya saat wudu tidak membatalkan puasa."],["🥤","Tidur siang untuk istirahat",0,"Tidur tidak membatalkan puasa."]], ok: "Tepat! Makan dan minum dengan sengaja membatalkan puasa." },
+    { f: "Fase B", t: "Hikmah Ibadah Puasa", v: "💖 Melatih Ketakwaan & Empati", q: "Apa hikmah sosial yang dirasakan saat kita menahan lapar dan haus di bulan Ramadan?", opts: [["🤝","Tumbuh rasa empati dan kepedulian kepada fakir miskin",1,""],["🤝","Boleh marah-marah karena sedang lapar",0,"Puasa justru melatih kesabaran dan mengendalikan amarah."],["🤝","Makan berlebihan saat berbuka",0,"Islam menganjurkan tidak berlebih-lebihan saat berbuka."]], ok: "Benar! Puasa melatih pengendalian diri serta kepedulian sosial." },
+    { f: "Fase B", t: "Perilaku Amanah (Dapat Dipercaya)", v: "✉️ Titipan Pesan atau Barang", q: "Contoh perilaku amanah seorang pelajar di sekolah adalah?", opts: [["📚","Menjaga buku pinjaman perpustakaan agar tidak rusak",1,""],["📚","Mencoret-coret meja kelas",0,"Amanah berarti menjaga kepercayaan yang diberikan kepada kita."],["📚","Menyontek saat ulangan berlangsung",0,"Menyontek adalah perbuatan tidak jujur dan khianat."]], ok: "Tepat! Menjaga barang pinjaman dengan baik adalah bukti sikap amanah." },
+    { f: "Fase B", t: "Perilaku Rendah Hati (Tawaduk)", v: "🌾 'Seperti Ilmu Padi, Makin Berisi Makin Merunduk'", q: "Sikap rendah hati (tawaduk) ditunjukkan dengan cara?", opts: [["😊","Tidak sombong meski pintar atau kaya dan menghargai sesama",1,""],["😊","Membanggakan prestasi di depan teman yang gagal",0,"Membanggakan diri adalah sifat takabur (sombong)."],["😊","Merasa diri paling hebat di kelas",0,"Tawaduk menjauhkan diri dari kesombongan."]], ok: "Benar! Tawaduk adalah sikap rendah hati dan tidak meremehkan orang lain." },
+    { f: "Fase B", t: "Gemar Membaca & Menuntut Ilmu", v: "📖 Wahyu Pertama: 'Iqra' (Bacalah!)'", q: "Mengapa Islam mewajibkan setiap muslim laki-laki dan perempuan untuk menuntut ilmu?", opts: [["💡","Ilmu membuka wawasan dan menjadi bekal kebahagiaan dunia akhirat",1,""],["💡","Agar bisa menyombongkan kepintaran",0,"Ilmu diamalkan untuk kebaikan, bukan kesombongan."],["💡","Supaya tidak perlu bekerja lagi",0,"Ilmu membimbing manusia beramal dengan benar."]], ok: "Tepat! Wahyu pertama 'Iqra' menunjukkan betapa tingginya kedudukan membaca dan ilmu." },
+    { f: "Fase B", t: "Sikap Pantang Menyerah", v: "🧗 Menghadapi Pelajaran yang Sulit", q: "Apa sikap terbaik seorang pelajar muslim ketika belum berhasil dalam ujian?", opts: [["💪","Berdoa, belajar lebih giat, dan mencoba lagi",1,""],["💪","Menyerah dan berhenti belajar",0,"Putus asa bukanlah sifat orang beriman."],["💪","Menyalahkan soal yang terlalu susah",0,"Pantang menyerah adalah kombinasi ikhtiar sungguh-sungguh dan tawakal."]], ok: "Benar! Kegagalan adalah awal keberhasilan bagi orang yang pantang menyerah." },
+    { f: "Fase B", t: "Kisah Nabi Ibrahim AS (Mencari Kebenaran)", v: "🌟 Mencari Tuhan Pencipta Alam Semesta", q: "Mengapa Nabi Ibrahim AS menolak menyembah bintang, bulan, dan matahari?", opts: [["☀️","Karena semuanya tenggelam/hilang dan bukan Pencipta sejati",1,""],["☀️","Karena cahayanya terlalu redup",0,"Nabi Ibrahim menyimpulkan bahwa Tuhan tidak mungkin terbenam atau berubah."],["☀️","Karena diperintah Raja Namrud",0,"Justru Raja Namrud menyembah berhala, sedangkan Nabi Ibrahim beriman kepada Allah."]], ok: "Cerdas! Akal sehat Nabi Ibrahim AS membimbing beliau menemukan Allah SWT Yang Maha Kekal." },
+    { f: "Fase B", t: "Kisah Nabi Ismail AS (Ketaatan & Kurban)", v: "🐑 Peristiwa Awal Ibadah Kurban", q: "Teladan agung apa yang ditunjukkan Nabi Ibrahim AS dan Nabi Ismail AS saat menerima perintah penyembelihan?", opts: [["💖","Ketaatan penuh kepada perintah Allah di atas segalanya",1,""],["💖","Menolak perintah karena terasa berat",0,"Keduanya ikhlas menjalankan perintah Allah sehingga Allah menggantinya dengan sembelihan besar."],["💖","Bersembunyi agar tidak ditemukan",0,"Kisah ini menjadi dasar disyariatkannya ibadah kurban."]], ok: "Tepat! Keikhlasan dan ketaatan Nabi Ismail AS menjadi teladan sepanjang masa." },
+    { f: "Fase B", t: "Kisah Nabi Yusuf AS (Memaafkan Saudara)", v: "👑 Menjadi Bendahara Negeri Mesir", q: "Bagaimana sikap Nabi Yusuf AS ketika bertemu kembali dengan saudara-saudara yang dulu membuangnya ke sumur?", opts: [["🤝","Memaafkan kesalahan mereka dengan lapang dada",1,""],["🤝","Membalas memasukkan mereka ke penjara",0,"Nabi Yusuf AS memaafkan dan memuliakan keluarganya."],["🤝","Mengusir mereka keluar negeri",0,"Sifat pemaaf Nabi Yusuf AS adalah akhlak yang sangat mulia."]], ok: "Benar! Memaafkan saat mampu membalas adalah kemuliaan jiwa Nabi Yusuf AS." },
+    { f: "Fase B", t: "Kisah Nabi Musa AS (Keberanian Membela Kebenaran)", v: "🌊 Menghadapi Raja Firaun yang Zalim", q: "Mukjizat apakah yang diberikan Allah kepada Nabi Musa AS saat terdesak di tepi Laut Merah?", opts: [["🪄","Tongkatnya membelah Laut Merah menjadi jalan kering",1,""],["🪄","Dapat berbicara dengan semua burung",0,"Berbicara dengan burung adalah mukjizat Nabi Sulaiman AS."],["🪄","Tidak terbakar oleh api",0,"Tidak terbakar api adalah mukjizat Nabi Ibrahim AS."]], ok: "Tepat! Atas izin Allah, tongkat Nabi Musa AS membelah Laut Merah." },
+    { f: "Fase B", t: "Kisah Nabi Ayyub AS (Kesabaran dalam Ujian)", v: "🌿 Diuji Harta, Keluarga, dan Penyakit Bertahun-tahun", q: "Apa teladan utama dari kisah Nabi Ayyub AS saat ditimpa sakit berat bertahun-tahun?", opts: [["🤲","Tetap bersabar, bersyukur, dan tidak pernah mengeluh kepada Allah",1,""],["🤲","Marah karena merasa tidak adil",0,"Nabi Ayyub AS selalu berzikir dan bersabar hingga Allah menyembuhkannya."],["🤲","Berhenti beribadah selama sakit",0,"Kesabaran Nabi Ayyub AS menjadi perumpamaan kesabaran tertinggi."]], ok: "Benar! Kesabaran Nabi Ayyub AS membuahkan kesembuhan dan nikmat yang berlipat." },
+    { f: "Fase B", t: "Adab Bertamu dan Menerima Tamu", v: "🚪 Mengetuk Pintu dan Mengucap Salam", q: "Berapa kali batas maksimal mengetuk pintu dan mengucap salam saat bertamu menurut sunah Nabi?", opts: [["3️⃣","Maksimal 3 kali, jika tidak dijawab sebaiknya pulang",1,""],["🔟","10 kali terus-menerus sampai pintu dibuka",0,"Mengetuk berlebihan dapat mengganggu penghuni rumah."],["1️⃣","Langsung membuka pintu tanpa salam",0,"Bertamu harus izin dengan salam maksimal 3 kali."]], ok: "Hebat! Fase B tuntas! Lanjut ke Fase C." },
+
+    // ================= FASE C: LEVEL 66 - 100 (KELAS 5 - 6 SD) =================
+    { f: "Fase C", t: "Tajwid: Izhar Halqi (Nun Sukun / Tanwin)", v: "مَنْ آمَنَ  •  عَلِيمٌ حَكِيمٌ", q: "Bagaimana cara membaca nun sukun atau tanwin apabila bertemu huruf tenggorokan (ء هـ ع ح غ خ)?", opts: [["🔊","Dibaca jelas dan terang tanpa dengung (Izhar)",1,""],["🔊","Dibaca berdengung panjang (Ikhfa)",0,"Izhar artinya jelas karena hurufnya keluar dari tenggorokan."],["🔊","Bunyi nun berubah menjadi mim (Iqlab)",0,"Iqlab hanya terjadi jika bertemu huruf Ba (ب)."]], ok: "Tepat! Izhar Halqi berarti membaca nun sukun/tanwin dengan jelas tanpa dengung." },
+    { f: "Fase C", t: "Tajwid: Idgham Bighunnah", v: "مَنْ يَقُولُ  •  مِنْ مَاءٍ", q: "Apabila nun sukun bertemu huruf ي ن م و, bagaimana cara membacanya?", opts: [["🎶","Dimasukkan ke huruf berikutnya disertai dengung 2 harakat",1,""],["🎶","Dibaca jelas terpisah tanpa dengung",0,"Idgham Bighunnah meleburkan bunyi nun disertai dengung."],["🎶","Dipantulkan suaranya",0,"Pantulan suara disebut Qalqalah."]], ok: "Benar! Idgham Bighunnah artinya melebur disertai dengung." },
+    { f: "Fase C", t: "Tajwid: Iqlab (Nun Sukun bertemu Ba)", v: "مِنْ بَعْدِ (dibaca: mim ba'di)", q: "Perubahan bunyi apa yang terjadi pada hukum bacaan Iqlab?", opts: [["🔄","Bunyi nun sukun/tanwin berubah menjadi mim disertai dengung",1,""],["🔄","Bunyi nun hilang sama sekali tanpa dengung",0,"Iqlab mengubah bunyi 'n' menjadi 'm' samar dengan dengung."],["🔄","Dibaca jelas seperti Izhar",0,"Iqlab hanya berlaku saat bertemu huruf Ba (ب)."]], ok: "Tepat! Iqlab mengubah bunyi nun sukun/tanwin menjadi mim." },
+    { f: "Fase C", t: "Tajwid: Qalqalah Sugra & Kubra", v: "Huruf Qalqalah: ق ط ب ج د (Baju Di Toko)", q: "Bagaimana cara membaca huruf Qalqalah yang berharakat sukun?", opts: [["🔔","Dibaca memantul",1,""],["🔔","Dibaca berdengung 3 harakat",0,"Qalqalah berarti memantulkan suara huruf."],["🔔","Dibaca panjang 5 harakat",0,"Bacaan panjang disebut Mad."]], ok: "Benar! Kelima huruf ق ط ب ج د dibaca memantul saat sukun atau diwaqafkan." },
+    { f: "Fase C", t: "Pesan Pokok Surah Al-Ma'un", v: "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ", q: "Siapakah yang disebut sebagai 'pendusta agama' dalam Surah Al-Ma'un?", opts: [["💔","Orang yang menghardik anak yatim dan enggan memberi makan orang miskin",1,""],["💔","Orang yang terlambat datang ke sekolah",0,"Surah Al-Ma'un menyoroti kepedulian sosial terhadap yatim dan fakir miskin."],["💔","Orang yang belum mampu pergi haji",0,"Al-Ma'un mengecam sifat kikir dan lalai dalam salat."]], ok: "Tepat! Ibadah salat harus diwujudkan dengan kepedulian sosial kepada anak yatim dan kaum duafa." },
+    { f: "Fase C", t: "Pesan Pokok Surah Ad-Duha", v: "فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ ﴿٩﴾ وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ", q: "Dua larangan akhlak yang ditegaskan pada ayat ke-9 dan ke-10 Surah Ad-Duha adalah?", opts: [["🤝","Jangan berlaku sewenang-wenang pada anak yatim dan jangan membentak peminta-minta",1,""],["🤝","Jangan makan sebelum lapar dan jangan tidur larut malam",0,"Ayat 9–10 Surah Ad-Duha mengajarkan kelembutan kepada anak yatim dan orang yang meminta bantuan."],["🤝","Jangan bepergian jauh sendirian",0,"Ad-Duha mengajarkan optimisme serta menyayangi anak yatim dan fakir miskin."]], ok: "Benar! Islam memuliakan anak yatim dan melarang membentak orang yang membutuhkan." },
+    { f: "Fase C", t: "Pesan Pokok Surah At-Tin", v: "لَقَدْ خَلَقْنَا الْإِنسَانَ فِي أَحْسَنِ تَقْوِيمٍ", q: "Apa makna ayat ke-4 Surah At-Tin tentang penciptaan manusia?", opts: [["🌟","Allah menciptakan manusia dalam bentuk yang sebaik-baiknya (akal & fisik)",1,""],["🌟","Manusia adalah makhluk yang paling lemah",0,"'Ahsani taqwim' berarti bentuk sebaik-baiknya."],["🌟","Semua buah tin tumbuh di pegunungan",0,"Ayat ini menegaskan kemuliaan penciptaan manusia."]], ok: "Tepat! Manusia diciptakan dalam bentuk terbaik sehingga wajib bersyukur dengan beriman dan beramal saleh." },
+    { f: "Fase C", t: "Surah Al-Hujurat Ayat 13 (Keragaman & Toleransi)", v: "إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ", q: "Menurut Surah Al-Hujurat ayat 13, apa ukuran kemuliaan seseorang di sisi Allah SWT?", opts: [["💖","Ketakwaannya kepada Allah SWT",1,""],["💖","Warna kulit, suku bangsa, dan kekayaannya",0,"Perbedaan suku dan bangsa adalah untuk saling mengenal (lita'arafu), bukan saling merendahkan."],["💖","Jabatan tinggi di masyarakat",0,"Di hadapan Allah, manusia yang paling mulia adalah yang paling bertakwa."]], ok: "Cerdas! Keragaman adalah sunatullah untuk saling mengenal, dan kemuliaan diukur dari ketakwaan." },
+    { f: "Fase C", t: "Asmaul Husna: Al-Qawiyyu & Al-Qayyum", v: "🏔️ Al-Qayyum (الْقَيُّومُ)", q: "Apa arti dari Asmaul Husna 'Al-Qayyum'?", opts: [["✨","Allah Maha Mandiri (berdiri sendiri mengurus seluruh makhluk)",1,""],["✨","Allah Maha Mematikan",0,"Maha Mematikan adalah Al-Mumit."],["✨","Allah Maha Menghidupkan",0,"Maha Menghidupkan adalah Al-Muhyi."]], ok: "Benar! Al-Qayyum berarti Allah berdiri sendiri dan tidak bergantung kepada siapa pun." },
+    { f: "Fase C", t: "Asmaul Husna: Al-Ghaffar & Al-Afuww", v: "🤲 Allah Maha Pengampun dan Maha Pemaaf", q: "Bagaimana cara meneladani sifat Allah 'Al-Afuww' (Maha Pemaaf) dalam pergaulan?", opts: [["🕊️","Mudah memaafkan kesalahan teman tanpa menyimpan dendam",1,""],["🕊️","Mencatat semua kesalahan teman untuk dibalas nanti",0,"Menyimpan dendam bertentangan dengan sifat pemaaf."],["🕊️","Memutuskan hubungan pertemanan selamanya",0,"Memaafkan kesalahan orang lain adalah wujud teladan Al-Afuww."]], ok: "Tepat! Memaafkan dengan tulus membersihkan hati dari kebencian." },
+    { f: "Fase C", t: "Rasul Ulul Azmi (Ketabahan Luar Biasa)", v: "🌟 Lima Rasul Pilihan dengan Ketabahan Tertinggi", q: "Siapa sajakah kelima Rasul yang mendapat gelar Ulul Azmi?", opts: [["📜","Nuh, Ibrahim, Musa, Isa, dan Muhammad SAW",1,""],["📜","Adam, Idris, Nuh, Hud, dan Saleh",0,"Kelima Rasul Ulul Azmi disingkat NIMIM: Nuh, Ibrahim, Musa, Isa, Muhammad."],["📜","Yusuf, Ayyub, Yunus, Daud, dan Sulaiman",0,"Ulul Azmi adalah Nuh, Ibrahim, Musa, Isa, dan Muhammad SAW."]], ok: "Pintar! Kelima Rasul Ulul Azmi memiliki kesabaran dan keteguhan luar biasa dalam berdakwah." },
+    { f: "Fase C", t: "Sifat Wajib bagi Rasul: Siddiq, Amanah, Tablig, Fatanah", v: "💡 Sifat 'Fatanah' (فَطَانَة)", q: "Apa arti sifat wajib bagi rasul 'Fatanah'?", opts: [["🧠","Cerdas dan bijaksana",1,""],["🧠","Jujur dalam perkataan",0,"Jujur adalah arti dari 'Siddiq'."],["🧠","Menyampaikan wahyu",0,"Menyampaikan wahyu adalah arti dari 'Tablig'."]], ok: "Benar! Fatanah berarti para rasul memiliki kecerdasan tinggi dalam berdakwah." },
+    { f: "Fase C", t: "Iman kepada Hari Akhir (Kiamat)", v: "🌍 Berakhirnya Kehidupan Dunia", q: "Disebut apakah hari dikumpulkannya seluruh manusia setelah dibangkitkan dari alam kubur untuk menerima catatan amal?", opts: [["⚖️","Yaumul Mahsyar",1,""],["⚖️","Yaumul Barzakh",0,"Alam Barzakh adalah alam kubur penantian sebelum kiamat."],["⚖️","Yaumul Ba'ats",0,"Yaumul Ba'ats adalah hari kebangkitan, lalu dikumpulkan di Padang Mahsyar."]], ok: "Tepat! Yaumul Mahsyar adalah hari berkumpulnya seluruh manusia untuk perhitungan amal." },
+    { f: "Fase C", t: "Iman kepada Qada dan Qadar (Takdir)", v: "🎯 Takdir Mubram vs Takdir Mu'allaq", q: "Kepandaian dan kesuksesan yang dapat diraih melalui belajar sungguh-sungguh dan doa termasuk contoh takdir apa?", opts: [["📖","Takdir Mu'allaq (dapat diusahakan melalui ikhtiar dan doa)",1,""],["📖","Takdir Mubram (ketetapan mutlak yang tidak bisa diubah)",0,"Kematian dan kelahiran adalah contoh Takdir Mubram; prestasi belajar adalah Takdir Mu'allaq."],["📖","Bukan bagian dari takdir Allah",0,"Semua berjalan atas izin Allah melalui hukum sebab-akibat (ikhtiar)."]], ok: "Cerdas! Takdir Mu'allaq menggantungkan hasil pada kesungguhan ikhtiar dan doa hamba." },
+    { f: "Fase C", t: "Ketentuan Zakat Fitrah", v: "🌾 Kewajiban Zakat di Bulan Ramadan", q: "Berapa ukuran wajib zakat fitrah per jiwa dalam bentuk makanan pokok (beras)?", opts: [["🍚","2,5 kg (atau 3,5 liter) beras",1,""],["🍚","1 kg beras",0,"Ukuran baku zakat fitrah adalah 1 sha' atau setara 2,5 kg beras."],["🍚","10 kg beras",0,"Setiap jiwa muslim wajib menunaikan 2,5 kg beras sebelum salat Idulfitri."]], ok: "Benar! Zakat fitrah wajib ditunaikan sebanyak 2,5 kg beras untuk menyucikan jiwa dan membantu fakir miskin." },
+    { f: "Fase C", t: "Golongan Penerima Zakat (Mustahik)", v: "🤝 Delapan Asnaf Penerima Zakat", q: "Manakah golongan yang BERHAK menerima zakat fitrah maupun zakat mal?", opts: [["💖","Fakir, miskin, amil, mualaf, dan ibnu sabil",1,""],["💖","Orang kaya raya yang hartanya melimpah",0,"Orang kaya adalah muzaki (pemberi zakat), bukan penerima zakat."],["💖","Keluarga yang hidup serba kecukupan",0,"Zakat disalurkan kepada 8 golongan yang ditetapkan dalam Surah At-Taubah ayat 60."]], ok: "Tepat! Menyalurkan zakat kepada mustahik mewujudkan keadilan dan kesejahteraan sosial." },
+    { f: "Fase C", t: "Perbedaan Infak dan Sedekah", v: "💝 Berbagi Harta Maupun Kebaikan Non-Materi", q: "Manakah pernyataan yang benar mengenai sedekah dalam ajaran Islam?", opts: [["😊","Sedekah mencakup harta maupun kebaikan non-materi seperti senyum dan tenaga",1,""],["😊","Sedekah hanya sah jika berupa uang jutaan rupiah",0,"Sedekah tidak dibatasi jumlah maupun bentuknya."],["😊","Sedekah hanya boleh dilakukan pada bulan Ramadan",0,"Sedekah dianjurkan setiap saat dalam kelapangan maupun kesempitan."]], ok: "Benar! Senyum tulus kepada saudara dan menyingkirkan duri di jalan pun bernilai sedekah." },
+    { f: "Fase C", t: "Ibadah Haji: Wukuf di Arafah", v: "🕋 Puncak Pelaksanaan Ibadah Haji", q: "Rukun haji manakah yang menjadi puncak ibadah haji pada tanggal 9 Zulhijah sehingga tanpa melakukannya haji tidak sah?", opts: [["⛺","Wukuf di Padang Arafah",1,""],["⛺","Melempar Jumrah Aqabah",0,"Melempar jumrah adalah wajib haji, sedangkan puncak rukun haji adalah Wukuf di Arafah."],["⛺","Mabit di Muzdalifah",0,"Nabi bersabda: 'Haji itu adalah (wukuf di) Arafah'."]], ok: "Tepat! Wukuf di Arafah pada 9 Zulhijah adalah inti dan rukun utama ibadah haji." },
+    { f: "Fase C", t: "Tawaf dan Sa'i dalam Haji & Umrah", v: "🕋 Mengelilingi Ka'bah 7 Kali", q: "Disebut apakah ibadah mengelilingi Ka'bah sebanyak 7 kali putaran berlawanan arah jarum jam?", opts: [["🔄","Tawaf",1,""],["🔄","Sa'i",0,"Sa'i adalah berjalan/berlari kecil 7 kali antara Bukit Safa dan Marwah."],["🔄","Tahallul",0,"Tahallul adalah mencukur rambut sebagai tanda selesainya rangkaian umrah/haji."]], ok: "Benar! Tawaf adalah mengelilingi Ka'bah sebanyak 7 putaran." },
+    { f: "Fase C", t: "Ketentuan Ibadah Kurban", v: "🐄 Penyembelihan Hewan pada Hari Raya Iduladha", q: "Kapan waktu pelaksanaan penyembelihan hewan kurban yang sah?", opts: [["📅","Setelah salat Iduladha 10 Zulhijah hingga akhir hari Tasyrik (13 Zulhijah)",1,""],["📅","Malam takbiran sebelum salat Iduladha",0,"Penyembelihan sebelum salat Iduladha dianggap sedekah daging biasa, bukan kurban."],["📅","Tanggal 1 Syawal saat Idulfitri",0,"Ibadah kurban dilaksanakan pada 10–13 Zulhijah."]], ok: "Tepat! Waktu kurban dimulai setelah salat Iduladha 10 Zulhijah hingga 13 Zulhijah." },
+    { f: "Fase C", t: "Makanan dan Minuman Halal & Haram", v: "🥗 Prinsip 'Halalan Thayyiban'", q: "Apa arti perintah mengonsumsi makanan yang 'Halalan Thayyiban'?", opts: [["🍎","Halal cara memperoleh & zatnya, serta baik/bergizi bagi kesehatan tubuh",1,""],["🍎","Mahal harganya dan berasal dari luar negeri",0,"Thayyib berarti baik, bersih, aman, dan bermanfaat bagi tubuh."],["🍎","Apa saja yang rasanya manis dan enak",0,"Makanan harus memenuhi syarat halal secara syariat dan thayyib secara kesehatan."]], ok: "Benar! Makanan halal dan thayyib menjaga kesucian ibadah serta kesehatan tubuh." },
+    { f: "Fase C", t: "Perilaku Tabayyun (Klarifikasi Berita)", v: "📱 Menerima Pesan Berantai yang Belum Jelas Kebenarannya", q: "Apa sikap seorang muslim yang mengamalkan perintah 'Tabayyun' (Surah Al-Hujurat ayat 6) saat menerima kabar hoaks?", opts: [["🔍","Memeriksa kebenaran sumber berita terlebih dahulu dan tidak asal menyebarkan",1,""],["🔍","Langsung membagikan ke semua grup agar cepat viral",0,"Menyebarkan berita bohong termasuk perbuatan dosa yang merugikan orang lain."],["🔍","Menambah-nambahi cerita agar lebih seru",0,"Tabayyun berarti meneliti dan mengklarifikasi kejelasan informasi."]], ok: "Cerdas! Tabayyun melindungi masyarakat dari fitnah dan perpecahan akibat berita bohong." },
+    { f: "Fase C", t: "Ukhuwah Islamiyah & Ukhuwah Insaniyah", v: "🤝 Persaudaraan Sesama Muslim dan Sesama Manusia", q: "Bagaimana wujud nyata 'Ukhuwah Insaniyah' (persaudaraan sesama manusia) di lingkungan masyarakat yang beragam?", opts: [["🌍","Bekerja bakti menjaga kebersihan lingkungan dan menghormati tetangga berbeda agama",1,""],["🌍","Hanya mau menolong tetangga yang satu suku saja",0,"Ukhuwah Insaniyah mengajarkan kasih sayang dan kerukunan kepada seluruh manusia."],["🌍","Mengganggu ibadah pemeluk agama lain",0,"Islam menjunjung tinggi toleransi ('Lakum dinukum waliyadin')."]], ok: "Tepat! Menghormati perbedaan dan saling membantu menciptakan kedamaian." },
+    { f: "Fase C", t: "Menjaga Kelestarian Alam (Khalifah di Bumi)", v: "🌱 Tugas Manusia Memakmurkan Bumi", q: "Perbuatan manakah yang mencerminkan amanah manusia sebagai khalifah penjaga kelestarian alam?", opts: [["🌳","Menanam pohon, menghemat air, dan tidak membuang sampah ke sungai",1,""],["🌳","Menebang hutan secara liar demi keuntungan pribadi",0,"Islam melarang berbuat kerusakan di muka bumi (fasad)."],["🌳","Membakar sampah plastik di dekat pemukiman",0,"Menjaga kelestarian lingkungan adalah bagian dari tanggung jawab keimanan."]], ok: "Benar! Merawat bumi adalah bentuk syukur atas ciptaan Allah SWT." },
+    { f: "Fase C", t: "Peristiwa Hijrah Nabi Muhammad SAW ke Madinah", v: "🐪 Membangun Masyarakat Madani", q: "Langkah pertama yang dilakukan Nabi Muhammad SAW setibanya di Kota Madinah adalah?", opts: [["🕌","Membangun Masjid (Masjid Quba dan Masjid Nabawi) serta mempersaudarakan Muhajirin dan Ansar",1,""],["🕌","Membangun istana megah untuk keluarga beliau",0,"Nabi membangun masjid sebagai pusat ibadah dan musyawarah umat."],["🕌","Menyerang penduduk Madinah",0,"Nabi membangun persaudaraan dan Piagam Madinah yang damai."]], ok: "Tepat! Masjid dan persaudaraan Muhajirin–Ansar menjadi fondasi kekuatan umat Islam di Madinah." },
+    { f: "Fase C", t: "Fathu Makkah (Pembebasan Kota Makkah)", v: "🕊️ Kemenangan Tanpa Pertumpahan Darah", q: "Bagaimana sikap mulia Nabi Muhammad SAW kepada penduduk Makkah yang dulu memusuhi beliau saat peristiwa Fathu Makkah?", opts: [["💖","Memberikan amnesti (pengampunan massal) dan berkata: 'Pergilah, kalian semua bebas'",1,""],["💖","Menghukum seluruh penduduk Makkah tanpa ampun",0,"Fathu Makkah menjadi bukti bahwa Islam adalah agama kasih sayang (rahmatan lil 'alamin)."],["💖","Merampas seluruh rumah penduduk Makkah",0,"Nabi memaafkan mereka dengan penuh kemuliaan."]], ok: "Luar biasa! Kemuliaan akhlak Nabi saat Fathu Makkah membuat penduduk Makkah berbondong-bondong masuk Islam." },
+    { f: "Fase C", t: "Pesan Utama Haji Wada (Haji Perpisahan)", v: "📜 Khotbah Terakhir Rasulullah SAW di Padang Arafah", q: "Salah satu pesan penting dalam khotbah Haji Wada Nabi Muhammad SAW adalah?", opts: [["⚖️","Persamaan derajat manusia (tidak ada kelebihan orang Arab atas non-Arab kecuali takwa) dan berpegang pada Al-Qur'an & Sunah",1,""],["⚖️","Kebolehan membalas dendam antarsuku",0,"Nabi justru menghapus tradisi balas dendam jahiliah dan menegaskan persaudaraan."],["⚖️","Perintah meninggalkan salat lima waktu",0,"Nabi berpesan menjaga salat, hak sesama, dan berpegang teguh pada Al-Qur'an dan Sunah."]], ok: "Benar! Berpegang teguh pada Al-Qur'an dan Sunah menjamin umat Islam tidak akan tersesat." },
+    { f: "Fase C", t: "Keteladanan Khalifah Abu Bakar Ash-Siddiq RA", v: "💎 Sahabat Terdekat dan Khalifah Pertama", q: "Mengapa Abu Bakar RA mendapat gelar 'Ash-Siddiq' dari Rasulullah SAW?", opts: [["🌟","Karena selalu membenarkan seluruh peristiwa dan sabda Nabi (termasuk peristiwa Isra Mikraj) tanpa ragu",1,""],["🌟","Karena paling pandai berdagang di pasar",0,"Ash-Siddiq artinya yang paling membenarkan perkataan Rasul."],["🌟","Karena menjadi gubernur di Yaman",0,"Keteguhan iman Abu Bakar RA membenarkan Isra Mikraj membuatnya digelari Ash-Siddiq."]], ok: "Tepat! Abu Bakar Ash-Siddiq RA meneladankan keteguhan iman dan kedermawanan luar biasa." },
+    { f: "Fase C", t: "Keteladanan Khalifah Umar bin Khattab RA", v: "⚖️ Pemimpin Tegas, Adil, dan Merakyat (Al-Faruq)", q: "Apa teladan kepemimpinan Khalifah Umar bin Khattab RA yang terkenal dalam sejarah Islam?", opts: [["🌾","Sering menyamar di malam hari untuk memastikan tidak ada rakyatnya yang kelaparan",1,""],["🌾","Hidup bermewah-mewahan di istana kerajaan",0,"Umar bin Khattab RA hidup sangat sederhana dan memikul sendiri gandum untuk rakyatnya yang miskin."],["🌾","Menutup pintu rumah dari pengaduan rakyat",0,"Umar bin Khattab RA dijuluki Al-Faruq karena ketegasannya membedakan kebenaran dan kebatilan."]], ok: "Benar! Keadilan dan kepedulian Umar bin Khattab RA menjadi standar kepemimpinan mulia." },
+    { f: "Fase C", t: "Keteladanan Khalifah Utsman bin Affan & Ali bin Abi Thalib RA", v: "📖 Pembukuan Mushaf Al-Qur'an & Pintu Ilmu", q: "Jasa besar Khalifah Utsman bin Affan RA yang manfaatnya dirasakan umat Islam hingga hari ini adalah?", opts: [["📘","Menyeragamkan dan membukukan mushaf Al-Qur'an standar (Mushaf Utsmani)",1,""],["📘","Membangun terusan Suez",0,"Pembukuan Mushaf Utsmani menjaga keaslian bacaan Al-Qur'an di seluruh dunia."],["📘","Menghapus kewajiban zakat",0,"Ali bin Abi Thalib RA kemudian dikenal karena keluasan ilmunya ('Babul Ilmi')."]], ok: "Luar biasa! Seluruh 100 Level PAI & Budi Pekerti SD (Fase A – C) Tuntas!" }
+  ];
+
+  // Susun array LEVELS 1 - 100 (Fase A: Lv 1-30 Gratis, Fase B & C: Lv 31-100 VIP)
+  const LEVELS = TOPICS_100.map((item, idx) => {
+    const id = idx + 1;
+    return {
+      id,
+      fase: item.f,
+      isVip: id > 30,
+      shortPrompt: `Lv ${id}: ${item.t}`,
+      voicePrompt: `${item.t}. ${item.q}`,
+      visual: item.v,
+      context: item.q,
+      options: item.opts.map(o => ({ ico: o[0], lbl: o[1], ok: o[2] === 1, err: o[3] })),
+      winMsg: item.ok
+    };
+  });
+
+  // Konfigurasi Rentang Fase SD
+  const FASES = [
+    { id: "Fase A", label: "Fase A", sub: "Kelas 1–2 (Lv 1–30)", start: 1, end: 30 },
+    { id: "Fase B", label: "Fase B", sub: "Kelas 3–4 (Lv 31–65)", start: 31, end: 65 },
+    { id: "Fase C", label: "Fase C", sub: "Kelas 5–6 (Lv 66–100)", start: 66, end: 100 }
+  ];
+
+  // 3. State Progres Tersimpan (Kunci localStorage terpisah untuk PAI)
+  const defaultState = {
+    unlocked: 1,
+    done: [],
+    vip: false,
+    currentLvl: 1,
+    activeFaseIdx: 0,
+    activeSubPage: 0
+  };
+
+  let appState = JSON.parse(localStorage.getItem('paiBudiPekertiSD100V1')) || defaultState;
+
+  function saveState() {
+    localStorage.setItem('paiBudiPekertiSD100V1', JSON.stringify(appState));
+  }
+
+  function resetAll() {
+    localStorage.removeItem('paiBudiPekertiSD100V1');
+    appState = JSON.parse(JSON.stringify(defaultState));
+    render();
+  }
+
+  function renderFaseTabs() {
+    const tabsEl = document.getElementById('faseTabs');
+    tabsEl.innerHTML = '';
+
+    FASES.forEach((f, idx) => {
+      const doneInFase = appState.done.filter(id => id >= f.start && id <= f.end).length;
+      const totalInFase = f.end - f.start + 1;
+      const btn = document.createElement('button');
+      btn.className = `f-tab ${appState.activeFaseIdx === idx ? 'active' : ''}`;
+      btn.innerHTML = `
+        ${f.label}
+        <small>${f.sub.split(' ')[0]} ${f.sub.split(' ')[1]} • ⭐${doneInFase}/${totalInFase}</small>
+      `;
+      btn.onclick = () => {
+        appState.activeFaseIdx = idx;
+        appState.activeSubPage = 0;
+        appState.currentLvl = f.start;
+        saveState();
+        render();
+      };
+      tabsEl.appendChild(btn);
+    });
+
+    document.getElementById('totalStarBadge').textContent = `⭐ ${appState.done.length} / 100`;
+  }
+
+  function renderSubtierBar() {
+    const subBar = document.getElementById('subtierBar');
+    subBar.innerHTML = '';
+    const fase = FASES[appState.activeFaseIdx];
+    const totalLevels = fase.end - fase.start + 1;
+    const pageCount = Math.ceil(totalLevels / 10);
+
+    for (let p = 0; p < pageCount; p++) {
+      const s = fase.start + p * 10;
+      const e = Math.min(fase.end, s + 9);
+      const btn = document.createElement('button');
+      btn.className = `subtier-btn ${appState.activeSubPage === p ? 'active' : ''}`;
+      const crown = s > 30 ? ' 👑' : '';
+      btn.textContent = `Lv ${s}–${e}${crown}`;
+      btn.onclick = () => {
+        appState.activeSubPage = p;
+        appState.currentLvl = s;
+        saveState();
+        render();
+      };
+      subBar.appendChild(btn);
+    }
+  }
+
+  function renderLevelBar() {
+    const bar = document.getElementById('levelBar');
+    bar.innerHTML = '';
+    const fase = FASES[appState.activeFaseIdx];
+    const s = fase.start + appState.activeSubPage * 10;
+    const e = Math.min(fase.end, s + 9);
+
+    const sliceLevels = LEVELS.filter(l => l.id >= s && l.id <= e);
+
+    sliceLevels.forEach(lvl => {
+      const isDone = appState.done.includes(lvl.id);
+      const isVipLocked = (lvl.isVip && !appState.vip);
+      const isSeqLocked = (!isVipLocked && lvl.id > appState.unlocked);
+
+      const btn = document.createElement('button');
+      btn.className = `lvl-btn ${lvl.id === appState.currentLvl ? 'active' : ''} ${isDone ? 'done' : ''} ${isVipLocked ? 'vip-locked' : (isSeqLocked ? 'locked' : '')}`;
+
+      let badge = `Lv ${lvl.id}`;
+      if (isDone) badge = `✅ ${lvl.id}`;
+      else if (isVipLocked) badge = `👑 ${lvl.id}`;
+      else if (isSeqLocked) badge = `🔒 ${lvl.id}`;
+
+      btn.textContent = badge;
+
+      if (!isSeqLocked) {
+        btn.onclick = () => {
+          appState.currentLvl = lvl.id;
+          saveState();
+          render();
+        };
+      }
+      bar.appendChild(btn);
+    });
+  }
+
+  function unlockVip() {
+    const val = document.getElementById('vipPinInput').value.trim();
+    if (val === ACCESS_PIN) {
+      appState.vip = true;
+      if (appState.unlocked < 31) appState.unlocked = 31;
+      saveState();
+      beep(660, 0.2);
+      render();
+    } else {
+      beep(200, 0.25);
+      speak("Kode PIN belum tepat. Silakan periksa kembali kode akses dari orang tua atau guru.");
+      document.getElementById('pinErr').style.display = 'block';
+    }
+  }
+
+  function handleWin(lvl) {
+    beep(660, 0.2);
+    speak(lvl.winMsg);
+
+    if (!appState.done.includes(lvl.id)) appState.done.push(lvl.id);
+    if (lvl.id === appState.unlocked && lvl.id < 100) {
+      appState.unlocked = lvl.id + 1;
+    }
+    saveState();
+    renderFaseTabs();
+    renderLevelBar();
+
+    const fb = document.getElementById('fbBox');
+    fb.className = 'feedback ok';
+    let nextBtn = "";
+    if (lvl.id < 100) {
+      nextBtn = `<button class="btn-next" onclick="goNextLevel(${lvl.id + 1})">Lanjut Level ${lvl.id + 1} ➡️</button>`;
+    } else {
+      nextBtn = `<div style="margin-top:12px; font-size:1.05rem;">🎉 Selamat! Seluruh 100 Level PAI & Budi Pekerti SD (Fase A – C) Tuntas!</div>`;
+    }
+    fb.innerHTML = `🌟 ${lvl.winMsg}${nextBtn}`;
+  }
+
+  function handleWrong(msg) {
+    beep(200, 0.25);
+    speak(msg);
+    const fb = document.getElementById('fbBox');
+    fb.className = 'feedback err';
+    fb.innerHTML = `💡 ${msg}`;
+  }
+
+  function goNextLevel(nextId) {
+    appState.currentLvl = nextId;
+    const fIdx = FASES.findIndex(f => nextId >= f.start && nextId <= f.end);
+    if (fIdx !== -1) {
+      appState.activeFaseIdx = fIdx;
+      appState.activeSubPage = Math.floor((nextId - FASES[fIdx].start) / 10);
+    }
+    saveState();
+    render();
+  }
+
+  function renderStage() {
+    const stage = document.getElementById('stage');
+    const lvl = LEVELS.find(l => l.id === appState.currentLvl) || LEVELS[0];
+
+    if (lvl.isVip && !appState.vip) {
+      stage.innerHTML = `
+        <div class="vip-gate">
+          <div style="font-size:2.8rem;">👑🔒</div>
+          <h2>Buka Fase B & Fase C (Level 31 – 100)</h2>
+          <p>Level 1–30 (Fase A) gratis untuk dicoba.<br>Masukkan <strong>PIN Akses</strong> untuk membuka 70 level lanjutan Kelas 3 sampai Kelas 6 SD:</p>
+          <input type="password" inputmode="numeric" maxlength="6" id="vipPinInput" class="pin-input" placeholder="••••" /><br>
+          <button class="btn-action-primary" style="background:#d97706; width:220px;" onclick="unlockVip()">🔓 Buka Level 31–100</button>
+          <div id="pinErr" style="display:none; color:#dc2626; font-weight:700; margin-top:10px;">Kode PIN salah. Coba lagi!</div>
+          <div style="margin-top:12px; font-size:0.78rem; color:#92400e;">
+            PIN Default Demo: <strong>${ACCESS_PIN}</strong>
+          </div>
+        </div>
+      `;
+      speak("Level lanjutan Fase B dan Fase C terkunci. Masukkan kode PIN untuk membukanya.");
+      return;
+    }
+
+    let html = `
+      <div class="voice-bar" onclick="speak(currentVoiceScript)">
+        <button class="speaker-btn" type="button">🔊</button>
+        <div class="voice-text">${lvl.shortPrompt}</div>
+        <span class="lvl-pill">${lvl.fase} • ${lvl.id}/100</span>
+      </div>
+      <div class="context-box">
+        <span class="visual-big">${lvl.visual}</span>
+        ${lvl.context}
+      </div>
+      <div class="card-grid">
+        ${lvl.options.map((opt, idx) => `
+          <div class="big-card" onclick="checkChoice(${idx})">
+            <span class="ico">${opt.ico}</span>
+            <span class="lbl">${opt.lbl}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fbBox"></div>
+    `;
+    stage.innerHTML = html;
+
+    speak(lvl.voicePrompt);
+  }
+
+  function checkChoice(idx) {
+    const lvl = LEVELS.find(l => l.id === appState.currentLvl);
+    const opt = lvl.options[idx];
+    if (opt.ok) handleWin(lvl);
+    else handleWrong(opt.err);
+  }
+
+  function render() {
+    renderFaseTabs();
+    renderSubtierBar();
+    renderLevelBar();
+    renderStage();
+  }
+
+  render();
+</script>
+</body>
+</html>
