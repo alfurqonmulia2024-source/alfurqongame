@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendidikan Pancasila SD - 100 Level Berjenjang (Fase A, B, C)</title>
+  <style>
+    :root {
+      --bg: #fffbeb;
+      --card: #ffffff;
+      --primary: #b45309;
+      --primary-light: #d97706;
+      --vip: #d97706;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #fef3c7 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 580px;
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: 0 14px 34px rgba(180, 83, 9, 0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #92400e 0%, #d97706 100%);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 1.22rem; letter-spacing: 0.3px; }
+    header small { display: block; font-size: 0.76rem; opacity: 0.92; font-weight: 600; margin-top: 2px; }
+    .stars {
+      background: rgba(255,255,255,0.22);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* Tab 3 Fase SD (Fase A, Fase B, Fase C) */
+    .fase-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 14px 6px;
+      background: #fef3c7;
+    }
+    .f-tab {
+      border: 2.5px solid transparent;
+      background: rgba(255,255,255,0.92);
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #92400e;
+      transition: 0.15s;
+    }
+    .f-tab small { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .f-tab.active {
+      background: white;
+      border-color: var(--primary);
+      box-shadow: 0 3px 8px rgba(180,83,9,0.18);
+    }
+
+    /* Sub-kelompok 10 Level dalam Fase Aktif */
+    .subtier-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px 14px 4px;
+      background: #fffbeb;
+      overflow-x: auto;
+    }
+    .subtier-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 2px solid #fde68a;
+      background: white;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #92400e;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .subtier-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Grid 10 Tombol Level */
+    .level-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 8px 14px 12px;
+      background: #fffbeb;
+      border-bottom: 2px solid #fef3c7;
+    }
+    .lvl-btn {
+      border: 2px solid var(--border);
+      background: white;
+      border-radius: 11px;
+      padding: 7px 2px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.8rem;
+      transition: 0.12s;
+    }
+    .lvl-btn.active { border-color: var(--primary); background: #fef3c7; color: #92400e; transform: scale(1.04); }
+    .lvl-btn.done { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .lvl-btn.locked { opacity: 0.45; cursor: not-allowed; background: #e2e8f0; }
+    .lvl-btn.vip-locked { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
+
+    /* Area Utama */
+    .stage { padding: 16px 20px; flex: 1; text-align: center; }
+
+    /* Bar Suara */
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fef3c7;
+      border: 3px solid #fbbf24;
+      border-radius: 20px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .voice-bar:active { transform: scale(0.98); }
+    .speaker-btn {
+      background: #f59e0b;
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+    }
+    .voice-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #78350f;
+      text-align: left;
+      flex: 1;
+    }
+    .lvl-pill {
+      background: #fde68a;
+      color: #92400e;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Kotak Soal & Konteks */
+    .context-box {
+      background: #f8fafc;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .visual-big {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #92400e;
+      display: block;
+      margin-bottom: 8px;
+      background: #fffbeb;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #fde68a;
+    }
+
+    /* Grid Kartu Pilihan */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .big-card {
+      background: white;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .big-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .big-card:active { transform: scale(0.96); }
+    .big-card .ico { font-size: 1.8rem; line-height: 1.1; }
+    .big-card .lbl { font-size: 0.88rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+
+    /* Gerbang VIP */
+    .vip-gate {
+      background: #fffbeb;
+      border: 3px solid #f59e0b;
+      border-radius: 24px;
+      padding: 22px 16px;
+      margin-top: 4px;
+    }
+    .vip-gate h2 { margin: 8px 0; color: #92400e; font-size: 1.2rem; }
+    .vip-gate p { color: #78350f; font-size: 0.9rem; margin-bottom: 14px; line-height: 1.45; }
+    .pin-input {
+      width: 180px;
+      padding: 12px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 6px;
+      border: 3px solid #f59e0b;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .btn-next {
+      margin-top: 12px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: var(--success);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-action-primary {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: none;
+      text-align: left;
+    }
+    .feedback.ok { display: block; background: var(--success-bg); border: 3px solid var(--success); color: #14532d; }
+    .feedback.err { display: block; background: var(--danger-bg); border: 3px solid var(--danger); color: #7f1d1d; }
+
+    footer {
+      padding: 10px 18px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .reset-link { background: none; border: none; color: var(--danger); text-decoration: underline; cursor: pointer; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div>
+      <h1>Pendidikan Pancasila SD</h1>
+      <small>100 Level Berjenjang • Fase A, Fase B & Fase C</small>
+    </div>
+    <div class="stars" id="totalStarBadge">⭐ 0 / 100</div>
+  </header>
+
+  <div class="fase-tabs" id="faseTabs"></div>
+  <div class="subtier-bar" id="subtierBar"></div>
+  <div class="level-bar" id="levelBar"></div>
+
+  <div class="stage" id="stage"></div>
+
+  <footer>
+    <span>Ketuk 🔊 untuk mendengarkan soal & pembahasan</span>
+    <button class="reset-link" onclick="resetAll()">Reset Progres</button>
+  </footer>
+</div>
+
+<script>
+  // PIN Akses untuk membuka Level 31 - 100 (Fase B & Fase C)
+  const ACCESS_PIN = "2026";
+
+  // 1. Mesin Suara Hangat & Natural
+  let currentVoiceScript = "";
+  function speak(text) {
+    currentVoiceScript = text;
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'id-ID';
+    utter.rate = 0.92;
+    utter.pitch = 1.1;
+    window.speechSynthesis.speak(utter);
+  }
+
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function beep(freq, dur) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  }
+
+  // 2. 100 KOMPETENSI PENDIDIKAN PANCASILA SD BERJENJANG (FASE A: 1-30, FASE B: 31-65, FASE C: 66-100)
+  const TOPICS_100 = [
+    // ================= FASE A: LEVEL 1 - 30 (KELAS 1 - 2 SD) =================
+    { f: "Fase A", t: "Mengenal Lambang Negara Indonesia", v: "🦅 Burung Garuda Pancasila", q: "Apakah nama lambang negara Republik Indonesia?", opts: [["🦅","Garuda Pancasila",1,""],["🕊️","Burung Merpati",0,"Lambang negara Indonesia adalah Garuda Pancasila."],["🦚","Burung Merak",0,"Pada dada Garuda terdapat perisai lima sila Pancasila."]], ok: "Tepat! Garuda Pancasila adalah lambang negara Indonesia." },
+    { f: "Fase A", t: "Simbol Sila Pertama Pancasila", v: "⭐ Bintang Emas", q: "Simbol Bintang Emas melambangkan sila Pancasila ke berapa?", opts: [["1️⃣","Sila ke-1 (Ketuhanan Yang Maha Esa)",1,""],["2️⃣","Sila ke-2 (Kemanusiaan)",0,"Sila ke-2 dilambangkan dengan Rantai Emas."],["3️⃣","Sila ke-3 (Persatuan Indonesia)",0,"Sila ke-3 dilambangkan dengan Pohon Beringin."]], ok: "Benar! Bintang Emas adalah simbol sila pertama Pancasila." },
+    { f: "Fase A", t: "Simbol Sila Kedua Pancasila", v: "⛓️ Rantai Emas (Mata Rantai Persegi & Bulat)", q: "Apa bunyi sila kedua Pancasila yang dilambangkan oleh Rantai Emas?", opts: [["💖","Kemanusiaan yang adil dan beradab",1,""],["🇮🇩","Persatuan Indonesia",0,"Persatuan Indonesia adalah bunyi sila ketiga."],["🌾","Keadilan sosial bagi seluruh rakyat Indonesia",0,"Keadilan sosial adalah bunyi sila kelima."]], ok: "Tepat! Rantai Emas melambangkan hubungan manusia yang saling membantu." },
+    { f: "Fase A", t: "Simbol Sila Ketiga Pancasila", v: "🌳 Pohon Beringin", q: "Pohon Beringin yang rindang menjadi simbol sila Pancasila ke berapa?", opts: [["3️⃣","Sila ke-3 (Persatuan Indonesia)",1,""],["4️⃣","Sila ke-4 (Kerakyatan)",0,"Sila ke-4 dilambangkan oleh Kepala Banteng."],["5️⃣","Sila ke-5 (Keadilan Sosial)",0,"Sila ke-5 dilambangkan oleh Padi dan Kapas."]], ok: "Benar! Pohon Beringin melambangkan persatuan bangsa Indonesia yang bernaung di bawah satu tanah air." },
+    { f: "Fase A", t: "Simbol Sila Keempat Pancasila", v: "🐂 Kepala Banteng", q: "Mengapa banteng dipilih sebagai lambang sila keempat Pancasila?", opts: [["🤝","Banteng adalah hewan sosial yang suka berkumpul dan bermusyawarah",1,""],["🦁","Karena banteng suka hidup menyendiri",0,"Sifat banteng yang suka berkumpul melambangkan musyawarah."],["🏃","Karena banteng berlari paling cepat",0,"Musyawarah dalam mengambil keputusan bersama dilambangkan Kepala Banteng."]], ok: "Pintar! Sila ke-4 mengajarkan musyawarah untuk mufakat." },
+    { f: "Fase A", t: "Simbol Sila Kelima Pancasila", v: "🌾 Padi dan Kapas", q: "Padi dan Kapas pada sila kelima melambangkan kebutuhan pokok rakyat Indonesia, yaitu?", opts: [["🍚","Pangan (makanan) dan Sandang (pakaian)",1,""],["🚗","Mobil mewah dan pesawat terbang",0,"Padi melambangkan pangan dan kapas melambangkan sandang."],["🎮","Mainan dan televisi",0,"Keadilan sosial tercermin dari terpenuhinya pangan dan sandang bagi rakyat."]], ok: "Tepat! Padi (pangan) dan Kapas (sandang) melambangkan kemakmuran serta keadilan sosial." },
+    { f: "Fase A", t: "Semboyan Negara Indonesia", v: "📜 Pita Putih yang Dicengkeram Kaki Garuda", q: "Apa tulisan semboyan negara pada pita yang dicengkeram Garuda Pancasila?", opts: [["🇮🇩","Bhinneka Tunggal Ika",1,""],["🇮🇩","Tut Wuri Handayani",0,"Tut Wuri Handayani adalah semboyan pendidikan dari Ki Hadjar Dewantara."],["🇮🇩","Bersatu Kita Teguh",0,"Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua."]], ok: "Benar! Bhinneka Tunggal Ika adalah semboyan pemersatu bangsa Indonesia." },
+    { f: "Fase A", t: "Penerapan Sila ke-1 di Rumah", v: "🤲 Berdoa Sebelum dan Sesudah Makan", q: "Kebiasaan berdoa dan rajin beribadah merupakan pengamalan Pancasila sila ke berapa?", opts: [["1️⃣","Sila ke-1",1,""],["3️⃣","Sila ke-3",0,"Beribadah dan bersyukur kepada Tuhan adalah pengamalan sila pertama."],["4️⃣","Sila ke-4",0,"Sila ke-1 berhubungan dengan ketuhanan dan ibadah."]], ok: "Tepat! Berdoa sebelum belajar dan makan mencerminkan sila ke-1." },
+    { f: "Fase A", t: "Penerapan Sila ke-2 di Sekolah", v: "🩹 Menjenguk Teman yang Sedang Sakit", q: "Menjenguk teman sakit dan berbagi bekal merupakan contoh pengamalan sila ke berapa?", opts: [["2️⃣","Sila ke-2",1,""],["1️⃣","Sila ke-1",0,"Saling menyayangi dan membantu sesama manusia adalah nilai sila ke-2."],["5️⃣","Sila ke-5",0,"Sila ke-2 mengajarkan rasa kemanusiaan dan kasih sayang."]], ok: "Benar! Kepedulian kepada sesama teman sesuai dengan sila kedua." },
+    { f: "Fase A", t: "Penerapan Sila ke-3 di Kelas", v: "🧹 Piket Membersihkan Kelas Bersama-Sama", q: "Bekerja sama membersihkan kelas tanpa membeda-bedakan teman mengamalkan sila ke berapa?", opts: [["3️⃣","Sila ke-3",1,""],["2️⃣","Sila ke-2",0,"Kerja sama menjaga kerukunan dan persatuan adalah wujud sila ke-3."],["4️⃣","Sila ke-4",0,"Persatuan Indonesia diwujudkan lewat kerukunan dan gotong royong."]], ok: "Tepat! Persatuan membuat pekerjaan berat menjadi ringan." },
+    { f: "Fase A", t: "Penerapan Sila ke-4 di Kelas", v: "🗳️ Memilih Ketua Kelas Melalui Diskusi Bersama", q: "Berdiskusi menentukan ketua kelas secara damai mengamalkan sila ke berapa?", opts: [["4️⃣","Sila ke-4",1,""],["1️⃣","Sila ke-1",0,"Mengambil keputusan lewat musyawarah adalah inti sila ke-4."],["3️⃣","Sila ke-3",0,"Sila ke-4 mengutamakan musyawarah dalam menyelesaikan masalah."]], ok: "Benar! Musyawarah menghargai pendapat setiap anggota kelas." },
+    { f: "Fase A", t: "Penerapan Sila ke-5 di Rumah", v: "⚖️ Orang Tua Membagi Kue Sama Rata untuk Adik dan Kakak", q: "Bersikap adil dan tidak boros (hemat) merupakan pengamalan sila ke berapa?", opts: [["5️⃣","Sila ke-5",1,""],["2️⃣","Sila ke-2",0,"Keadilan dan hidup hemat merupakan pengamalan sila kelima."],["4️⃣","Sila ke-4",0,"Sila ke-5 mengajarkan bersikap adil kepada sesama."]], ok: "Tepat! Adil dan gemar menabung sesuai dengan nilai sila ke-5." },
+    { f: "Fase A", t: "Warna Bendera Negara Indonesia", v: "🇮🇩 Sang Saka Merah Putih", q: "Apa arti warna MERAH dan PUTIH pada bendera negara Indonesia?", opts: [["🔥","Merah berarti berani, Putih berarti suci",1,""],["🌊","Merah berarti laut, Putih berarti awan",0,"Merah melambangkan keberanian dan Putih melambangkan kesucian."],["🌸","Merah berarti bunga, Putih berarti kertas",0,"Bendera Merah Putih dikibarkan dengan penuh hormat."]], ok: "Benar! Merah berarti berani dan Putih berarti suci." },
+    { f: "Fase A", t: "Sikap Saat Upacara Bendera", v: "🇮🇩 Pengibaran Bendera Merah Putih", q: "Bagaimana sikap yang benar saat bendera Merah Putih dikibarkan dan lagu Indonesia Raya dinyanyikan?", opts: [["🫡","Berdiri tegak dengan sikap sempurna dan memberi hormat",1,""],["🗣️","Mengobrol dan tertawa bersama teman di barisan",0,"Berdiri tegak dan khidmat menunjukkan rasa cinta tanah air."],["🏃","Berlari keluar barisan untuk jajan",0,"Hormati bendera kebangsaan dengan sikap tertib."]], ok: "Pintar! Sikap khidmat saat upacara menumbuhkan rasa nasionalisme." },
+    { f: "Fase A", t: "Pencipta Lagu Kebangsaan Indonesia Raya", v: "🎶 'Indonesia tanah airku, tanah tumpah darahku...'", q: "Siapakah tokoh pencipta lagu kebangsaan 'Indonesia Raya'?", opts: [["🎻","Wage Rudolf Supratman (W.R. Supratman)",1,""],["🎹","Ibu Sud",0,"Ibu Sud menciptakan lagu anak seperti 'Tik-Tik Bunyi Hujan' dan 'Tanah Airku'."],["🎺","C. Simanjuntak",0,"W.R. Supratman memperdengarkan Indonesia Raya pertama kali pada Sumpah Pemuda 1928."]], ok: "Tepat! W.R. Supratman adalah pencipta lagu kebangsaan Indonesia Raya." },
+    { f: "Fase A", t: "Aturan di Rumah pada Pagi Hari", v: "🌅 Bangun Tidur Sebelum Berangkat Sekolah", q: "Manakah aturan baik yang sebaiknya dilakukan anak setelah bangun tidur?", opts: [["🛏️","Merapikan selimut dan bantal, lalu mandi serta sarapan",1,""],["📺","Langsung menonton televisi sampai terlambat sekolah",0,"Merapikan tempat tidur melatih kedisiplinan sejak pagi."],["😴","Kembali tidur hingga siang hari",0,"Disiplin waktu pagi membuat hari berjalan tertib."]], ok: "Benar! Mematuhi aturan rumah membuat suasana keluarga nyaman." },
+    { f: "Fase A", t: "Aturan Pamit Sebelum Keluar Rumah", v: "🚪 Hendak Pergi Bermain ke Rumah Teman", q: "Apa yang wajib dilakukan sebelum keluar rumah untuk bermain?", opts: [["👋","Berpamitan dan meminta izin kepada orang tua",1,""],["🤫","Pergi diam-diam lewat pintu belakang",0,"Pergi tanpa pamit membuat orang tua cemas mencari."],["🏃","Berlari keluar tanpa mengucap salam",0,"Berpamitan menjaga keselamatan dan ketenangan orang tua."]], ok: "Tepat! Selalu minta izin dan sebutkan tujuan bermain kepada orang tua." },
+    { f: "Fase A", t: "Tata Tertib di Ruang Kelas", v: "🏫 Guru Sedang Menjelaskan Pelajaran", q: "Apa yang harus kamu lakukan jika ingin bertanya atau menjawab pertanyaan guru di kelas?", opts: [["🙋","Mengangkat tangan terlebih dahulu dan berbicara setelah dipersilakan",1,""],["📢","Berteriak memotong pembicaraan guru",0,"Mengangkat tangan menjaga ketertiban dan kesopanan di kelas."],["🚶","Berjalan maju ke depan tanpa izin",0,"Tata tertib kelas menciptakan suasana belajar yang nyaman."]], ok: "Benar! Mengangkat tangan adalah aturan sopan santun di kelas." },
+    { f: "Fase A", t: "Aturan Meminjam Barang Teman", v: "✏️ Meminjam Penghapus Teman Sebangku", q: "Bagaimana tata cara meminjam barang milik teman yang baik?", opts: [["🤝","Meminta izin terlebih dahulu dan mengembalikannya dengan utuh",1,""],["🙈","Langsung mengambil dari kotak pensil teman tanpa bilang",0,"Mengambil barang tanpa izin tidak sopan."],["🗑️","Menyimpan barang pinjaman di tas sendiri",0,"Kembalikan barang pinjaman disertai ucapan terima kasih."]], ok: "Tepat! Meminta izin menghormati hak milik orang lain." },
+    { f: "Fase A", t: "Mengenal Keragaman Ciri Fisik Teman", v: "👧👦 Rambut Keriting, Lurus, Kulit Sawo Matang, Putih", q: "Bagaimana sikap kita terhadap teman yang memiliki ciri fisik berbeda dengan kita?", opts: [["💖","Tetap berteman baik dan tidak pernah mengejek fisik teman",1,""],["😒","Memilih teman yang wajahnya mirip saja",0,"Perbedaan fisik adalah anugerah Tuhan yang harus dihargai."],["😂","Memberi julukan buruk pada teman",0,"Mengejek fisik termasuk perbuatan tercela."]], ok: "Hebat! Menghargai sesama membuat semua anak merasa aman dan bahagia." },
+    { f: "Fase A", t: "Keragaman Kegemaran (Hobi) di Keluarga", v: "📚 Ayah Suka Membaca • 🎨 Adik Suka Menggambar", q: "Bagaimana cara menjaga kerukunan saat anggota keluarga memiliki hobi yang berbeda?", opts: [["🏡","Saling mendukung dan menghargai kegemaran masing-masing",1,""],["😠","Memaksa adik mengikuti hobi kita",0,"Perbedaan kegemaran bukan alasan untuk bertengkar."],["🔇","Tidak mau berbicara dengan anggota keluarga",0,"Saling mendukung mempererat kasih sayang keluarga."]], ok: "Benar! Kerukunan lahir dari sikap saling menghargai perbedaan." },
+    { f: "Fase A", t: "Keragaman Agama di Indonesia", v: "🕌 Masjid • ⛪ Gereja • 🛕 Pura • 🏯 Vihara • 🏮 Kelenteng", q: "Bagaimana sikap yang benar saat teman yang berbeda agama sedang beribadah?", opts: [["🤫","Menjaga ketenangan dan tidak mengganggu jalannya ibadah",1,""],["📢","Membuat kegaduhan di depan tempat ibadah",0,"Toleransi beragama dimulai dari menghormati waktu ibadah sesama."],["🚫","Melarang teman beribadah",0,"Setiap warga negara bebas beribadah sesuai keyakinannya."]], ok: "Tepat! Toleransi menciptakan kerukunan antarumat beragama." },
+    { f: "Fase A", t: "Manfaat Gotong Royong di Lingkungan", v: "🧹 Kerja Bakti Membersihkan Taman Lingkungan", q: "Apa manfaat utama kegiatan gotong royong yang dilakukan warga bersama-sama?", opts: [["🤝","Pekerjaan cepat selesai dan mempererat tali persaudaraan",1,""],["😫","Membuat warga saling bermusuhan",0,"Gotong royong justru menumbuhkan kebersamaan dan kepedulian."],["💸","Menghabiskan banyak uang",0,"Gotong royong adalah ciri khas budaya luhur bangsa Indonesia."]], ok: "Benar! Berat sama dipikul, ringan sama dijinjing." },
+    { f: "Fase A", t: "Sikap Jujur Saat Bermain", v: "🎲 Bermain Petak Umpet atau Lompat Tali", q: "Apa yang harus dilakukan jika kamu kalah atau terkena giliran jaga dalam permainan?", opts: [["😊","Mengakui kekalahan dengan sportif dan tidak curang",1,""],["😡","Marah lalu merusak permainan teman",0,"Sportivitas membuat permainan tetap seru dan menyenangkan."],["🤥","Berbohong agar tidak mendapat giliran jaga",0,"Kejujuran dalam bermain menunjukkan jiwa besar."]], ok: "Tepat! Bermain jujur dan sportif disukai banyak teman." },
+    { f: "Fase A", t: "Tanggung Jawab Menjaga Barang Pribadi", v: "🎒 Tas, Buku Pelajaran, dan Kotak Bekal", q: "Bagaimana cara menunjukkan tanggung jawab terhadap perlengkapan sekolahmu?", opts: [["📘","Menyiapkan buku sesuai jadwal di malam hari dan menyimpannya rapi",1,""],["🛋️","Melempar tas sembarangan sepulang sekolah",0,"Merawat barang sendiri melatih kemandirian dan tanggung jawab."],["😭","Menyalahkan ibu jika buku tertinggal",0,"Menyiapkan jadwal sendiri adalah bukti anak bertanggung jawab."]], ok: "Pintar! Tanggung jawab dimulai dari hal kecil sehari-hari." },
+    { f: "Fase A", t: "Mengantre dengan Tertib", v: "🚶‍♂️🚶‍♀️ Antrean di Kantin atau Tempat Cuci Tangan", q: "Mengapa kita harus membiasakan budaya antre di tempat umum?", opts: [["⚖️","Menghormati hak orang yang datang lebih dulu dan mencegah dorong-dorongan",1,""],["🏃","Supaya bisa menyerobot barisan paling depan",0,"Menyerobot antrean merugikan orang lain."],["📢","Agar terlihat paling kuat",0,"Budaya antre mencerminkan kedisiplinan dan keadilan."]], ok: "Benar! Mengantre adalah wujud penerapan keadilan dan ketertiban." },
+    { f: "Fase A", t: "Menjaga Fasilitas Umum Sekolah", v: "🪑 Meja, Kursi, dan Taman Bunga Sekolah", q: "Perbuatan manakah yang menjaga fasilitas umum di sekolah?", opts: [["🌱","Tidak mencoret-coret meja dan merawat tanaman taman sekolah",1,""],["🖍️","Menggambar di tembok kelas dengan spidol",0,"Mencoret fasilitas sekolah merusak keindahan lingkungan belajar."],["🌿","Memetik bunga di taman hingga rusak",0,"Fasilitas sekolah dijaga bersama agar nyaman digunakan semua siswa."]], ok: "Tepat! Menjaga kebersihan dan keutuhan fasilitas bersama adalah kewajiban semua warga sekolah." },
+    { f: "Fase A", t: "Peduli terhadap Tetangga Sekitar", v: "🏘️ Tetangga adalah Saudara Terdekat", q: "Contoh sikap rukun bertetangga yang dapat dilakukan anak-anak adalah?", opts: [["👋","Menyapa dengan ramah saat berpapasan dan bermain rukun bersama anak tetangga",1,""],["🔊","Menyetel musik keras-keras saat tetangga sedang istirahat",0,"Mengganggu ketenangan tetangga tidak sesuai nilai Pancasila."],["🗑️","Menyapu daun kering ke halaman rumah tetangga",0,"Jaga kebersihan dan ketenangan lingkungan bersama."]], ok: "Benar! Kerukunan bertetangga menciptakan lingkungan yang aman dan damai." },
+    { f: "Fase A", t: "Cinta Produk dan Makanan Tradisional Indonesia", v: "🍢 Klepon, Lemper, Batik, dan Mainan Congklak", q: "Bagaimana cara anak-anak ikut melestarikan budaya bangsa Indonesia?", opts: [["🇮🇩","Bangga memakai batik dan mengenal permainan serta makanan tradisional",1,""],["😒","Mengejek makanan daerah sebagai makanan kuno",0,"Makanan dan pakaian tradisional adalah warisan budaya yang membanggakan."],["🚫","Melupakan permainan tradisional",0,"Mengenal dan mencintai budaya lokal menjaga kelestariannya."]], ok: "Tepat! Cinta tanah air dimulai dari mencintai budaya sendiri." },
+    { f: "Fase A", t: "Kesimpulan Nilai Dasar Pancasila", v: "🇮🇩 Lima Sila dalam Satu Kesatuan Utuh", q: "Apa tujuan utama kita mempelajari dan mengamalkan Pancasila sejak sekolah dasar?", opts: [["🌟","Menjadi anak berakhlak mulia, rukun dalam keberagaman, dan cinta tanah air",1,""],["🌟","Hanya untuk dihafalkan tanpa dilakukan",0,"Pancasila harus diamalkan dalam perkataan dan perbuatan sehari-hari."],["🌟","Supaya bisa membeda-bedakan teman",0,"Pancasila menyatukan seluruh rakyat Indonesia."]], ok: "Luar biasa! Fase A tuntas! Lanjut ke Fase B." },
+
+    // ================= FASE B: LEVEL 31 - 65 (KELAS 3 - 4 SD) =================
+    { f: "Fase B", t: "Perumus Dasar Negara (Sidang BPUPKI)", v: "🏛️ Sidang Pertama BPUPKI (29 Mei – 1 Juni 1945)", q: "Siapakah tiga tokoh utama yang menyampaikan gagasan rumusan dasar negara pada sidang pertama BPUPKI?", opts: [["🇮🇩","Moh. Yamin, Soepomo, dan Ir. Soekarno",1,""],["🇮🇩","Diponegoro, Pattimura, dan Imam Bonjol",0,"Ketiga tokoh perumus dasar negara adalah Moh. Yamin, Soepomo, dan Ir. Soekarno."],["🇮🇩","Kartini, Dewi Sartika, dan Cut Nyak Dien",0,"BPUPKI dibentuk untuk mempersiapkan kemerdekaan Indonesia."]], ok: "Tepat! Pada 1 Juni 1945, Ir. Soekarno menyampaikan pidato tentang nama 'Pancasila'." },
+    { f: "Fase B", t: "Panitia Sembilan dan Piagam Jakarta", v: "📜 22 Juni 1945 • Diketuai oleh Ir. Soekarno", q: "Disebut apakah naskah rumusan dasar negara yang dihasilkan oleh Panitia Sembilan pada tanggal 22 Juni 1945?", opts: [["📜","Piagam Jakarta (Jakarta Charter)",1,""],["📜","Teks Proklamasi",0,"Teks Proklamasi dibacakan pada 17 Agustus 1945."],["📜","Sumpah Pemuda",0,"Piagam Jakarta kemudian disempurnakan menjadi Pembukaan UUD 1945."]], ok: "Benar! Piagam Jakarta dirumuskan oleh Panitia Sembilan." },
+    { f: "Fase B", t: "Semangat Kebersamaan Pendiri Bangsa (18 Agustus 1945)", v: "🤝 Penyempurnaan Sila Pertama demi Persatuan Nasional", q: "Sikap teladan apa yang ditunjukkan para pendiri bangsa saat menyepakati perubahan tujuh kata pada sila pertama menjadi 'Ketuhanan Yang Maha Esa'?", opts: [["🇮🇩","Mengutamakan persatuan dan keutuhan bangsa di atas kepentingan golongan",1,""],["🇮🇩","Memaksakan kehendak pribadi tanpa peduli perpecahan",0,"Para pendiri bangsa rela berlapang dada demi persatuan Indonesia dari Sabang sampai Merauke."],["🇮🇩","Menunda pengesahan UUD 1945",0,"Kebesaran jiwa para tokoh bangsa menjaga keutuhan NKRI."]], ok: "Cerdas! Persatuan bangsa ditempatkan di atas kepentingan pribadi maupun kelompok." },
+    { f: "Fase B", t: "Makna Sila ke-1: Ketuhanan Yang Maha Esa", v: "⭐ Kebebasan Beragama dan Toleransi", q: "Manakah perilaku yang bertentangan dengan nilai sila pertama Pancasila?", opts: [["🚫","Memaksakan suatu agama kepada orang lain",1,""],["🤲","Menghormati tetangga yang merayakan hari raya agamanya",0,"Memaksakan agama melanggar nilai ketuhanan dan kebebasan beragama."],["🕌","Rajin menjalankan perintah agama masing-masing",0,"Sila ke-1 menjamin kebebasan memeluk agama dan beribadah."]], ok: "Tepat! Tidak boleh ada paksaan dalam memeluk agama." },
+    { f: "Fase B", t: "Makna Sila ke-2: Kemanusiaan yang Adil dan Beradab", v: "⛓️ Persamaan Derajat dan Hak Asasi Manusia", q: "Contoh penerapan nilai kemanusiaan saat terjadi bencana banjir di daerah lain adalah?", opts: [["📦","Menggalang donasi pakaian layak pakai, makanan, dan obat-obatan untuk korban",1,""],["📦","Menganggap bencana daerah lain bukan urusan kita",0,"Rasa kemanusiaan mendorong kita peduli terhadap penderitaan sesama manusia."],["📦","Menyebarkan berita bohong tentang bencana",0,"Membantu korban bencana mencerminkan sila ke-2."]], ok: "Benar! Solidaritas kemanusiaan melampaui batas daerah maupun suku." },
+    { f: "Fase B", t: "Makna Sila ke-3: Persatuan Indonesia", v: "🌳 Rela Berkorban demi Kepentingan Bangsa", q: "Bagaimana cara pelajar menerapkan semangat sila ketiga Pancasila di era modern?", opts: [["🏆","Belajar tekun untuk mengharumkan nama bangsa serta bangga menggunakan produk lokal",1,""],["🏆","Menjelek-jelekkan budaya daerah lain di media sosial",0,"Menjaga kerukunan dan berprestasi membanggakan Indonesia adalah wujud cinta tanah air."],["🏆","Hanya mau bergaul dengan teman yang sama daerah asalnya",0,"Persatuan menuntut kita bergaul akrab dengan seluruh anak bangsa."]], ok: "Tepat! Cinta tanah air dan bangga berbangsa Indonesia adalah inti sila ke-3." },
+    { f: "Fase B", t: "Makna Sila ke-4: Musyawarah untuk Mufakat", v: "🐂 Menghargai Keputusan Bersama", q: "Apa yang harus kamu lakukan apabila usulanmu TIDAK terpilih dalam musyawarah kelas?", opts: [["🤝","Menerima keputusan bersama dengan lapang dada dan ikut melaksanakannya",1,""],["😠","Mogok tidak mau ikut kegiatan kelas",0,"Keputusan musyawarah yang sah wajib dilaksanakan bersama dengan penuh tanggung jawab."],["🗣️","Mengajak teman lain membatalkan keputusan secara sepihak",0,"Musyawarah melatih kedewasaan dalam berdemokrasi."]], ok: "Pintar! Menerima hasil musyawarah dengan ikhlas adalah ciri warga negara demokratis." },
+    { f: "Fase B", t: "Makna Sila ke-5: Keadilan Sosial bagi Seluruh Rakyat Indonesia", v: "🌾 Keseimbangan Hak dan Kewajiban", q: "Contoh perilaku yang mencerminkan keadilan sosial di lingkungan sekolah adalah?", opts: [["⚖️","Ketua kelas membagi tugas piket secara adil kepada semua anggota tanpa pilih kasih",1,""],["⚖️","Membebaskan teman dekat dari tugas piket setiap hari",0,"Pilih kasih bertentangan dengan nilai keadilan sosial."],["⚖️","Menggunakan fasilitas perpustakaan untuk diri sendiri saja",0,"Semua siswa memiliki hak dan kewajiban yang sama."]], ok: "Benar! Keadilan berarti memberikan hak sesuai porsinya tanpa pilih kasih." },
+    { f: "Fase B", t: "Membedakan Hak dan Kewajiban Anak", v: "⚖️ Hak = Sesuatu yang Diterima • Kewajiban = Sesuatu yang Harus Dilakukan", q: "Manakah yang merupakan KEWAJIBAN seorang anak di rumah?", opts: [["🧹","Menghormati orang tua dan membantu menjaga kebersihan rumah",1,""],["💖","Mendapatkan kasih sayang dan perlindungan orang tua",0,"Mendapat kasih sayang dan pendidikan adalah HAK anak."],["🍚","Mendapatkan makanan bergizi setiap hari",0,"Dahulukan kewajiban sebelum menuntut hak."]], ok: "Tepat! Menghormati orang tua adalah kewajiban utama anak." },
+    { f: "Fase B", t: "Hak dan Kewajiban Siswa di Sekolah", v: "🏫 Lingkungan Belajar Bersama", q: "Manakah yang merupakan HAK siswa di sekolah?", opts: [["📖","Mendapatkan pengajaran dari guru serta menggunakan fasilitas perpustakaan",1,""],["⏰","Datang tepat waktu sebelum bel masuk berbunyi",0,"Datang tepat waktu adalah KEWAJIBAN siswa."],["👕","Memakai seragam sekolah dengan rapi",0,"Mematuhi tata tertib seragam adalah kewajiban siswa."]], ok: "Benar! Hak dan kewajiban di sekolah berjalan beriringan secara seimbang." },
+    { f: "Fase B", t: "Mengenal Norma Kesopanan", v: "🙇 Tata Krama Pergaulan Masyarakat", q: "Contoh penerapan norma kesopanan saat berjalan melewati orang yang lebih tua yang sedang duduk adalah?", opts: [["🙏","Membungkukkan badan sedikit sambil mengucap 'Permisi'",1,""],["🏃","Berlari kencang sambil berteriak di depannya",0,"Norma kesopanan mengatur tata krama berbicara dan bertingkah laku."],["😒","Menatap sinis tanpa menyapa",0,"Sopan santun adalah ciri budaya masyarakat Indonesia."]], ok: "Tepat! Norma kesopanan menjaga keharmonisan pergaulan sehari-hari." },
+    { f: "Fase B", t: "Mengenal Norma Kesusilaan", v: "💖 Suara Hati Nurani Manusia", q: "Sanksi apakah yang dirasakan seseorang jika melanggar norma kesusilaan (misalnya berbohong kepada sahabat)?", opts: [["😔","Rasa bersalah, menyesal, dan gelisah di dalam hati nurani",1,""],["🚔","Ditangkap polisi dan dipenjara 10 tahun",0,"Hukuman penjara adalah sanksi norma hukum."],["💸","Membayar denda tilang di pengadilan",0,"Norma kesusilaan bersumber dari hati nurani manusia."]], ok: "Benar! Hati nurani selalu mengingatkan kita untuk berbuat jujur dan baik." },
+    { f: "Fase B", t: "Mengenal Norma Agama", v: "🕌 Aturan yang Bersumber dari Tuhan Yang Maha Esa", q: "Contoh perilaku yang sesuai dengan norma agama dalam kehidupan bermasyarakat adalah?", opts: [["🤝","Jujur dalam berdagang dan tidak mengambil hak milik orang lain",1,""],["🤥","Mengurangi timbangan saat menjual barang",0,"Norma agama memerintahkan kebaikan dan melarang kecurangan."],["😠","Menyebarkan fitnah tentang tetangga",0,"Menjalankan norma agama melahirkan pribadi yang jujur dan berakhlak."]], ok: "Tepat! Norma agama membimbing manusia menuju kebaikan dunia dan akhirat." },
+    { f: "Fase B", t: "Mengenal Norma Hukum", v: "🚦 Aturan Tertulis yang Dibuat Lembaga Negara", q: "Contoh kepatuhan terhadap norma hukum di jalan raya adalah?", opts: [["🪖","Pengendara motor memakai helm berstandar SNI dan memiliki SIM",1,""],["💨","Menerobos trotoar pejalan kaki saat macet",0,"Trotoar adalah hak pejalan kaki; melanggarnya dikenai sanksi hukum."],["📱","Bermain ponsel sambil menyetir mobil",0,"Norma hukum bersifat tegas dan memaksa demi keselamatan bersama."]], ok: "Benar! Kepatuhan pada hukum menciptakan ketertiban umum." },
+    { f: "Fase B", t: "Identitas Wilayah: RT, RW, Desa/Kelurahan", v: "🏘️ Susunan Pemerintahan Terdekat dengan Warga", q: "Gabungan dari beberapa Rukun Tetangga (RT) di suatu lingkungan permukiman disebut?", opts: [["🏢","Rukun Warga (RW)",1,""],["🏢","Provinsi",0,"Beberapa RT membentuk RW, dan beberapa RW berada di dalam Desa/Kelurahan."],["🏢","Kecamatan",0,"RT dan RW membantu pelayanan warga di tingkat lingkungan."]], ok: "Tepat! RT dan RW adalah lembaga kemasyarakatan yang melayani warga secara langsung." },
+    { f: "Fase B", t: "Perbedaan Desa dan Kelurahan", v: "🌾 Kepala Desa vs Lurah", q: "Bagaimana cara pemilihan pemimpin wilayah Desa (Kepala Desa)?", opts: [["🗳️","Dipilih langsung oleh warga desa melalui Pemilihan Kepala Desa (Pilkades)",1,""],["🏛️","Ditunjuk langsung oleh Presiden",0,"Kepala Desa dipilih warga desa, sedangkan Lurah adalah ASN yang diangkat Bupati/Wali Kota."],["👑","Diwariskan secara turun-temurun seperti raja",0,"Pemilihan Kepala Desa dilaksanakan secara demokratis oleh warga."]], ok: "Cerdas! Kepala Desa dipilih langsung oleh masyarakat desa." },
+    { f: "Fase B", t: "Keragaman Suku Bangsa di Indonesia", v: "🇮🇩 Lebih dari 1.300 Suku Bangsa dari Sabang sampai Merauke", q: "Manakah pasangan suku bangsa dan daerah asalnya yang benar?", opts: [["🏝️","Suku Bugis dari Sulawesi Selatan & Suku Dayak dari Kalimantan",1,""],["🏝️","Suku Asmat dari Jawa Barat & Suku Sunda dari Papua",0,"Suku Sunda berasal dari Jawa Barat, sedangkan Suku Asmat dari Papua."],["🏝️","Suku Batak dari Bali & Suku Sasak dari Sumatra Utara",0,"Suku Batak dari Sumatra Utara, sedangkan Suku Sasak dari Nusa Tenggara Barat."]], ok: "Benar! Kekayaan suku bangsa menjadikan Indonesia kaya tradisi dan bahasa." },
+    { f: "Fase B", t: "Keragaman Tarian Tradisional Nusantara", v: "💃 Tari Saman (Aceh) • Tari Kecak (Bali) • Tari Piring (Sumatra Barat)", q: "Tarian tradisional apakah dari Aceh yang terkenal dengan gerakan tepuk tangan dan kekompakan sangat cepat?", opts: [["👏","Tari Saman",1,""],["🎭","Tari Reog Ponorogo",0,"Reog berasal dari Ponorogo, Jawa Timur."],["🦚","Tari Merak",0,"Tari Merak berasal dari Jawa Barat."]], ok: "Tepat! Tari Saman telah diakui UNESCO sebagai warisan budaya takbenda." },
+    { f: "Fase B", t: "Melestarikan Bahasa Daerah", v: "🗣️ Bahasa Jawa, Sunda, Minang, Bugis, Banjar, Batak", q: "Mengapa kita perlu melestarikan bahasa daerah sekaligus menguasai Bahasa Indonesia?", opts: [["🇮🇩","Bahasa Indonesia mempersatukan bangsa, sedangkan bahasa daerah menjaga identitas budaya lokal",1,""],["🇮🇩","Agar bahasa daerah menggantikan Bahasa Indonesia",0,"Bahasa Indonesia tetap bahasa persatuan, dan bahasa daerah adalah kekayaan budaya."],["🇮🇩","Supaya hanya bisa berbicara dengan orang sekampung",0,"Menguasai keduanya menjaga persatuan sekaligus warisan leluhur."]], ok: "Benar! Utamakan Bahasa Indonesia, lestarikan bahasa daerah, kuasai bahasa asing." },
+    { f: "Fase B", t: "Sikap Terhadap Keragaman Budaya", v: "🎭 Festival Budaya Nusantara di Sekolah", q: "Apa sikap terbaik saat menyaksikan pertunjukan tarian adat dari daerah lain?", opts: [["👏","Menonton dengan antusias dan memberikan tepuk tangan penghargaan",1,""],["😒","Menganggap tarian daerah sendiri saja yang paling bagus",0,"Sikap merendahkan budaya lain (etnosentrisme) dapat memecah persatuan."],["🚶","Meninggalkan acara sambil mengejek pakaian adatnya",0,"Menghargai seni daerah lain memperkuat persaudaraan."]], ok: "Tepat! Apresiasi budaya memperkokoh persatuan Indonesia." },
+    { f: "Fase B", t: "Makna Gotong Royong dalam Tradisi Daerah", v: "🏡 Tradisi 'Sambatan' (Jawa) & 'Mapalus' (Minahasa)", q: "Apa persamaan dari tradisi 'Sambatan' di Jawa dan 'Mapalus' di Sulawesi Utara?", opts: [["🤝","Keduanya merupakan tradisi gotong royong saling membantu membangun rumah atau mengolah ladang tanpa upah",1,""],["🤝","Keduanya adalah lomba balap perahu di laut",0,"Di berbagai daerah Indonesia terdapat istilah lokal untuk semangat gotong royong."],["🤝","Keduanya merupakan upacara panen ikan",0,"Gotong royong adalah jiwa kebersamaan masyarakat Indonesia."]], ok: "Cerdas! Nilai gotong royong hidup di seluruh pelosok Nusantara." },
+    { f: "Fase B", t: "Peran Musyawarah di Lingkungan RT/Desa", v: "🗣️ Rapat Warga Membahas Jadwal Ronda Malam", q: "Apa ciri utama musyawarah mufakat yang sesuai dengan kepribadian bangsa Indonesia?", opts: [["💡","Mengutamakan akal sehat, kekeluargaan, dan kesepakatan bersama tanpa paksaan",1,""],["📢","Siapa yang suaranya paling keras dialah yang menang",0,"Musyawarah mengutamakan kebenaran dan kepentingan bersama, bukan kekuatan suara."],["💰","Hanya orang kaya yang boleh menyampaikan pendapat",0,"Setiap peserta musyawarah memiliki hak bicara yang sama."]], ok: "Benar! Musyawarah mengedepankan semangat kekeluargaan." },
+    { f: "Fase B", t: "Menjaga Ketertiban di Tempat Umum", v: "🚌 Menggunakan Transportasi Umum (Bus/Kereta)", q: "Kepada siapakah kita sebaiknya memberikan tempat duduk prioritas di dalam bus atau kereta?", opts: [["🤰","Ibu hamil, lansia, penyandang disabilitas, dan ibu membawa balita",1,""],["🎮","Remaja yang sibuk bermain gim",0,"Kursi prioritas diperuntukkan bagi kelompok rentan yang membutuhkan."],["🎒","Untuk meletakkan tas belanjaan",0,"Kepedulian sosial di ruang publik mencerminkan kemanusiaan yang beradab."]], ok: "Tepat! Mendahulukan kelompok prioritas adalah wujud empati dan adab publik." },
+    { f: "Fase B", t: "Mengenal Pakaian Adat Nusantara", v: "👘 Ulos (Batak) • Kebaya (Jawa/Bali) • Baju Bodo (Bugis-Makassar)", q: "Dari daerah manakah pakaian adat tertua di dunia bernama 'Baju Bodo'?", opts: [["🇮🇩","Sulawesi Selatan (Suku Bugis-Makassar)",1,""],["🇮🇩","Kalimantan Barat",0,"Baju Bodo adalah busana tradisional perempuan Bugis-Makassar, Sulawesi Selatan."],["🇮🇩","Nusa Tenggara Barat",0,"Pakaian adat Suku Sasak NTB bernama Lambung."]], ok: "Benar! Baju Bodo merupakan kebanggaan budaya Sulawesi Selatan." },
+    { f: "Fase B", t: "Sikap Disiplin dan Tanggung Jawab Warga Sekolah", v: "📚 Mengerjakan Tugas Kelompok Bersama", q: "Apa akibatnya jika satu anggota kelompok tidak mau mengerjakan bagian tugasnya?", opts: [["⚠️","Pekerjaan kelompok terhambat dan merugikan anggota lain",1,""],["🌟","Nilai kelompok otomatis menjadi sempurna",0,"Tanggung jawab setiap anggota menentukan keberhasilan kerja tim."],["🎉","Tugas selesai lebih cepat tanpa usaha",0,"Setiap anggota wajib berkontribusi aktif dalam tugas kelompok."]], ok: "Tepat! Tanggung jawab pribadi mendukung keberhasilan bersama." },
+    { f: "Fase B", t: "Menghindari Perundungan (Bullying) di Sekolah", v: "🛡️ Sekolah Ramah Anak", q: "Apa yang harus kamu lakukan jika melihat teman diejek atau dikucilkan oleh teman lain di sekolah?", opts: [["🤝","Membela dan menemani teman tersebut serta melaporkannya kepada guru",1,""],["😂","Ikut menertawakan agar dianggap keren",0,"Perundungan menyakiti perasaan dan melanggar sila kedua Pancasila."],["🤫","Merekam kejadian untuk bahan ejekan",0,"Jadilah teman yang melindungi dan mendukung sesama."]], ok: "Hebat! Menolak perundungan adalah wujud nyata kemanusiaan yang adil dan beradab." },
+    { f: "Fase B", t: "Mengenal Senjata Tradisional sebagai Warisan Budaya", v: "🗡️ Keris (Jawa) • Rencong (Aceh) • Mandau (Kalimantan)", q: "Bagaimana kedudukan senjata tradisional Indonesia pada masa sekarang?", opts: [["🏛️","Sebagai benda pusaka, simbol kehormatan, dan pelengkap pakaian adat budaya",1,""],["⚔️","Untuk berkelahi antarwarga",0,"Senjata tradisional kini dilestarikan sebagai warisan seni dan budaya bangsa."],["🗑️","Tidak memiliki nilai sejarah apa pun",0,"Keris Indonesia bahkan telah diakui UNESCO sebagai warisan budaya dunia."]], ok: "Benar! Benda pusaka daerah merupakan karya seni bernilai sejarah tinggi." },
+    { f: "Fase B", t: "Menjaga Kelestarian Lingkungan sebagai Warga Baik", v: "🌳 Program Jumat Bersih & Bank Sampah", q: "Mengapa menjaga kebersihan sungai dan selokan merupakan tanggung jawab seluruh warga?", opts: [["💧","Karena lingkungan bersih melindungi kesehatan bersama dan mencegah banjir",1,""],["💧","Karena hanya petugas kebersihan yang menggunakan air",0,"Kebersihan lingkungan adalah tanggung jawab kolektif seluruh masyarakat."],["💧","Supaya sungai bisa dijadikan tempat pembuangan limbah",0,"Kesadaran warga menjaga kebersihan mencerminkan sila kelima."]], ok: "Tepat! Lingkungan yang sehat adalah hak sekaligus kewajiban seluruh warga." },
+    { f: "Fase B", t: "Makna Persatuan dalam Olahraga Nasional", v: "🏸 Tim Nasional Indonesia Bertanding di Kejuaraan Dunia", q: "Bagaimana wujud dukungan positif masyarakat saat atlet Indonesia bertanding di ajang internasional?", opts: [["🇮🇩","Mendoakan dan mendukung dengan sportif tanpa menghina atlet negara lain",1,""],["🇮🇩","Mencaci maki atlet saat mengalami kekalahan",0,"Dukungan sportif dan persatuan rakyat menyemangati perjuangan atlet bangsa."],["🇮🇩","Membuat kerusuhan di stadion",0,"Sportivitas menjaga nama baik bangsa Indonesia di mata dunia."]], ok: "Benar! Kebersamaan rakyat dan atlet mengharumkan nama Indonesia." },
+    { f: "Fase B", t: "Membangun Karakter Jujur dan Anti Korupsi Sejak Dini", v: "💎 Mengembalikan Uang Kembalian Belanja yang Berlebih", q: "Jika kasir toko keliru memberikan uang kembalian lebih banyak, sikap jujur yang tepat adalah?", opts: [["💵","Segera mengembalikan kelebihan uang tersebut kepada kasir",1,""],["🍬","Langsung membelanjakan kelebihan uangnya",0,"Mengambil yang bukan hak kita adalah ketidakjujuran."],["🤫","Cepat-cepat pulang agar tidak ketahuan",0,"Kejujuran sejak kecil membentuk pemimpin bangsa yang bersih dan amanah."]], ok: "Luar biasa! Fase B tuntas! Lanjut ke Fase C." },
+
+    // ================= FASE C: LEVEL 66 - 100 (KELAS 5 - 6 SD) =================
+    { f: "Fase C", t: "Kedudukan Pancasila sebagai Dasar Negara", v: "🏛️ Fondasi Penyelenggaraan Negara Republik Indonesia", q: "Apa arti kedudukan Pancasila sebagai DASAR NEGARA?", opts: [["📜","Menjadi sumber dari segala sumber hukum dan dasar mengatur pemerintahan negara",1,""],["📜","Hanya menjadi hiasan dinding gedung sekolah",0,"Seluruh undang-undang dan peraturan di Indonesia tidak boleh bertentangan dengan Pancasila."],["📜","Berlaku hanya pada hari peringatan kemerdekaan",0,"Pancasila adalah fondasi utama berdirinya Negara Kesatuan Republik Indonesia."]], ok: "Tepat! Seluruh hukum dan kebijakan negara bersumber pada nilai-nilai Pancasila." },
+    { f: "Fase C", t: "Pancasila sebagai Pandangan Hidup Bangsa", v: "🧭 Pedoman Sikap dan Perilaku Sehari-Hari", q: "Apa makna Pancasila sebagai PANDANGAN HIDUP BANGSA (Way of Life)?", opts: [["🌟","Menjadi petunjuk arah dan pedoman perilaku seluruh rakyat Indonesia dalam kehidupan sehari-hari",1,""],["🌟","Buku panduan wisata bagi turis asing",0,"Sebagai pandangan hidup, nilai Pancasila membimbing cara berpikir dan bertindak bangsa Indonesia."],["🌟","Aturan khusus bagi pegawai negeri saja",0,"Pancasila mengikat seluruh lapisan masyarakat Indonesia."]], ok: "Benar! Pancasila menuntun masyarakat hidup rukun, adil, dan bermartabat." },
+    { f: "Fase C", t: "Keterkaitan Antarsila dalam Pancasila", v: "🔗 Lima Sila yang Saling Menjiwai", q: "Mengapa kelima sila dalam Pancasila tidak dapat dipisahkan satu sama lain?", opts: [["⚖️","Karena merupakan satu kesatuan utuh di mana sila pertama menjiwai sila kedua hingga kelima",1,""],["⚖️","Karena hanya sila ketiga yang paling penting",0,"Setiap sila saling melengkapi dan menjiwai membentuk satu kesatuan sistem nilai."],["⚖️","Karena tiap daerah memilih satu sila saja",0,"Kelima sila diamalkan secara utuh dan seimbang."]], ok: "Cerdas! Keimanan (Sila 1) melahirkan kemanusiaan (Sila 2), persatuan (Sila 3), demokrasi (Sila 4), dan keadilan sosial (Sila 5)." },
+    { f: "Fase C", t: "Mekanisme Pengambilan Keputusan: Musyawarah vs Voting", v: "🗳️ Pemungutan Suara Terbanyak (Voting)", q: "Kapankah pengambilan keputusan melalui pemungutan suara terbanyak (voting) diperbolehkan menurut nilai Pancasila?", opts: [["🤝","Apabila jalan musyawarah mufakat sudah diupayakan sungguh-sungguh namun belum tercapai kesepakatan",1,""],["🤝","Setiap kali rapat dimulai tanpa diskusi sama sekali",0,"Utamakan musyawarah mufakat terlebih dahulu; voting adalah jalan terakhir jika mufakat belum tercapai."],["🤝","Untuk membatalkan keputusan yang sudah disepakati bersama",0,"Voting dilakukan secara jujur dan hasilnya wajib dihormati semua pihak."]], ok: "Tepat! Musyawarah mufakat adalah prioritas utama demokrasi Pancasila." },
+    { f: "Fase C", t: "UUD NRI Tahun 1945 sebagai Konstitusi Negara", v: "📘 Hukum Dasar Tertulis Negara Indonesia", q: "Apa sebutan bagi Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 dalam sistem hukum kita?", opts: [["🏛️","Konstitusi atau hukum dasar tertulis tertinggi di Indonesia",1,""],["🏛️","Peraturan tata tertib sekolah",0,"UUD 1945 merupakan hukum dasar tertinggi yang menjadi acuan peraturan di bawahnya."],["🏛️","Buku sejarah kerajaan Nusantara",0,"UUD 1945 disahkan oleh PPKI pada tanggal 18 Agustus 1945."]], ok: "Benar! UUD NRI Tahun 1945 adalah konstitusi negara kita." },
+    { f: "Fase C", t: "Hak Warga Negara dalam UUD 1945 (Pendidikan)", v: "📖 Pasal 31 Ayat (1) UUD NRI Tahun 1945", q: "Hak dasar apakah yang dijamin oleh Pasal 31 ayat (1) UUD 1945 bagi setiap warga negara Indonesia?", opts: [["🏫","Setiap warga negara berhak mendapat pendidikan",1,""],["🏫","Hak memiliki kendaraan pribadi",0,"Pasal 31 menjamin hak setiap warga negara memperoleh pendidikan dan kewajiban mengikuti pendidikan dasar."],["🏫","Hak bebas melanggar aturan lalu lintas",0,"Negara membiayai pendidikan dasar bagi seluruh anak Indonesia."]], ok: "Tepat! Pendidikan adalah hak konstitusional setiap warga negara." },
+    { f: "Fase C", t: "Kewajiban Warga Negara Membela Negara & Taat Hukum", v: "🛡️ Pasal 27 UUD NRI Tahun 1945", q: "Bagaimana wujud kewajiban bela negara yang dapat dilakukan oleh seorang pelajar SD?", opts: [["📚","Belajar dengan sungguh-sungguh, mematuhi aturan sekolah, dan menjaga kerukunan",1,""],["📚","Ikut berperang membawa senjata ke perbatasan",0,"Bela negara bagi pelajar diwujudkan melalui prestasi belajar dan disiplin."],["📚","Menghindari upacara bendera di sekolah",0,"Setiap warga negara wajib menjunjung hukum dan pemerintahan."]], ok: "Benar! Prestasi dan karakter baik pelajar adalah kontribusi nyata bagi negara." },
+    { f: "Fase C", t: "Hak Anak Menurut Konvensi Hak Anak PBB", v: "👶 Empat Hak Dasar Anak: Hidup, Tumbuh Kembang, Perlindungan, Partisipasi", q: "Kesempatan bagi anak untuk menyampaikan pendapat dalam rapat OSIS/kelas dan didengarkan orang tua termasuk hak apa?", opts: [["🗣️","Hak Partisipasi (menyampaikan pendapat)",1,""],["🛡️","Hak Perlindungan dari bencana",0,"Hak berpartisipasi memberi ruang anak menyuarakan gagasan sesuai usianya."],["🍎","Hak Tumbuh Kembang (gizi & kesehatan)",0,"Keempat hak anak wajib dipenuhi oleh keluarga, masyarakat, dan negara."]], ok: "Cerdas! Anak berhak didengar pendapatnya dalam hal-hal yang menyangkut dirinya." },
+    { f: "Fase C", t: "Kesadaran Pajak untuk Pembangunan Nasional", v: "🏗️ Jalan Raya, Sekolah Negeri, Rumah Sakit, dan Jembatan", q: "Dari manakah sumber utama dana pemerintah untuk membangun fasilitas umum seperti sekolah negeri dan jalan raya?", opts: [["💰","Pajak yang dibayarkan warga negara secara taat",1,""],["💰","Sumbangan sukarela anak-anak sekolah",0,"Pajak yang dikelola negara digunakan kembali untuk kesejahteraan rakyat."],["💰","Hadiah undian berhadiah",0,"Taat membayar pajak adalah kewajiban warga negara."]], ok: "Tepat! Pajak adalah tulang punggung pembangunan fasilitas publik." },
+    { f: "Fase C", t: "Bentuk Negara Kesatuan Republik Indonesia (NKRI)", v: "🇮🇩 Pasal 1 Ayat (1) UUD NRI Tahun 1945", q: "Berdasarkan Pasal 1 ayat (1) UUD 1945, bagaimana bentuk negara dan bentuk pemerintahan Indonesia?", opts: [["🏛️","Negara Kesatuan yang berbentuk Republik",1,""],["🏛️","Negara Serikat yang berbentuk Kerajaan",0,"Indonesia adalah Negara Kesatuan dengan pemerintahan Republik yang dipimpin Presiden."],["🏛️","Negara Bagian tanpa pemerintah pusat",0,"NKRI harga mati menyatukan seluruh provinsi dalam satu negara berdaulat."]], ok: "Benar! Negara Kesatuan yang berbentuk Republik." },
+    { f: "Fase C", t: "Otonomi Daerah dalam Bingkai NKRI", v: "🏢 Pengelolaan Potensi Daerah oleh Pemerintah Daerah", q: "Apa tujuan diberikannya hak otonomi daerah kepada pemerintah provinsi dan kabupaten/kota?", opts: [["🌱","Mempercepat pembangunan dan pelayanan publik sesuai kebutuhan khas tiap daerah",1,""],["🌱","Memisahkan diri dari Negara Kesatuan Republik Indonesia",0,"Otonomi daerah tetap berada dalam pengawasan pemerintah pusat dan ikatan NKRI."],["🌱","Menghapus penggunaan Bahasa Indonesia di daerah",0,"Otonomi daerah memajukan kesejahteraan masyarakat lokal secara efektif."]], ok: "Tepat! Otonomi daerah mengoptimalkan potensi daerah demi kemajuan bersama." },
+    { f: "Fase C", t: "Makna Mendalam Bhinneka Tunggal Ika", v: "📖 Kitab Sutasoma Karangan Mpu Tantular", q: "Dari kitab sastra kuno manakah ungkapan 'Bhinneka Tunggal Ika' berasal?", opts: [["📜","Kitab Sutasoma karangan Mpu Tantular (era Majapahit)",1,""],["📜","Kitab Negarakertagama",0,"Ungkapan Bhinneka Tunggal Ika terdapat dalam Kitab Sutasoma karya Mpu Tantular."],["📜","Kitab Arjunawiwaha",0,"Awalnya kalimat ini mengajarkan kerukunan antarumat beragama pada masa Majapahit."]], ok: "Pintar! Warisan pemikiran Nusantara ini menjadi semboyan pemersatu Indonesia." },
+    { f: "Fase C", t: "Menghindari Sikap Etnosentrisme dan Primordialisme Sempit", v: "🤝 Persatuan di Tengah Keberagaman Suku", q: "Apa bahaya sikap 'etnosentrisme' (menganggap suku dan budaya sendiri paling unggul daripada suku lain)?", opts: [["⚠️","Menimbulkan prasangka, merendahkan orang lain, dan memicu konflik perpecahan",1,""],["⚠️","Mempercepat persahabatan antarbudaya",0,"Menganggap diri paling unggul memicu perpecahan bangsa."],["⚠️","Meningkatkan rasa saling menghormati",0,"Semua suku bangsa di Indonesia memiliki kedudukan dan martabat yang setara."]], ok: "Benar! Kesetaraan antarsuku menjaga keutuhan bangsa Indonesia." },
+    { f: "Fase C", t: "Toleransi Antarumat Beragama (Tri Kerukunan)", v: "🕊️ Rukun Intern Umat, Antarumat, dan dengan Pemerintah", q: "Bagaimana sikap toleransi yang tepat ketika teman berbeda agama mengajak merayakan hari besarnya?", opts: [["🤝","Mengucapkan selamat atau menghormati perayaannya tanpa mencampuradukkan keyakinan ibadah",1,""],["🤝","Mengejek tradisi perayaan agama teman",0,"Toleransi berarti saling menghormati hak beribadah masing-masing tanpa memaksakan keyakinan."],["🤝","Merusak dekorasi hari raya tetangga",0,"Bekerja sama dalam kegiatan sosial kemasyarakatan tetap terjaga dengan rukun."]], ok: "Tepat! Toleransi sejati menghormati perbedaan keyakinan dengan penuh kedewasaan." },
+    { f: "Fase C", t: "Peran Generasi Muda dalam Melestarikan Budaya", v: "🌐 Budaya Lokal di Tengah Arus Media Digital", q: "Cara kreatif apakah yang dapat dilakukan pelajar untuk mengenalkan budaya daerah ke tingkat dunia?", opts: [["🎥","Membuat konten edukasi tarian, musik, atau kuliner daerah di platform digital dengan bangga",1,""],["🎥","Malu mengakui asal daerahnya di internet",0,"Media digital dapat menjadi sarana positif mempromosikan kekayaan budaya Indonesia."],["🎥","Meniru budaya asing yang melanggar norma kesopanan",0,"Generasi muda adalah duta pelestari budaya bangsa."]], ok: "Cerdas! Kreativitas digital memperkuat kebanggaan terhadap budaya Nusantara." },
+    { f: "Fase C", t: "Gotong Royong sebagai Modal Sosial Bangsa", v: "🏘️ Membangun Fasilitas Umum & Tanggap Bencana", q: "Mengapa gotong royong disebut sebagai modal sosial penting bagi ketahanan bangsa Indonesia?", opts: [["💪","Karena menumbuhkan solidaritas, kepedulian, dan kemandirian warga dalam menyelesaikan masalah bersama",1,""],["💪","Karena membuat masyarakat bergantung sepenuhnya pada bantuan asing",0,"Solidaritas sosial membuat bangsa Indonesia tangguh menghadapi krisis dan bencana."],["💪","Karena hanya menguntungkan satu kelompok saja",0,"Gotong royong mengutamakan kepentingan umum di atas kepentingan pribadi."]], ok: "Benar! Semangat gotong royong adalah kekuatan khas masyarakat Indonesia." },
+    { f: "Fase C", t: "Lembaga-Lembaga Negara di Indonesia", v: "🏛️ Eksekutif (Presiden) • Legislatif (DPR/DPD) • Yudikatif (MA/MK)", q: "Lembaga negara manakah yang bertugas membuat undang-undang bersama Presiden serta mengawasi jalannya pemerintahan?", opts: [["🏛️","Dewan Perwakilan Rakyat (DPR)",1,""],["🏛️","Mahkamah Agung (MA)",0,"MA dan MK adalah lembaga yudikatif di bidang kehakiman."],["🏛️","Badan Pemeriksa Keuangan (BPK)",0,"BPK bertugas memeriksa pengelolaan keuangan negara."]], ok: "Tepat! Pembagian kekuasaan negara mencegah penyalahgunaan wewenang." },
+    { f: "Fase C", t: "Pemilihan Umum (Pemilu) sebagai Wujud Kedaulatan Rakyat", v: "🗳️ Asas Pemilu: LUBER JURDIL", q: "Apa kepanjangan dari asas Pemilu 'LUBER JURDIL' di Indonesia?", opts: [["✅","Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil",1,""],["✅","Lancar, Utama, Bebas, Ramai, Jujur, dan Adil",0,"LUBER JURDIL menjamin setiap warga negara memilih pemimpin tanpa tekanan pihak mana pun."],["✅","Langsung, Umum, Berani, Resmi, Jelas, dan Adil",0,"Asas ini menjaga kemurnian suara rakyat dalam demokrasi."]], ok: "Pintar! Asas LUBER JURDIL menjamin pemilu yang demokratis dan bermartabat." },
+    { f: "Fase C", t: "Etika Bermedia Sosial Sesuai Nilai Pancasila", v: "📱 Bijak Menggunakan Internet dan Grup Percakapan", q: "Perilaku manakah di media sosial yang mencerminkan nilai sila kedua dan ketiga Pancasila?", opts: [["💬","Menulis komentar santun, menyaring kebenaran berita (anti-hoaks), dan tidak menyebar ujaran kebencian",1,""],["💬","Menyebarkan berita bohong yang memecah belah antarsuku",0,"Ujaran kebencian dan hoaks merusak persatuan bangsa."],["💬","Mengejek penampilan orang lain di kolom komentar",0,"Jejak digital mencerminkan karakter dan budi pekerti penggunanya."]], ok: "Tepat! Saring sebelum sharing menjaga persatuan di ruang digital." },
+    { f: "Fase C", t: "Menjaga Keutuhan Wilayah NKRI (Wawasan Nusantara)", v: "🌊 Pulau-Pulau Terluar dan Perbatasan Negara", q: "Bagaimana cara pandang bangsa Indonesia terhadap wilayah daratan, lautan, dan udara dari Sabang sampai Merauke?", opts: [["🇮🇩","Sebagai satu kesatuan wilayah, politik, ekonomi, sosial budaya, dan pertahanan keamanan",1,""],["🇮🇩","Lautan dianggap sebagai pemisah antarpulau",0,"Dalam Wawasan Nusantara, laut justru menjadi penghubung antarpulau Indonesia."],["🇮🇩","Setiap pulau berdiri sebagai negara terpisah",0,"Seluruh pulau dan perairan Indonesia adalah satu kesatuan yang tak terpisahkan."]], ok: "Benar! Lautan Nusantara menyatukan ribuan pulau menjadi satu kesatuan utuh." },
+    { f: "Fase C", t: "Peran Indonesia dalam Perdamaian Dunia", v: "🕊️ Pasukan Garuda PBB & Politik Luar Negeri Bebas Aktif", q: "Apa arti prinsip politik luar negeri Indonesia yang 'Bebas Aktif'?", opts: [["🌍","Bebas menentukan sikap tanpa memihak blok kekuatan dunia, dan aktif ikut mewujudkan perdamaian dunia",1,""],["🌍","Bebas mencampuri urusan dalam negeri negara lain",0,"Indonesia tidak memihak blok mana pun dan aktif mendukung perdamaian serta kemerdekaan bangsa-bangsa."],["🌍","Menutup diri dari kerja sama internasional",0,"Pengiriman Kontingen Garuda PBB adalah bukti peran aktif Indonesia."]], ok: "Cerdas! Politik bebas aktif menjaga kedaulatan sekaligus kontribusi perdamaian global." },
+    { f: "Fase C", t: "Menghargai Jasa Pahlawan Nasional", v: "🎖️ Kemerdekaan Hasil Pengorbanan Jiwa dan Raga", q: "Bagaimana cara terbaik generasi penerus menghargai jasa para pahlawan kemerdekaan?", opts: [["🇮🇩","Mengisi kemerdekaan dengan karya positif, menjaga persatuan, dan menjauhi perpecahan",1,""],["🇮🇩","Melupakan sejarah perjuangan karena dianggap masa lalu",0,"Bangsa yang besar adalah bangsa yang menghargai jasa pahlawannya."],["🇮🇩","Merusak monumen dan taman makam pahlawan",0,"Semangat rela berkorban pahlawan harus diteruskan dalam pembangunan."]], ok: "Tepat! Mengisi kemerdekaan dengan prestasi dan persatuan adalah penghormatan tertinggi." },
+    { f: "Fase C", t: "Keadilan Gender dan Kesetaraan Kesempatan", v: "👩‍🔬👨‍🔬 Perempuan dan Laki-Laki Sama-Sama Berhak Berprestasi", q: "Bagaimana pandangan nilai Pancasila mengenai kesempatan menuntut ilmu dan berkarya bagi perempuan dan laki-laki?", opts: [["⚖️","Keduanya memiliki martabat, hak, dan kesempatan yang setara untuk berprestasi dan memajukan bangsa",1,""],["⚖️","Hanya anak laki-laki yang boleh sekolah tinggi",0,"R.A. Kartini memperjuangkan kesetaraan pendidikan bagi perempuan Indonesia."],["⚖️","Perempuan tidak boleh menjadi pemimpin",0,"Setiap warga negara berhak mengembangkan potensinya secara adil."]], ok: "Benar! Kesetaraan hak memajukan seluruh potensi sumber daya manusia Indonesia." },
+    { f: "Fase C", t: "Kepedulian terhadap Penyandang Disabilitas (Inklusivitas)", v: "♿ Aksesibilitas dan Penghormatan Martabat Manusia", q: "Sikap inklusif yang sesuai dengan sila kedua dan kelima Pancasila terhadap teman penyandang disabilitas adalah?", opts: [["🤝","Menghormati, membantu bila diperlukan tanpa merendahkan, dan memberi kesempatan bermain bersama",1,""],["🤝","Mengucilkan mereka dari kegiatan sekolah",0,"Setiap manusia memiliki hak yang sama untuk dihargai dan didukung."],["🤝","Menjadikan keterbatasan fisik sebagai bahan candaan",0,"Lingkungan inklusif memuliakan martabat setiap manusia."]], ok: "Tepat! Kemanusiaan yang adil dan beradab merangkul semua tanpa terkecuali." },
+    { f: "Fase C", t: "Anti Korupsi, Kolusi, dan Nepotisme (KKN)", v: "⚖️ Integritas Pemimpin dan Warga Negara", q: "Mengapa praktik korupsi sangat merugikan negara dan bertentangan dengan sila kelima Pancasila?", opts: [["📉","Merampas hak rakyat banyak, menghambat pembangunan, dan menciptakan ketidakadilan sosial",1,""],["📉","Mempercepat kesejahteraan masyarakat miskin",0,"Korupsi menyengsarakan rakyat karena dana pembangunan disalahgunakan."],["📉","Tidak berdampak pada layanan pendidikan dan kesehatan",0,"Integritas dan kejujuran adalah kunci terwujudnya keadilan sosial."]], ok: "Cerdas! Budaya antikorupsi dimulai dari kejujuran diri sendiri." },
+    { f: "Fase C", t: "Menyelesaikan Konflik Secara Damai (Mediasi)", v: "🕊️ Perselisihan Pendapat Antar Teman", q: "Apa langkah paling bijaksana saat terjadi kesalahpahaman atau perselisihan antar teman di sekolah?", opts: [["🗣️","Berdialog dengan kepala dingin, saling mendengarkan, dan mencari jalan damai",1,""],["👊","Menyelesaikannya dengan perkelahian fisik",0,"Kekerasan tidak pernah menyelesaikan masalah dan melanggar hukum serta norma."],["📢","Menghasut teman lain agar ikut bermusuhan",0,"Penyelesaian damai menjaga persaudaraan tetap utuh."]], ok: "Benar! Dialog damai mencerminkan kecerdasan emosional dan nilai Pancasila." },
+    { f: "Fase C", t: "Disiplin Waktu dan Etos Kerja", v: "⏱️ Menghargai Waktu sebagai Wujud Tanggung Jawab", q: "Mengapa kebiasaan tepat waktu dan bekerja tuntas sangat penting bagi kemajuan bangsa Indonesia?", opts: [["🚀","Meningkatkan kepercayaan, produktivitas, dan kualitas hasil kerja bersama",1,""],["🚀","Agar pekerjaan bisa ditunda-tunda terus",0,"Budaya disiplin waktu memajukan daya saing bangsa."],["🚀","Supaya tidak perlu bekerja sama dengan orang lain",0,"Disiplin pribadi memperkuat keberhasilan kerja kolektif."]], ok: "Tepat! Etos kerja tinggi dan disiplin membentuk generasi unggul." },
+    { f: "Fase C", t: "Perlindungan Anak dan Keselamatan Diri", v: "🛡️ Berani Berkata 'Tidak' pada Tindakan Tidak Aman", q: "Apa yang harus dilakukan seorang anak jika orang asing memaksa mengajak pergi atau melakukan tindakan yang membuat tidak nyaman?", opts: [["📢","Menolak tegas, menjauh ke tempat ramai, dan segera melapor kepada orang tua atau guru",1,""],["📢","Menuruti ajakan orang asing tersebut karena takut",0,"Keselamatan diri anak dilindungi oleh undang-undang dan lingkungan sekolah."],["📢","Menyimpannya sebagai rahasia sendirian",0,"Selalu komunikasikan hal mencurigakan kepada orang dewasa tepercaya."]], ok: "Benar! Keberanian melapor melindungi keselamatan dirimu." },
+    { f: "Fase C", t: "Sinergi Pemerintah dan Masyarakat Membangun Negeri", v: "🤝 Partisipasi Aktif Warga Negara", q: "Mengapa keberhasilan pembangunan bangsa tidak bisa hanya mengandalkan pemerintah tanpa dukungan masyarakat?", opts: [["🇮🇩","Karena kemajuan negara terwujud apabila pemerintah bekerja amanah dan warga aktif berpartisipasi",1,""],["🇮🇩","Karena masyarakat tidak memiliki peran apa pun",0,"Partisipasi aktif warga—seperti menjaga fasilitas umum, taat aturan, dan gotong royong—sangat menentukan."],["🇮🇩","Karena aturan hanya berlaku bagi pejabat",0,"Pemerintah dan rakyat adalah mitra sejajar dalam membangun Indonesia."]], ok: "Tepat! Sinergi seluruh elemen bangsa mewujudkan Indonesia maju." },
+    { f: "Fase C", t: "Profil Pelajar Pancasila (Tujuan Akhir Pendidikan)", v: "🌟 Beriman & Berakhlak Mulia • Berkebinekaan Global • Gotong Royong • Mandiri • Bernalar Kritis • Kreatif", q: "Apa tujuan utama mewujudkan enam dimensi Profil Pelajar Pancasila dalam diri setiap siswa Indonesia?", opts: [["🇮🇩","Melahirkan generasi Indonesia yang cerdas, berkarakter mulia, mencintai budaya bangsa, dan mampu bersaing di dunia",1,""],["🇮🇩","Membuat siswa melupakan jati diri bangsa sendiri",0,"Keenam dimensi Profil Pelajar Pancasila menyeimbangkan kecerdasan intelektual, akhlak, dan cinta tanah air."],["🇮🇩","Hanya mengejar nilai angka tanpa peduli akhlak",0,"Karakter Pancasila adalah bekal utama menjadi warga negara Indonesia dan warga dunia yang unggul."]], ok: "Luar biasa! Seluruh 100 Level Pendidikan Pancasila SD (Fase A – C) Tuntas!" }
+  ];
+
+  // Susun array LEVELS 1 - 100 (Fase A: Lv 1-30 Gratis, Fase B & C: Lv 31-100 VIP)
+  const LEVELS = TOPICS_100.map((item, idx) => {
+    const id = idx + 1;
+    return {
+      id,
+      fase: item.f,
+      isVip: id > 30,
+      shortPrompt: `Lv ${id}: ${item.t}`,
+      voicePrompt: `${item.t}. ${item.q}`,
+      visual: item.v,
+      context: item.q,
+      options: item.opts.map(o => ({ ico: o[0], lbl: o[1], ok: o[2] === 1, err: o[3] })),
+      winMsg: item.ok
+    };
+  });
+
+  // Konfigurasi Rentang Fase SD
+  const FASES = [
+    { id: "Fase A", label: "Fase A", sub: "Kelas 1–2 (Lv 1–30)", start: 1, end: 30 },
+    { id: "Fase B", label: "Fase B", sub: "Kelas 3–4 (Lv 31–65)", start: 31, end: 65 },
+    { id: "Fase C", label: "Fase C", sub: "Kelas 5–6 (Lv 66–100)", start: 66, end: 100 }
+  ];
+
+  // 3. State Progres Tersimpan (Kunci localStorage terpisah untuk Pendidikan Pancasila)
+  const defaultState = {
+    unlocked: 1,
+    done: [],
+    vip: false,
+    currentLvl: 1,
+    activeFaseIdx: 0,
+    activeSubPage: 0
+  };
+
+  let appState = JSON.parse(localStorage.getItem('pendidikanPancasilaSD100V1')) || defaultState;
+
+  function saveState() {
+    localStorage.setItem('pendidikanPancasilaSD100V1', JSON.stringify(appState));
+  }
+
+  function resetAll() {
+    localStorage.removeItem('pendidikanPancasilaSD100V1');
+    appState = JSON.parse(JSON.stringify(defaultState));
+    render();
+  }
+
+  function renderFaseTabs() {
+    const tabsEl = document.getElementById('faseTabs');
+    tabsEl.innerHTML = '';
+
+    FASES.forEach((f, idx) => {
+      const doneInFase = appState.done.filter(id => id >= f.start && id <= f.end).length;
+      const totalInFase = f.end - f.start + 1;
+      const btn = document.createElement('button');
+      btn.className = `f-tab ${appState.activeFaseIdx === idx ? 'active' : ''}`;
+      btn.innerHTML = `
+        ${f.label}
+        <small>${f.sub.split(' ')[0]} ${f.sub.split(' ')[1]} • ⭐${doneInFase}/${totalInFase}</small>
+      `;
+      btn.onclick = () => {
+        appState.activeFaseIdx = idx;
+        appState.activeSubPage = 0;
+        appState.currentLvl = f.start;
+        saveState();
+        render();
+      };
+      tabsEl.appendChild(btn);
+    });
+
+    document.getElementById('totalStarBadge').textContent = `⭐ ${appState.done.length} / 100`;
+  }
+
+  function renderSubtierBar() {
+    const subBar = document.getElementById('subtierBar');
+    subBar.innerHTML = '';
+    const fase = FASES[appState.activeFaseIdx];
+    const totalLevels = fase.end - fase.start + 1;
+    const pageCount = Math.ceil(totalLevels / 10);
+
+    for (let p = 0; p < pageCount; p++) {
+      const s = fase.start + p * 10;
+      const e = Math.min(fase.end, s + 9);
+      const btn = document.createElement('button');
+      btn.className = `subtier-btn ${appState.activeSubPage === p ? 'active' : ''}`;
+      const crown = s > 30 ? ' 👑' : '';
+      btn.textContent = `Lv ${s}–${e}${crown}`;
+      btn.onclick = () => {
+        appState.activeSubPage = p;
+        appState.currentLvl = s;
+        saveState();
+        render();
+      };
+      subBar.appendChild(btn);
+    }
+  }
+
+  function renderLevelBar() {
+    const bar = document.getElementById('levelBar');
+    bar.innerHTML = '';
+    const fase = FASES[appState.activeFaseIdx];
+    const s = fase.start + appState.activeSubPage * 10;
+    const e = Math.min(fase.end, s + 9);
+
+    const sliceLevels = LEVELS.filter(l => l.id >= s && l.id <= e);
+
+    sliceLevels.forEach(lvl => {
+      const isDone = appState.done.includes(lvl.id);
+      const isVipLocked = (lvl.isVip && !appState.vip);
+      const isSeqLocked = (!isVipLocked && lvl.id > appState.unlocked);
+
+      const btn = document.createElement('button');
+      btn.className = `lvl-btn ${lvl.id === appState.currentLvl ? 'active' : ''} ${isDone ? 'done' : ''} ${isVipLocked ? 'vip-locked' : (isSeqLocked ? 'locked' : '')}`;
+
+      let badge = `Lv ${lvl.id}`;
+      if (isDone) badge = `✅ ${lvl.id}`;
+      else if (isVipLocked) badge = `👑 ${lvl.id}`;
+      else if (isSeqLocked) badge = `🔒 ${lvl.id}`;
+
+      btn.textContent = badge;
+
+      if (!isSeqLocked) {
+        btn.onclick = () => {
+          appState.currentLvl = lvl.id;
+          saveState();
+          render();
+        };
+      }
+      bar.appendChild(btn);
+    });
+  }
+
+  function unlockVip() {
+    const val = document.getElementById('vipPinInput').value.trim();
+    if (val === ACCESS_PIN) {
+      appState.vip = true;
+      if (appState.unlocked < 31) appState.unlocked = 31;
+      saveState();
+      beep(660, 0.2);
+      render();
+    } else {
+      beep(200, 0.25);
+      speak("Kode PIN belum tepat. Silakan periksa kembali kode akses dari orang tua atau guru.");
+      document.getElementById('pinErr').style.display = 'block';
+    }
+  }
+
+  function handleWin(lvl) {
+    beep(660, 0.2);
+    speak(lvl.winMsg);
+
+    if (!appState.done.includes(lvl.id)) appState.done.push(lvl.id);
+    if (lvl.id === appState.unlocked && lvl.id < 100) {
+      appState.unlocked = lvl.id + 1;
+    }
+    saveState();
+    renderFaseTabs();
+    renderLevelBar();
+
+    const fb = document.getElementById('fbBox');
+    fb.className = 'feedback ok';
+    let nextBtn = "";
+    if (lvl.id < 100) {
+      nextBtn = `<button class="btn-next" onclick="goNextLevel(${lvl.id + 1})">Lanjut Level ${lvl.id + 1} ➡️</button>`;
+    } else {
+      nextBtn = `<div style="margin-top:12px; font-size:1.05rem;">🎉 Selamat! Seluruh 100 Level Pendidikan Pancasila SD (Fase A – C) Tuntas!</div>`;
+    }
+    fb.innerHTML = `🌟 ${lvl.winMsg}${nextBtn}`;
+  }
+
+  function handleWrong(msg) {
+    beep(200, 0.25);
+    speak(msg);
+    const fb = document.getElementById('fbBox');
+    fb.className = 'feedback err';
+    fb.innerHTML = `💡 ${msg}`;
+  }
+
+  function goNextLevel(nextId) {
+    appState.currentLvl = nextId;
+    const fIdx = FASES.findIndex(f => nextId >= f.start && nextId <= f.end);
+    if (fIdx !== -1) {
+      appState.activeFaseIdx = fIdx;
+      appState.activeSubPage = Math.floor((nextId - FASES[fIdx].start) / 10);
+    }
+    saveState();
+    render();
+  }
+
+  function renderStage() {
+    const stage = document.getElementById('stage');
+    const lvl = LEVELS.find(l => l.id === appState.currentLvl) || LEVELS[0];
+
+    if (lvl.isVip && !appState.vip) {
+      stage.innerHTML = `
+        <div class="vip-gate">
+          <div style="font-size:2.8rem;">👑🔒</div>
+          <h2>Buka Fase B & Fase C (Level 31 – 100)</h2>
+          <p>Level 1–30 (Fase A) gratis untuk dicoba.<br>Masukkan <strong>PIN Akses</strong> untuk membuka 70 level lanjutan Kelas 3 sampai Kelas 6 SD:</p>
+          <input type="password" inputmode="numeric" maxlength="6" id="vipPinInput" class="pin-input" placeholder="••••" /><br>
+          <button class="btn-action-primary" style="background:#d97706; width:220px;" onclick="unlockVip()">🔓 Buka Level 31–100</button>
+          <div id="pinErr" style="display:none; color:#dc2626; font-weight:700; margin-top:10px;">Kode PIN salah. Coba lagi!</div>
+          <div style="margin-top:12px; font-size:0.78rem; color:#92400e;">
+            PIN Default Demo: <strong>${ACCESS_PIN}</strong>
+          </div>
+        </div>
+      `;
+      speak("Level lanjutan Fase B dan Fase C terkunci. Masukkan kode PIN untuk membukanya.");
+      return;
+    }
+
+    let html = `
+      <div class="voice-bar" onclick="speak(currentVoiceScript)">
+        <button class="speaker-btn" type="button">🔊</button>
+        <div class="voice-text">${lvl.shortPrompt}</div>
+        <span class="lvl-pill">${lvl.fase} • ${lvl.id}/100</span>
+      </div>
+      <div class="context-box">
+        <span class="visual-big">${lvl.visual}</span>
+        ${lvl.context}
+      </div>
+      <div class="card-grid">
+        ${lvl.options.map((opt, idx) => `
+          <div class="big-card" onclick="checkChoice(${idx})">
+            <span class="ico">${opt.ico}</span>
+            <span class="lbl">${opt.lbl}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fbBox"></div>
+    `;
+    stage.innerHTML = html;
+
+    speak(lvl.voicePrompt);
+  }
+
+  function checkChoice(idx) {
+    const lvl = LEVELS.find(l => l.id === appState.currentLvl);
+    const opt = lvl.options[idx];
+    if (opt.ok) handleWin(lvl);
+    else handleWrong(opt.err);
+  }
+
+  function render() {
+    renderFaseTabs();
+    renderSubtierBar();
+    renderLevelBar();
+    renderStage();
+  }
+
+  render();
+</script>
+</body>
+</html>
