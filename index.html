@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Belajar Interaktif SD/MI - 800 Level Kurikulum Merdeka</title>
+  <title>Portal Belajar & Evaluasi SD/MI - 800 Level Kurikulum Nasional</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -54,8 +54,8 @@
       font-weight: 800;
       margin-bottom: 12px;
     }
-    .sales-hero h1 { margin: 0 0 10px; font-size: 1.75rem; line-height: 1.25; }
-    .sales-hero p { margin: 0 auto 20px; font-size: 0.96rem; opacity: 0.94; max-width: 600px; line-height: 1.55; }
+    .sales-hero h1 { margin: 0 0 10px; font-size: 1.7rem; line-height: 1.25; }
+    .sales-hero p { margin: 0 auto 20px; font-size: 0.95rem; opacity: 0.94; max-width: 610px; line-height: 1.55; }
 
     .price-card {
       background: white;
@@ -109,7 +109,7 @@
       border-radius: 24px;
       padding: 20px;
     }
-    .feature-box h3 { margin: 0 0 12px; font-size: 1.1rem; }
+    .feature-box h3 { margin: 0 0 12px; font-size: 1.08rem; }
     .feature-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -126,6 +126,37 @@
       font-size: 0.86rem;
       font-weight: 700;
     }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .roadmap-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .roadmap-card.next-stage {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .roadmap-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #16a34a;
+      color: white;
+      margin-bottom: 6px;
+    }
+    .roadmap-card.next-stage .roadmap-tag {
+      background: #2563eb;
+    }
+    .roadmap-card h4 { margin: 0 0 6px; font-size: 0.98rem; }
+    .roadmap-card p { margin: 0; font-size: 0.83rem; color: #475569; line-height: 1.45; }
 
     /* ================= STYLE PORTAL UTAMA (SUDAH BAYAR) ================= */
     .top-nav {
@@ -239,8 +270,7 @@
 <div class="container" id="appRoot"></div>
 
 <script>
-  // TEMPEL LINK PRODUK 1 LYNK.ID KAMU DI DALAM TANDA KUTIP DI BAWAH INI:
-  const LYNK_ID_PRODUK_1_URL = "http://lynk.id/nahdzoka/donqpor9rwve";
+  const LYNK_ID_PRODUK_1_URL = "https://lynk.id/nahdzoka/donqpor9rwve";
 
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('akses') === 'awal') {
@@ -265,24 +295,40 @@
   function renderSalesPage() {
     document.getElementById('appRoot').innerHTML = `
       <section class="sales-hero">
-        <div class="badge-pill">🇮🇩 KURIKULUM MERDEKA • 7 MATA PELAJARAN SD/MI</div>
-        <h1>Aplikasi Belajar Interaktif 800 Level + Suara</h1>
-        <p>Media latihan mandiri untuk anak SD/MI (Kelas 1–6) lengkap dengan narasi suara Indonesia, pelafalan Native English & Arab, serta pembahasan jawaban otomatis.</p>
+        <div class="badge-pill">🇮🇩 KURIKULUM STANDAR NASIONAL • 7 MATA PELAJARAN SD/MI</div>
+        <h1>Ukur Kemampuan Belajar Anak Lewat 800 Level Interaktif + Suara</h1>
+        <p>Petakan sejauh mana penguasaan materi putra-putri Anda terhadap Kurikulum Standar Nasional (Kelas 1–6) lengkap dengan narasi suara Indonesia, Native English, & Bahasa Arab berharakat.</p>
 
         <div class="price-card">
           <div class="price-old">Akses Awal Portal + Fase A (240 Level Pertama)</div>
           <div class="price-main">Rp 65.000</div>
           <div class="promo-note">
-            🎒 Khusus Siswa SD Sekolah Binaan: Gunakan <strong>Link / Kode Promo Sekolah</strong> untuk harga spesial hanya <strong>Rp 6.500</strong>!
+            🎒 Khusus Wali Murid Sekolah Binaan: Gunakan <strong>Tautan Khusus dari Guru</strong> untuk harga subsidi hanya <strong>Rp 6.500</strong>!
           </div>
-          <a href="${http://lynk.id/nahdzoka/donqpor9rwve}" class="buy-btn" target="_blank">
+          <a href="${LYNK_ID_PRODUK_1_URL}" class="buy-btn">
             🛒 Dapatkan Akses Sekarang via Lynk.id
           </a>
         </div>
       </section>
 
       <section class="feature-box">
-        <h3>📚 Yang Didapatkan di Dalam Portal:</h3>
+        <h3>🎯 Peta Jalan Evaluasi Belajar Anak:</h3>
+        <div class="roadmap-grid">
+          <div class="roadmap-card">
+            <span class="roadmap-tag">TAHAP 1 • AKTIF SEKARANG</span>
+            <h4>800 Level Kurikulum Standar Nasional</h4>
+            <p>Mengukur pemahaman dasar hingga tingkat lanjut (Fase A, B, dan C) pada 7 mata pelajaran utama SD/MI secara bertahap dan terukur.</p>
+          </div>
+          <div class="roadmap-card next-stage">
+            <span class="roadmap-tag">TAHAP 2 • SEGERA HADIR</span>
+            <h4>Jalur Kurikulum Standar Internasional</h4>
+            <p>Siswa yang berhasil menuntaskan seluruh 800 tantangan Standar Nasional akan siap melangkah ke modul tantangan Standar Internasional.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-box">
+        <h3>📚 7 Mata Pelajaran di Dalam Portal:</h3>
         <ul class="feature-list">
           <li>📕 Bahasa Indonesia (100 Level)</li>
           <li>🔢 Matematika SD (100 Level)</li>
@@ -291,7 +337,7 @@
           <li>🦅 Pendidikan Pancasila (100 Level)</li>
           <li>🇬🇧 Bahasa Inggris + Suara (150 Level)</li>
           <li>🕋 Bahasa Arab Berharakat + Suara (150 Level)</li>
-          <li>⭐ Sistem Bintang & Progres Otomatis</li>
+          <li>⭐ Sistem Bintang & Skor Progres</li>
         </ul>
       </section>
     `;
@@ -325,8 +371,8 @@
       </nav>
 
       <section class="hero">
-        <h1>Portal Belajar Interaktif SD/MI</h1>
-        <p>Pilih mata pelajaran di bawah ini. Selesaikan Fase A terlebih dahulu atau gunakan Kode PIN VIP untuk membuka Fase B & C.</p>
+        <h1>Portal Belajar & Evaluasi SD/MI</h1>
+        <p>Pilih mata pelajaran di bawah ini. Selesaikan tantangan Fase A terlebih dahulu atau gunakan Kode PIN VIP untuk membuka Fase B & C.</p>
         <div class="global-stats">
           <div><span class="stat-val">7 Mapel</span><span class="stat-lbl">Mata Pelajaran</span></div>
           <div><span class="stat-val" id="statStars">⭐ 0 / 800</span><span class="stat-lbl">Level Selesai</span></div>
